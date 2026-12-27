@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2314202b%27/%3E%3Ccircle cx=%278%27 cy=%2716%27 r=%274.2%27 fill=%27%2334c27f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274.2%27 fill=%27%23b07de0%27/%3E%3Ccircle cx=%2724%27 cy=%2716%27 r=%274.2%27 fill=%27%235aa3e6%27/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14202b">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Science practice room</title>
 <meta name="robots" content="noindex">
 <style>
@@ -932,7 +936,7 @@ function classPage() {
     : 'Extra questions your teacher has added. Pick a topic to practise.';
   let h = `<div class="top"><div><h1>Class questions</h1><p class="note" style="max-width:66ch">${intro}</p></div></div>`;
   if (classState === 'off') h += `<p class="card">Class questions could not be loaded. Check your internet connection.</p>`;
-  if (classState === 'error') h += `<p class="card">Class questions could not be loaded just now. Try again later.</p>`;
+  if (classState === 'error') h += `<p class="card">Class questions could not be loaded just now. Check your internet connection, then open this page again.</p>`;
   if (classState === 'slow') h += `<p class="note">Still loading class questions…</p>`;
   if (CAN_EDIT && DB) h += editorHTML();
   h += `<div id="cl-list"></div>`;
@@ -942,7 +946,7 @@ function classPage() {
 }
 function drawClassList() {
   const el = $('#cl-list'); if (!el) return;
-  if (!CLASS.length) { el.innerHTML = classState === 'loading' ? '<p class="note">Loading…</p>' : `<p class="note" style="margin-top:20px">${CAN_EDIT ? 'No questions yet. Your first one will appear here.' : 'Your teacher has not added any questions yet.'}</p>`; return; }
+  if (!CLASS.length) { el.innerHTML = (classState === 'off' || classState === 'error') ? '' : classState === 'loading' ? '<p class="note">Loading…</p>' : `<p class="note" style="margin-top:20px">${CAN_EDIT ? 'No questions yet. Your first one will appear here.' : 'Your teacher has not added any questions yet.'}</p>`; return; }
   let h = '';
   for (const name of ['Biology','Chemistry','Physics']) {
     const ts = CLASS.filter(t => t.subject === name).sort((a,b) => BANK.findIndex(x=>x.code===a.topic) - BANK.findIndex(x=>x.code===b.topic)); if (!ts.length) continue;
@@ -1738,6 +1742,17 @@ function decorateTops() {
   });
 }
 new MutationObserver(decorateTops).observe(app, {childList: true, subtree: true});
+
+// one-off: answer options were re-ordered on 27 Dec 2026 so correct answers are spread over A-D.
+// Move saved picks to the option's new position, and forget answers to the few questions that were replaced.
+(function migrateOptions() {
+  if (S.optv >= 2) return;
+  const MOVED = {"B1-m3":[1,0,2,3],"B1-m4":[0,1,3,2],"C1-m1":[3,1,2,0],"C1-m4":[0,3,2,1],"P1-m3":[3,1,2,0],"P1-m4":[0,2,1,3],"B2-m1":[2,1,0,3],"B2-m3":[0,1,3,2],"B2-m4":[1,0,2,3],"C2-m3":[0,1,3,2],"C2-m4":[3,1,2,0],"P2-m1":[0,3,2,1],"B3-m1":[2,1,0,3],"B3-m4":[0,1,3,2],"C3-m1":[0,2,1,3],"C3-m4":[2,1,0,3],"P3-m1":[1,0,2,3],"P3-m4":[3,1,2,0],"P4-m1":[2,1,0,3],"P4-m2":[2,1,0,3],"P4-m4":[0,2,1,3],"B4-m1":[0,3,2,1],"B4-m2":[0,2,1,3],"B4-m3":[0,1,3,2],"B4-m4":[1,0,2,3],"C4-m1":[2,1,0,3],"C4-m2":[0,2,1,3],"C4-m3":[2,1,0,3],"C4-m4":[0,3,2,1],"P5-m1":[2,1,0,3],"P5-m2":[1,0,2,3],"P5-m3":[2,1,0,3],"P5-m4":[0,3,2,1],"B5-m2":[0,2,1,3],"B5-m4":[0,2,1,3],"C5-m2":[2,1,0,3],"C5-m3":[0,1,3,2],"P6-m1":[1,0,2,3],"P6-m2":[3,1,2,0],"P6-m3":[0,1,3,2],"B6-m1":[2,1,0,3],"B6-m2":[0,3,2,1],"B6-m3":[1,0,2,3],"B6-m4":[0,2,1,3],"C6-m4":[0,1,3,2],"P7-m1":[2,1,0,3],"P7-m2":[3,1,2,0],"P7-m4":[0,1,3,2],"P8-m3":[3,1,2,0],"P8-m4":[3,1,2,0],"B7-m1":[3,1,2,0],"B7-m3":[0,3,2,1],"C7-m2":[0,2,1,3],"C7-m3":[0,1,3,2],"C7-m4":[1,0,2,3],"P9-m2":[0,2,3,1],"P9-m3":[2,0,1,3],"P9-m4":[0,2,3,1],"MB3-m1":[0,2,1,3],"MB3-m7":[1,0,2,3],"MB3-m9":[0,2,1,3],"MB3-m10":[3,1,2,0],"MB3-m12":[0,3,2,1],"MB3-m13":[0,1,3,2],"MB3-m14":[0,1,3,2],"MB4-m1":[0,2,1,3],"MB4-m2":[2,1,0,3],"MB4-m3":[0,3,2,1],"MB4-m4":[1,0,2,3],"MB4-m5":[0,2,1,3],"MB4-m6":[2,1,0,3],"MB4-m7":[1,0,2,3],"MB4-m8":[0,2,1,3],"MB4-m9":[0,3,2,1],"MB4-m10":[2,1,0,3],"MB4-m12":[0,1,3,2],"MB4-m14":[0,1,3,2],"MB4-m15":[1,0,2,3],"MC3-m5":[0,3,2,1],"MC3-m7":[0,3,2,1],"MC3-m8":[0,3,2,1],"MC3-m11":[0,3,2,1],"MC3-m13":[2,1,0,3],"MC4-m1":[0,3,2,1],"MC4-m2":[0,2,1,3],"MC4-m3":[3,1,2,0],"MC4-m4":[0,3,2,1],"MC4-m7":[1,0,2,3],"MC4-m8":[1,0,2,3],"MC4-m11":[0,2,1,3],"MC4-m13":[1,0,2,3],"MC4-m14":[0,1,3,2],"MC4-m15":[1,0,2,3],"MP3-m3":[1,0,2,3],"MP3-m4":[0,1,3,2],"MP3-m8":[1,0,2,3],"MP3-m9":[0,1,3,2],"MP3-m11":[1,0,2,3],"MP3-m14":[2,1,0,3],"MP3-m15":[3,1,2,0],"MP4-m2":[0,2,1,3],"MP4-m4":[0,2,1,3],"MP4-m5":[0,3,2,1],"MP4-m6":[0,2,1,3],"MP4-m8":[1,0,2,3],"MP4-m12":[0,3,2,1],"MP4-m13":[0,1,3,2],"MP4-m14":[0,3,2,1],"MB3B-m1":[0,2,1,3],"MB3B-m3":[0,2,1,3],"MB3B-m4":[0,3,2,1],"MB3B-m7":[1,0,2,3],"MB3B-m9":[0,3,2,1],"MB3B-m10":[2,1,0,3],"MB3B-m12":[1,0,2,3],"MB3B-m14":[2,1,0,3],"MB3B-m15":[0,2,1,3],"MB4B-m5":[1,0,2,3],"MB4B-m7":[1,0,2,3],"MB4B-m10":[2,1,0,3],"MB4B-m11":[0,3,2,1],"MB4B-m12":[1,0,2,3],"MB4B-m13":[0,3,2,1],"MB4B-m14":[1,0,2,3],"MB4B-m15":[3,1,2,0],"MC3B-m5":[0,3,2,1],"MC3B-m6":[1,0,2,3],"MC3B-m7":[2,1,0,3],"MC3B-m11":[0,3,2,1],"MC3B-m12":[1,0,2,3],"MC3B-m14":[3,1,2,0],"MC4B-m1":[0,3,2,1],"MC4B-m3":[0,3,2,1],"MC4B-m5":[1,0,2,3],"MC4B-m6":[0,1,3,2],"MC4B-m8":[1,0,2,3],"MC4B-m9":[0,2,1,3],"MC4B-m11":[0,2,1,3],"MC4B-m12":[0,2,1,3],"MC4B-m13":[1,0,2,3],"MC4B-m14":[0,3,2,1],"MC4B-m15":[0,1,3,2],"MP3B-m1":[0,1,3,2],"MP3B-m4":[0,3,2,1],"MP3B-m6":[1,0,2,3],"MP3B-m7":[0,3,2,1],"MP3B-m12":[0,3,2,1],"MP3B-m14":[1,0,2,3],"MP3B-m15":[1,0,2,3],"MP4B-m5":[1,0,2,3],"MP4B-m6":[1,0,2,3],"MP4B-m7":[0,1,3,2],"MP4B-m10":[0,2,1,3],"MP4B-m12":[1,0,2,3],"MP4B-m13":[0,2,1,3],"MP4B-m14":[3,1,2,0],"MP4B-m15":[2,1,0,3]}, DROP = ["P9-m1", "MB3B-m5", "MB3B-m11", "MB4B-m1", "MB4B-m2", "MC4B-m2", "MC4B-m7", "MP4B-m2", "MP4B-m4"];
+  if (!Object.keys(S.mcq || {}).length) { S.optv = 2; return; }
+  for (const k in S.mcq) { const r = S.mcq[k]; if (MOVED[k] && r && r.pick != null) r.pick = MOVED[k][r.pick]; }
+  DROP.forEach(k => { delete S.mcq[k]; if (S.cleared) delete S.cleared[k]; });
+  S.optv = 2; try { save(); } catch (e) {}
+})();
 addEventListener('hashchange', route);
 
 Promise.all([fetch('bank.json').then(r => r.json()), fetch('mocks.json').then(r => r.json()).catch(() => []), fetch('cards.json').then(r => r.json()).catch(() => ({})), fetch('practicals.json').then(r => r.json()).catch(() => [])]).then(([b, m, c, p]) => { BANK = b; MOCKS = m; CARDS = c; PRACS = p; route(); })
@@ -1764,5 +1779,6 @@ document.addEventListener('click', async e => {
   }
 });
 </script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
