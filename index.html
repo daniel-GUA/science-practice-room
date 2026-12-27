@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science practice room</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A revision site for GCSE separate sciences (OCR Gateway A, Higher): Biology, Chemistry and Physics. Students sit full 90-mark mock papers with a timer, answer topic questions with instant right-or-wrong feedback and an explanation for every option, get written answers marked by AI against a mark scheme, and practise real past papers with an answer box and AI feedback. Like a quiz app or online exam practice platform, with a progress page by topic.">
+<style>
+@font-face{font-family:var(--fh);font-weight:400;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:var(--fh);font-weight:600;font-display:swap;src:url(fonts/lexend-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:var(--fh);font-weight:700;font-display:swap;src:url(fonts/lexend-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11161c);--ink:light-dark(#14202b,#e8edf2);--mut:light-dark(#5a6673,#9aa7b4);--line:light-dark(#e2e6ea,#26303a);--card:light-dark(#f5f7f9,#18202a);--B:light-dark(#1f7a52,#4cc28c);--C:light-dark(#6d3f94,#b48ae0);--P:light-dark(#245a8c,#6aaae6);--ok:light-dark(#1f7a52,#5fd39b);--no:light-dark(#b3261e,#ff8a80);--acc:light-dark(#ffcf33,#ffcf33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;margin:0}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a.btn{text-decoration:none}
+label.btn{cursor:pointer}
+[hidden]{display:none!important}
+.sttab td,.sttab th{white-space:nowrap}
+.rep pre{white-space:pre-wrap;font:inherit;font-size:15px;margin:10px 0 0}
+.plink{text-decoration:none;border-left:5px solid var(--c)}
+.plink:hover{border-color:var(--c)}
+.tab.plinkt{text-decoration:none;display:inline-flex;align-items:center;margin-left:auto}
+.tab.plinkt+.tab.mlink{margin-left:0}
+.lead{color:var(--mut);font-size:18px;max-width:62ch;margin:10px 0 0}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.pgrid ol,.pgrid ul{padding-left:22px}.pgrid li{margin:6px 0;max-width:68ch}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;position:sticky;top:76px}
+.side ul{padding-left:18px;font-size:15.5px}
+table.vars th{width:13em;background:var(--card)}
+@media(max-width:820px){.pgrid{grid-template-columns:1fr}.side{position:static}}
+.glist{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px 18px;margin:0}
+.glist dt{font-family:var(--fh);font-weight:600}.glist dd{margin:0;max-width:66ch}
+@media(max-width:600px){.glist{grid-template-columns:1fr;gap:2px}.glist dd{margin-bottom:12px}}
+table.routine td:first-child{white-space:nowrap;font-weight:700}
+
+.chips{background:var(--bg);border-radius:8px;padding:10px 12px;margin:0 0 10px}
+.chip{border:2px solid var(--c);background:var(--surface);color:var(--ink);border-radius:20px;padding:5px 12px;font-family:var(--fh);font-weight:600;font-size:14px;min-height:36px}
+.chip span{color:var(--mut);font-weight:400}
+.chip[disabled]{border-color:var(--line);color:var(--mut);cursor:default;text-decoration:line-through}
+.addq summary{font-size:14.5px}
+
+.dash{background:var(--card);border-radius:18px;padding:18px;margin:8px 0 22px}
+.dstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.dstat div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.dstat b{font-family:var(--fh);font-size:30px;display:block;line-height:1.1}
+.dstat span{color:var(--mut);font-size:14px}
+.next{margin-top:14px;display:grid;gap:8px}
+.nrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:10px 12px;border-left:5px solid var(--c)}
+table.cw td{vertical-align:top}
+.tips li{margin:4px 0}
+.tab.mlink{text-decoration:none;display:inline-flex;align-items:center;margin-left:auto;border-color:color-mix(in srgb,var(--no) 45%,var(--line))}
+.tabs .tab:not([style])[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.fc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;max-width:640px;min-height:280px;margin:0 auto;padding:28px;border-radius:18px;border:2px solid var(--line);background:var(--card);border-left:8px solid var(--c);font:inherit;color:inherit;cursor:pointer;text-align:center}
+.fc.flip{background:var(--bg);border-color:var(--c)}
+.fc.done{cursor:default}
+.fc-tag{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.fc-text{font-size:clamp(19px,2.6vw,25px);line-height:1.4;font-weight:600;max-width:34ch}
+
+.qimg{display:block;max-width:100%;max-height:420px;margin:8px 0;border-radius:8px;border:1px solid var(--line);background:#fff}
+.thumb{height:64px;border-radius:6px;border:1px solid var(--line);vertical-align:middle;margin-right:6px}
+.optrow{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;margin:6px 0}
+@media(max-width:700px){.optrow{grid-template-columns:auto 1fr}.optrow [data-why]{grid-column:2}}
+.qrow{display:flex;justify-content:space-between;gap:12px;align-items:center}.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60ch}
+.editor input[type=text]{width:100%}
+.study{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+.spane{position:sticky;top:70px}
+.pages{height:calc(100vh - 150px);min-height:420px;overflow:auto;background:#e9edf1;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.pages canvas{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);display:block}
+.seg{display:inline-flex;gap:4px}.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit}
+@media(max-width:900px){.study{grid-template-columns:1fr}.spane{position:static}.pages{height:70vh}}
+
+#n-class,#n-students,#rp-send,[data-ai],#s-markall,#s-allrow{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:60px}
+.brand{font-family:var(--fh);font-weight:700;font-size:19px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:8px 9px;border-radius:8px;font-weight:700;font-size:14.5px}
+nav a[aria-current=page]{background:var(--card)}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#home"><span class="dots"><i style="background:var(--B)"></i><i style="background:var(--C)"></i><i style="background:var(--P)"></i></span>Science practice room</a>
+  <nav><a href="#home" id="n-home">Topics</a><a href="#cards" id="n-cards">Flashcards</a><a href="#practice" id="n-practice">Practice</a><a href="#mocks" id="n-mocks">Mock papers</a><a href="#papers" id="n-papers">Past papers</a><a href="#study" id="n-study">Side by side</a><a href="#class" id="n-class">Class questions</a><a href="#progress" id="n-progress">My progress</a></nav>
+</div></header>
+
+<main id="app" class="wrap"><p style="padding:40px 0">Loading the questions…</p></main>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:34px 0 26px}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{color:var(--mut);max-width:60ch;margin:14px 0 0}
+.board{background:var(--card);border-radius:18px;padding:20px;display:grid;gap:10px}
+.board .q{font-weight:700}
+.board .o{border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.board .o.ok{border-color:var(--ok)}
+.board .why{color:var(--ok);font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.subj{padding:8px 0 30px}
+.subj h2{font-size:24px;margin:18px 0 12px;display:flex;align-items:center;gap:10px}
+.subj h2 i{width:14px;height:14px;border-radius:4px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:block;text-decoration:none;border-radius:14px;padding:14px 16px;background:var(--card);border-left:6px solid var(--c);min-height:96px}
+.tile b{font-family:var(--fh);display:block;font-size:17px}
+.tile span{color:var(--mut);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.note{color:var(--mut);font-size:14px}
+</style>
+
+<style>
+.top{padding:26px 0 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(28px,4vw,40px)}
+.crumb{font-size:14px;color:var(--mut);text-decoration:none;display:inline-block;margin-bottom:8px}
+.sec{font-family:var(--fh);font-size:20px;margin:26px 0 10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0;background:var(--bg)}
+.qn{font-family:var(--fh);font-weight:700;color:var(--c)}
+.qt{white-space:pre-line;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;min-height:48px}
+.opt b{font-family:var(--fh);min-width:1.2em}
+.opt.sel{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.timer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0}
+.timer .clock{font-family:var(--fh);font-size:28px;font-weight:700;min-width:5.5em}
+.sum{font-family:var(--fh);font-size:16px}
+.mock{display:block;text-decoration:none;border-radius:14px;padding:16px;background:var(--card);border-left:6px solid var(--c)}
+.mock b{font-family:var(--fh);font-size:18px;display:block}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,var(--bg))}
+.fb{margin-top:10px;font-size:15.5px}
+.fb p{margin:4px 0}
+.fb .r{color:var(--ok);font-weight:700}.fb .w{color:var(--no);font-weight:700}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{border:0;border-radius:10px;padding:11px 16px;min-height:44px;font-weight:700;background:var(--ink);color:var(--bg)}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+input[type=number],input[type=text],select{border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--card);min-height:44px;font-size:16px}
+input[type=number]{width:5.5em}
+table{border-collapse:collapse;margin:8px 0;font-size:15px}
+td,th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.ms{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:8px;font-size:15.5px}
+.ms ul{margin:6px 0;padding-left:20px}
+.ai{border-left:4px solid var(--c);padding:10px 14px;margin-top:10px;background:var(--card);border-radius:0 10px 10px 0;font-size:15.5px;white-space:pre-line}
+.ai .sc{font-family:var(--fh);font-size:20px;font-weight:700}
+.pill{display:inline-block;font-size:13px;padding:3px 9px;border-radius:20px;background:var(--card);color:var(--mut)}
+.scroll{overflow-x:auto}
+</style>
+
+<style>
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+@media(max-width:860px){.pp{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.tab{border:2px solid var(--line);background:var(--bg);border-radius:30px;padding:8px 16px;min-height:44px;font-weight:700}
+.tab[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.plist{display:grid;gap:8px}
+.prow{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+label{font-weight:700;font-size:15px;display:block;margin:12px 0 4px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:10px;font-size:15px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.thumbs img{height:70px;border-radius:6px;border:1px solid var(--line)}
+.stat{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:10px 0}
+.stat div{background:var(--card);border-radius:14px;padding:14px}
+.stat b{font-family:var(--fh);font-size:30px;display:block}
+.prog{display:grid;gap:6px}
+.prog .l{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;color:var(--mut);font-size:14px}
+</style>
+
+<style>
+/* ---- visual refresh: lab-paper base, element-cell topics, quieter chrome ---- */
+:root{--fh:Lexend,system-ui,sans-serif;--bg:light-dark(#f6f7f4,#0f1418);--surface:light-dark(#ffffff,#172027);--card:light-dark(#eef1ec,#1c262e);--line:light-dark(#dde2dd,#2a353e);--ink:light-dark(#16212b,#e7ecef);--mut:light-dark(#56616b,#9ca8b2);--B:light-dark(#1d7a4f,#52c792);--C:light-dark(#6b3f95,#b893e3);--P:light-dark(#23598a,#71aee8)}
+body{background:var(--bg)}
+h1{letter-spacing:-.02em}
+header{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header .wrap{flex-wrap:nowrap;min-height:62px}
+.brand{font-size:18px;white-space:nowrap;margin-right:12px}
+nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:auto;gap:0}
+nav::-webkit-scrollbar{display:none}
+nav a{flex-shrink:0;white-space:nowrap;font-family:var(--fh);font-weight:600;font-size:14.5px;padding:8px 10px;border-radius:0;border-bottom:3px solid transparent;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{background:none;color:var(--ink);border-bottom-color:var(--acc)}
+@media(max-width:900px){
+ header .wrap{flex-wrap:wrap;padding-top:8px;gap:2px}
+ nav{width:100%;margin:0 -18px;padding:0 12px;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+}
+/* hero */
+.hero{padding:40px 0 18px}
+.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.02}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 0 var(--line)}
+.board .o{background:var(--bg);border-radius:6px}
+@media(max-width:760px){.hero{padding:22px 0 8px}.board{display:none}}
+/* topic cells, styled like periodic table elements */
+.grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.tile.el{display:flex;flex-direction:column;gap:2px;min-height:150px;padding:12px 14px 14px;border:0;border-radius:6px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),inset 0 5px 0 var(--c)}
+.tile.el:hover{box-shadow:inset 0 0 0 2px var(--c),inset 0 5px 0 var(--c)}
+.tile.el .el-code{font-family:var(--fh);font-weight:700;font-size:38px;line-height:1;color:var(--c);margin-top:6px}
+.tile.el .el-name{font-family:var(--fh);font-weight:600;font-size:16px;line-height:1.2;margin-top:6px}
+.tile.el .el-meta{color:var(--mut);font-size:13.5px;margin-top:auto;padding-top:8px}
+.tile.el .bar{margin-top:8px;height:5px}
+.subj h2{font-size:22px}
+.subj h2 i{border-radius:2px}
+/* cards and questions */
+.card{background:var(--surface);border-color:var(--line);border-radius:8px}
+.card[data-k],.card[data-sq]{position:relative;padding-left:66px}
+.card[data-k]>.qn,.card[data-sq]>.qn{position:absolute;left:18px;top:18px;width:34px;height:34px;display:grid;place-items:center;border-radius:6px;background:color-mix(in srgb,var(--c) 14%,var(--surface));font-size:16px}
+.card[data-sq]>.pill{margin-left:0}
+.qt{margin:2px 0 12px;font-size:17.5px}
+.opt{background:var(--bg);border-radius:8px}
+.opt:hover:not(.ok):not(.no){border-color:color-mix(in srgb,var(--c,var(--ink)) 45%,var(--line))}
+.opt b{color:var(--mut)}
+@media(max-width:600px){.card[data-k],.card[data-sq]{padding-left:16px;padding-top:60px}.card[data-k]>.qn,.card[data-sq]>.qn{left:16px;top:16px}.card[data-sq]>.pill{position:absolute;left:58px;top:22px}}
+.sec{font-size:19px;margin:30px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+/* buttons and inputs */
+.btn{border-radius:8px;font-family:var(--fh);font-weight:600;font-size:15px}
+.btn.alt{background:var(--surface)}
+.top .row .btn{min-height:40px;padding:8px 13px;font-size:14px}
+input[type=number],input[type=text],input[type=date],select,textarea{background:var(--surface);border-radius:8px}
+input[type=date]{border:2px solid var(--line);padding:8px 10px;min-height:44px}
+.tab{background:var(--surface);font-family:var(--fh);font-weight:600;font-size:15px}
+/* panels */
+.dash{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.dstat div{background:var(--bg);border-radius:6px;display:flex;flex-direction:column;justify-content:center;min-height:86px}
+.dstat b{font-size:34px}
+@media(max-width:600px){.dstat{grid-template-columns:1fr 1fr}.dstat div:first-child{grid-column:1/-1}.dstat div{min-height:0;padding:10px 12px}.dstat b{font-size:28px}}
+.setexam{background:none;border:2px dashed var(--line);border-radius:6px;padding:10px;font-family:var(--fh);font-weight:600;font-size:14.5px;color:var(--ink);text-align:left}
+.setexam:hover{border-color:var(--acc)}
+.nrow{background:var(--bg);border-radius:6px}
+.mock{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px}
+.timer,.stat div,.ms,.ai{border-radius:8px}
+.timer{background:var(--surface);border:1px solid var(--line);position:sticky;top:64px;z-index:3}
+.stat div{background:var(--surface);border:1px solid var(--line)}
+.fc{background:var(--surface);border-radius:10px}
+.fc.flip{background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.fc-tag{text-transform:none;letter-spacing:0;font-size:14px}
+.prow{background:var(--surface)}
+
+
+</style>
+
+<footer><div class="wrap"><p style="margin:0 0 8px"><a href="#guide">How to use this site</a></p>The built-in topic questions and mock papers are original practice questions written in the OCR Gateway A style; they are not OCR questions. Class questions are added by your teacher. Real past papers open on Save My Exams and Physics &amp; Maths Tutor. Your answers and scores are saved in this browser only. This copy runs without Claude, so AI marking, class questions and sending progress are only on the Claude version.</div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUBJ = {Biology:'B', Chemistry:'C', Physics:'P'};
+const LINKS = {
+  Biology:{papers:'https://www.savemyexams.com/gcse/biology/ocr-gateway/-/pages/past-papers', topics:'https://www.physicsandmathstutor.com/biology-revision/'},
+  Chemistry:{papers:'https://www.savemyexams.com/gcse/chemistry/ocr/a-gateway/past-papers', topics:'https://www.physicsandmathstutor.com/chemistry-revision/'},
+  Physics:{papers:'https://www.savemyexams.com/gcse/physics/ocr/a-gateway/past-papers/', topics:'https://www.physicsandmathstutor.com/physics-revision/gcse-ocr-a/'}
+};
+const SERIES = ['June 2025','June 2024','June 2023','June 2022','November 2021','November 2020','June 2019','June 2018','Specimen'];
+const COVER = {Biology:{3:'B1–B3 (+B7)',4:'B4–B6 (+B7), whole course'},Chemistry:{3:'C1–C3 (+C7)',4:'C4–C6 (+C7), whole course'},Physics:{3:'P1–P4 (+P9)',4:'P5–P8 (+P9), whole course'}};
+
+// ---- storage (this browser only) ----
+const KEY = 'spr-v1';
+let S = {mcq:{}, sq:{}, drafts:{}, papers:[], checked:{}, timers:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+S.checked = S.checked || {}; S.timers = S.timers || {};
+const save = () => { markDay(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+
+let BANK = [], MOCKS = [];
+let tick = null;
+let sample = null, sampleImages = false;
+(async () => { try { sample = await window.claude?.use?.('sample'); if (sample?.limits) { const l = await sample.limits(); sampleImages = !!l?.images; } } catch(e) { sample = null; } })();
+
+const colorOf = code => `var(--${code[0]})`;
+const elTile = (t, href, meta, pct, color) => `<a class="tile el" style="--c:${color}" href="${href}"><span class="el-code">${esc(t.code)}</span><span class="el-name">${esc(t.name.replace(/^\S+\s+/, ''))}</span><span class="el-meta">${meta}</span><span class="bar"><i style="width:${pct}%"></i></span></a>`;
+const topicScore = t => {
+  let got = 0, max = 0;
+  t.mcq.forEach((q,i) => { const k = q.key || t.code+'-m'+(i+1); if (S.mcq[k]) { max++; if (S.mcq[k].ok) got++; } });
+  t.sq.forEach(q => { const k = q.key || t.code+'-q'+q.n; if (S.sq[k] && S.sq[k].score != null) { max += q.marks; got += Math.min(q.marks, S.sq[k].score); } });
+  const total = t.mcq.length + t.sq.reduce((a,q)=>a+q.marks,0);
+  return {got, max, total};
+};
+
+// ---- views ----
+function home() {
+  const ex = BANK.find(t=>t.code==="B1").mcq[0];
+  let h = `<section class="hero"><div><h1>Practise every topic, then the real papers.</h1>
+  <p>Pick a topic and answer its questions. Multiple choice tells you at once whether you are right and why each option is right or wrong. Written answers can be marked by AI against the mark scheme, or you can mark them yourself.</p>
+  <p class="note">${BANK.reduce((a,t)=>a+t.mcq.length+t.sq.length,0)} questions across ${BANK.length} topics, plus ${MOCKS.length} full mock papers and ${Object.values(CARDS).reduce((a,c)=>a+c.length,0)} flashcards. New here? Read <a href="#guide">how to use this site</a>.</p></div>
+  <div class="board" aria-hidden="true"><div class="q">${esc(ex.q)}</div>
+  ${ex.opts.map(([l,o])=>`<div class="o ${l===ex.ans?'ok':''}"><b>${l}</b> ${esc(o)}</div>`).join('')}
+  <div class="why">${esc(ex.why["ABCD".indexOf(ex.ans)])}</div></div></section>` + dashHTML();
+  h += `<section class="subj"><h2><i style="background:var(--acc)"></i>Full mock papers</h2><p class="note" style="margin-top:-4px">Twelve complete 90-mark papers in two sets (Paper 3 and Paper 4 for each subject), with a 1 h 45 min timer. <a href="#mocks">Go to mock papers</a></p></section>`;
+  for (const name of ['Biology','Chemistry','Physics']) {
+    const c = `var(--${SUBJ[name]})`;
+    h += `<section class="subj"><h2><i style="background:${c}"></i>${name}</h2><div class="grid">` +
+      BANK.filter(t=>t.subject===name).map(t => { const s = topicScore(t); const pct = s.total ? Math.round(100*s.got/s.total) : 0;
+        return elTile(t, '#t-'+t.code, `${t.mcq.length + t.sq.length} questions${s.max ? `, ${s.got} of ${s.max} marks so far` : ''}`, pct, c); }).join('') +
+      `</div></section>`;
+  }
+  app.innerHTML = h; wireDash();
+}
+
+function tableHTML(rows) {
+  return `<div class="scroll"><table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+}
+
+function topic(code) {
+  const t = BANK.find(x=>x.code===code) || MOCKS.find(x=>x.code===code) || CLASS.find(x=>x.code===code); if (!t) return code.endsWith('c') ? classPage() : home();
+  const c = t.mock ? `var(--${SUBJ[t.subject]})` : colorOf(code);
+  const exam = !!t.mock, checked = !!S.checked[code];
+  let h = `<div style="--c:${c}"><div class="top"><div><a class="crumb" href="${exam?'#mocks':t.cls?'#class':'#home'}">← ${exam?'All mock papers':t.cls?'All class questions':'All topics'}</a><h1>${esc(t.name)}</h1>${exam?`<p class="note">${esc(t.covers)} · 90 marks · 1 h 45 min. Original practice paper in the OCR style.</p>`:''}</div>
+    <div class="row">${t.mock ? '' : `<a class="btn alt" href="${LINKS[t.subject].topics}" target="_blank" rel="noopener">Real past paper questions on this topic ↗</a>`}${!t.mock && !t.cls && CARDS[t.code] ? `<a class="btn alt" href="#f-${t.code}">Flashcards</a>` : ''}${['B7','C7','P9'].includes(t.code) ? `<a class="btn alt" href="#practicals">Practical activities</a>` : ''}${!t.mock && !t.cls && CLASS.find(x=>x.topic===t.code) ? `<a class="btn alt" href="#t-${classCode(t.code)}">Class questions on this topic</a>` : ''}${!t.mock && t.mcq.some((q,i) => { const r = S.mcq[q.key || code+'-m'+(i+1)]; return r && !r.ok; }) ? `<button class="btn alt" id="retry">Retry the ones I got wrong</button>` : ''}<button class="btn alt" id="reset">Clear my answers</button>${t.mock ? `<a class="btn alt" href="${pdfOf(t)}" target="_blank" rel="noopener" download>Printable PDF ↓</a>` : ''}</div></div>`;
+  if (exam) h += `<div class="timer"><span class="clock" id="clock">1:45:00</span><button class="btn" id="tgo">Start</button><button class="btn alt" id="treset">Reset timer</button><span class="sum" id="msum"></span></div>`;
+  if (!t.cls || t.mcq.length) h += `<h2 class="sec">${t.cls ? 'Multiple choice' : 'Section A: multiple choice'}</h2>`;
+  if (exam && !checked) h += `<p class="note">Choose an answer for each question. You can change your mind until you press Check Section A.</p>`;
+  t.mcq.forEach((q,i) => {
+    const k = q.key || code+'-m'+(i+1);
+    h += `<div class="card" data-k="${k}"><span class="qn">${i+1}</span><div class="qt">${esc(q.q)}</div>${q.img ? `<img class="qimg" src="${blobUrl(q.img)}" alt="Diagram for question ${i+1}">` : ''}<div class="opts">` +
+      q.opts.map(([l,o],j)=>`<button class="opt" data-j="${j}"><b>${l}</b><span>${esc(o)}</span></button>`).join('') + `</div><div class="fb"></div></div>`;
+  });
+  if (exam) h += `<div class="row"><button class="btn" id="checkA" ${checked?'disabled':''}>${checked?'Section A checked':'Check Section A'}</button>${checked?'<button class="btn alt" id="uncheck">Try Section A again</button>':''}</div>`;
+  if (!t.cls || t.sq.length) h += `<h2 class="sec">${t.cls ? 'Written answers' : 'Section B: written answers'}</h2>`;
+  t.sq.forEach(q => {
+    const k = q.key || code+'-q'+q.n;
+    const d = S.drafts[k] || '';
+    if (q.six && !t.sq.slice(0, t.sq.indexOf(q)).some(x => x.six)) h += `<h2 class="sec">6-mark practice</h2><p class="note">Extended answers marked with OCR-style levels of response. Plan first: aim for a clear, logical answer that covers the whole question.</p>`;
+    h += `<div class="card" data-sq="${k}"><span class="qn">${q.n}</span> <span class="pill">${q.marks} mark${q.marks>1?'s':''}</span><div class="qt">${esc(q.text)}</div>${q.img ? `<img class="qimg" src="${blobUrl(q.img)}" alt="Diagram for question ${q.n}">` : ''}` +
+      (q.tables||[]).map(tableHTML).join('') +
+      `<label for="a-${k}">Your answer</label><textarea id="a-${k}" data-draft="${k}" placeholder="Write your answer as you would in the exam.">${esc(d)}</textarea>
+      <div class="row"><button class="btn" data-mark="${k}">Mark with AI</button><button class="btn alt" data-show="${k}">Show mark scheme</button>
+      <span class="note">My mark: <input type="number" min="0" max="${q.marks}" step="1" id="s-${k}" data-self="${k}" value="${S.sq[k]?.score ?? ''}"> / ${q.marks}</span></div>
+      <div class="ai" hidden></div><div class="ms" hidden></div></div>`;
+  });
+  h += `<p class="note" style="margin:24px 0">${esc(t.total.replace(/she is/g,'you are').replace(/she lost/g,'you lost'))}</p></div>`;
+  app.innerHTML = h;
+
+  // restore MCQ states
+  t.mcq.forEach((q,i) => { const k = q.key || code+'-m'+(i+1); if (S.mcq[k]) showMcq(t, i, S.mcq[k].pick, false); });
+  if (exam) {
+    $('#checkA').addEventListener('click', () => { S.checked[code] = true; save(); topic(code); });
+    $('#uncheck')?.addEventListener('click', () => { S.checked[code] = false; t.mcq.forEach((q,i)=>delete S.mcq[code+'-m'+(i+1)]); save(); topic(code); });
+    setupTimer(code); mockSum(t);
+    app.querySelectorAll('[data-self]').forEach(inp => inp.addEventListener('change', () => setTimeout(() => mockSum(t), 0)));
+  }
+  app.querySelectorAll('.card[data-k]').forEach((card,i) => card.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+    if (card.dataset.done) return; showMcq(t, i, +b.dataset.j, true);
+  })));
+  app.querySelectorAll('[data-draft]').forEach(ta => ta.addEventListener('input', () => { S.drafts[ta.dataset.draft] = ta.value; save(); }));
+  app.querySelectorAll('[data-self]').forEach(inp => inp.addEventListener('change', () => {
+    const k = inp.dataset.self; const v = inp.value === '' ? null : Math.max(0, Math.min(+inp.max, Math.round(+inp.value)));
+    S.sq[k] = Object.assign(S.sq[k]||{}, {score:v}); if (v!=null) inp.value = v; save();
+  }));
+  app.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => showScheme(t, b.dataset.show)));
+  app.querySelectorAll('[data-mark]').forEach(b => b.addEventListener('click', () => aiMark(t, b.dataset.mark, b)));
+  if ($('#retry')) $('#retry').onclick = () => { let first = null; t.mcq.forEach((q,i) => { const k = q.key || code+'-m'+(i+1); if (S.mcq[k] && !S.mcq[k].ok) { delete S.mcq[k]; first = first || k; } }); save(); topic(code); const el = first && document.querySelector(`[data-k="${first}"]`); if (el) { el.scrollIntoView({block:'center'}); el.querySelector('.opt')?.focus(); } };
+  $('#reset').addEventListener('click', () => {
+    if ($('#reset').dataset.sure !== '1') { $('#reset').dataset.sure = '1'; $('#reset').textContent = 'Tap again to clear'; return; }
+    Object.keys(S.mcq).filter(k=>k.startsWith(code+'-')).forEach(k=>delete S.mcq[k]);
+    Object.keys(S.sq).filter(k=>k.startsWith(code+'-')).forEach(k=>delete S.sq[k]);
+    Object.keys(S.drafts).filter(k=>k.startsWith(code+'-')).forEach(k=>delete S.drafts[k]);
+    delete S.checked[code]; delete S.timers[code];
+    save(); topic(code);
+  });
+}
+
+function showMcq(t, i, j, record) {
+  const q = t.mcq[i]; const k = q.key || t.code+'-m'+(i+1);
+  const card = app.querySelector(`.card[data-k="${k}"]`); if (!card) return;
+  const ai = 'ABCD'.indexOf(q.ans); const ok = j === ai;
+  if (t.mock && !S.checked[t.code]) {
+    card.querySelectorAll('.opt').forEach((b,n) => b.classList.toggle('sel', n===j));
+    if (record) { S.mcq[k] = {pick:j, ok}; if (!ok && S.cleared) delete S.cleared[k]; if (!ok && S.cleared) delete S.cleared[k]; save(); }
+    return;
+  }
+  card.dataset.done = '1';
+  card.querySelectorAll('.opt').forEach((b,n) => { if (n===ai) b.classList.add('ok'); else if (n===j) b.classList.add('no'); });
+  let f = ok ? `<p class="r">Correct.</p><p>${esc(q.why[ai].replace(/^Correct\.\s*/,''))}</p>`
+             : `<p class="w">Not quite: you chose ${q.opts[j][0]}.</p><p>${esc(q.why[j])}</p><p><b>The answer is ${q.ans}.</b> ${esc(q.why[ai].replace(/^Correct\.\s*/,''))}</p>`;
+  f += `<details><summary>Why each option is right or wrong</summary>${q.opts.map(([l,o],n)=>`<p><b>${l}</b> ${esc(o)}: ${esc(q.why[n])}</p>`).join('')}</details>`;
+  card.querySelector('.fb').innerHTML = f;
+  if (record) { S.mcq[k] = {pick:j, ok}; if (!ok && S.cleared) delete S.cleared[k]; save(); }
+}
+
+function schemeHTML(q) {
+  let h = `<b>Mark scheme</b><ul>${q.scheme.map(([n,a,m])=>`<li>${n||m ? `<b>${esc(n)}</b> (${esc(m)}): ` : ''}${esc(a)}</li>`).join('')}</ul>`;
+  if (q.levels) h += `<b>Levels for the 6-mark answer</b><ul>${q.levels.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`;
+  return h;
+}
+function showScheme(t, k) {
+  const q = t.sq.find(x => (x.key || t.code+'-q'+x.n) === k); const box = app.querySelector(`[data-sq="${k}"] .ms`);
+  box.hidden = !box.hidden; if (!box.hidden) box.innerHTML = schemeHTML(q);
+}
+
+async function aiMark(t, k, btn) {
+  const q = t.sq.find(x => (x.key || t.code+'-q'+x.n) === k);
+  const card = app.querySelector(`[data-sq="${k}"]`); const out = card.querySelector('.ai');
+  const ans = card.querySelector('textarea').value.trim();
+  out.hidden = false;
+  if (!ans) { out.textContent = 'Write an answer first.'; return; }
+  if (!sample) { out.textContent = 'AI marking is only available on the Claude version of this site. Open the mark scheme and mark your answer yourself, then type your mark in the box.'; return; }
+  btn.disabled = true; out.textContent = 'Marking…';
+  const prompt = `You are an experienced OCR GCSE (Gateway A, Higher) ${t.subject} examiner marking one student answer. Mark strictly by the mark scheme: give a mark only for each point the scheme credits, accept clear equivalent wording, and never give more than the maximum.
+
+QUESTION (${q.marks} marks):
+${q.text}
+${(q.tables||[]).map(r=>'TABLE:\n'+r.map(x=>x.join(' | ')).join('\n')).join('\n')}
+
+MARK SCHEME:
+${q.scheme.map(([n,a,m])=>n||m ? `${n} [${m}]: ${a}` : '- '+a).join('\n')}
+${q.levels ? 'LEVELS OF RESPONSE:\n'+q.levels.join('\n') : ''}
+
+STUDENT ANSWER:
+${ans}
+
+Reply as JSON only: {"score": integer, "max": ${q.marks}, "earned": [short strings: each point that earned a mark], "missing": [short strings: what was needed for the marks lost], "tip": "one or two sentences on how to write it better next time, addressed to the student as 'you'"}`;
+  try {
+    let images = []; if (q.img && sampleImages) { try { images = [await fetch(blobUrl(q.img)).then(r => r.blob())]; } catch (e) {} }
+    const r = await sample.json(images.length ? prompt + '\nThe question has a diagram, attached as an image.' : prompt, images.length ? {modelTier:'default', images} : {modelTier:'default'});
+    const score = Math.max(0, Math.min(q.marks, Math.round(+r.score || 0)));
+    out.innerHTML = `<div class="sc">${score} / ${q.marks}</div>` +
+      (r.earned?.length ? `<p><b>Marks you earned</b></p><ul>${r.earned.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '') +
+      (r.missing?.length ? `<p><b>What was missing</b></p><ul>${r.missing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '') +
+      (r.tip ? `<p><b>Next time:</b> ${esc(r.tip)}</p>` : '') + `<p class="note">AI marking is a guide. Check it against the mark scheme.</p>`;
+    out.style.whiteSpace = 'normal';
+    S.sq[k] = Object.assign(S.sq[k]||{}, {score, ai:true}); save();
+    const inp = card.querySelector('[data-self]'); inp.value = score;
+    if (t.mock) mockSum(t);
+  } catch(e) {
+    out.textContent = e?.code === 'not_granted' ? 'AI marking was not allowed in this browser. Use the mark scheme to mark yourself.'
+      : e?.code === 'rate_limited' ? 'Too many marking requests just now. Wait a minute, then try again.'
+      : 'Marking did not work this time. Try again, or use the mark scheme.';
+  } finally { btn.disabled = false; }
+}
+
+// ---- mock papers ----
+const fileUrl = n => 'pdf/' + encodeURIComponent(n);
+const pdfOf = m => fileUrl(m.name + '.pdf');
+function mocks() {
+  let h = `<div class="top"><div><h1>Mock papers</h1><p class="note" style="max-width:64ch">Twelve complete papers in two sets, in the OCR Gateway A Higher format: 15 multiple choice marks, then 75 marks of written questions, including two 6-mark questions. Sit one in 1 h 45 min, check Section A, then mark Section B with AI or with the mark scheme. These are original practice papers, not real OCR papers.</p></div></div>`;
+  const card = m => { const sc = mockScore(m);
+    return `<div class="mock" style="--c:var(--${SUBJ[m.subject]})"><a href="#m-${m.code}" style="text-decoration:none;color:inherit"><b>${esc(m.name)}</b><span class="note">${esc(m.covers)}</span><div class="note" style="margin-top:8px">${sc.any ? `Score so far: ${sc.total} / 90` : 'Not started'}</div></a><div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn" href="#m-${m.code}">Sit it online</a><a class="btn alt" href="${pdfOf(m)}" target="_blank" rel="noopener" download>Printable PDF ↓</a></div></div>`; };
+  const grid = ms => `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${ms.map(card).join('')}</div>`;
+  h += `<h2 class="sec">Set A</h2>` + grid(MOCKS.filter(m => !m.code.endsWith('B')));
+  if (MOCKS.some(m => m.code.endsWith('B'))) h += `<h2 class="sec">Set B</h2><p class="note">A second set with new questions. Try it after Set A, or use it as a final mock.</p>` + grid(MOCKS.filter(m => m.code.endsWith('B')));
+  h += `<div class="top" style="margin-top:28px"><div><h2 style="font-family:var(--fh);margin:0 0 6px">Print or use offline</h2><p class="note" style="max-width:64ch">Print a paper for a timed sit at a desk, then mark it with the mark schemes. The offline copy is the whole site in one file: it works without internet, except AI marking and the links to real papers.</p></div></div>
+  <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn" href="${fileUrl('Mock papers mark schemes.pdf')}" target="_blank" rel="noopener" download>Mark schemes for all twelve papers (PDF) ↓</a><a class="btn alt" href="${fileUrl('Science practice room (offline).html')}" download>Offline copy of this site ↓</a></div>`;
+  app.innerHTML = h;
+}
+function mockScore(t) {
+  const checked = !!S.checked[t.code];
+  let a = 0; t.mcq.forEach((q,i) => { const r = S.mcq[t.code+'-m'+(i+1)]; if (checked && r?.ok) a++; });
+  let b = 0, done = 0; t.sq.forEach(q => { const r = S.sq[t.code+'-q'+q.n]; if (r && r.score != null) { b += Math.min(q.marks, r.score); done++; } });
+  return {a, b, done, checked, total: a + b, any: checked || done > 0};
+}
+function mockSum(t) {
+  const el = $('#msum'); if (!el) return; const s = mockScore(t);
+  el.textContent = `Section A: ${s.checked ? s.a + ' / 15' : 'not checked'} · Section B: ${s.b} / 75 (${s.done} of ${t.sq.length} questions marked) · Total: ${s.total} / 90`;
+}
+const fmt = sec => { sec = Math.max(0, Math.round(sec)); const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), x = sec%60; return `${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`; };
+function setupTimer(code) {
+  const T = S.timers[code] = S.timers[code] || {left: 6300, started: null};
+  const left = () => T.started ? T.left - (Date.now() - T.started)/1000 : T.left;
+  const draw = () => { const l = left(); const c = $('#clock'); if (!c) return; c.textContent = l <= 0 ? 'Time is up' : fmt(l); $('#tgo').textContent = T.started ? 'Pause' : (T.left < 6300 ? 'Resume' : 'Start'); if (l <= 0 && T.started) { T.left = 0; T.started = null; save(); } };
+  $('#tgo').addEventListener('click', () => { if (T.started) { T.left = left(); T.started = null; } else if (left() > 0) T.started = Date.now(); save(); draw(); });
+  $('#treset').addEventListener('click', () => { T.left = 6300; T.started = null; save(); draw(); });
+  clearInterval(tick); tick = setInterval(draw, 1000); draw();
+}
+
+// ---- side by side: a real paper (the student's own PDF) next to answer boxes ----
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let pdfLib = null;
+async function loadPdfLib() {
+  if (pdfLib) return pdfLib;
+  await new Promise((res, rej) => { const s = document.createElement('script'); s.src = PDFJS + 'pdf.min.js'; s.onload = res; s.onerror = () => rej(new Error('lib')); document.head.appendChild(s); });
+  const lib = window.pdfjsLib;
+  try { const src = await fetch(PDFJS + 'pdf.worker.min.js').then(r => r.text()); lib.GlobalWorkerOptions.workerPort = new Worker(URL.createObjectURL(new Blob([src], {type:'text/javascript'}))); }
+  catch (e) { lib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; }
+  return pdfLib = lib;
+}
+const ST = {subject:'Biology', series:SERIES[0], paper:3, docs:{paper:null, ms:null}, names:{paper:'', ms:''}, view:'paper'};
+const studyKey = () => `${ST.subject}|${ST.series}|${ST.paper}`;
+const studyList = () => (S.study = S.study || {}, S.study[studyKey()] = S.study[studyKey()] || []);
+
+// PDFs are kept on this device (IndexedDB) so they reopen by themselves next visit
+const pdfStore = (() => {
+  let dbp = null;
+  const open = () => dbp = dbp || new Promise((res, rej) => { const r = indexedDB.open('spr-pdfs', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const run = (mode, fn) => open().then(db => new Promise((res, rej) => { const tx = db.transaction('files', mode), st = tx.objectStore('files'), q = fn(st); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); }));
+  return {
+    get: k => run('readonly', st => st.get(k)).catch(() => null),
+    put: (k, v) => run('readwrite', st => st.put(v, k)).catch(() => null),
+    del: k => run('readwrite', st => st.delete(k)).catch(() => null),
+  };
+})();
+ST.loadedKey = null; ST.found = {paper: null};
+async function openPdf(bytes) { const lib = await loadPdfLib(); return lib.getDocument({data: new Uint8Array(bytes)}).promise; }
+async function restorePdfs() {
+  const key = studyKey(); if (ST.loadedKey === key) return false;
+  ST.loadedKey = key; ST.docs = {paper: null, ms: null}; ST.names = {paper: '', ms: ''}; ST.found = {paper: null}; ST.view = 'paper';
+  let any = false;
+  for (const w of ['paper', 'ms']) {
+    const rec = await pdfStore.get(key + '|' + w);
+    if (rec && rec.bytes) { try { ST.docs[w] = await openPdf(rec.bytes.slice(0)); ST.names[w] = rec.name; any = true; } catch (e) {} }
+  }
+  return any;
+}
+// find question numbers and their marks in the paper's text, e.g. 17(b)(ii) [2]
+async function findQuestions(doc) {
+  const out = []; let q = '', part = '', sub = '';
+  for (let p = 1; p <= doc.numPages; p++) {
+    const page = await doc.getPage(p), w = page.getViewport({scale: 1}).width;
+    const items = (await page.getTextContent()).items.filter(it => it.str && it.str.trim())
+      .map(it => ({s: it.str.trim(), x: it.transform[4], y: it.transform[5]}))
+      .sort((a, b) => Math.abs(b.y - a.y) > 3 ? b.y - a.y : a.x - b.x);
+    for (const it of items) {
+      const s = it.s;
+      const num = s.match(/^(\d{1,2})\b/);
+      if (num && it.x < w * 0.16 && +num[1] >= 1 && +num[1] <= 40 && !/^\d+\s*(cm|mm|g|kg|s|m|%|°)/.test(s)) { q = num[1]; part = ''; sub = ''; }
+      const pa = s.match(/^\(([a-h])\)/); if (pa && q) { part = pa[1]; sub = ''; }
+      const sb = s.match(/^\((i{1,3}|iv|v|vi)\)/); if (sb && q) sub = sb[1];
+      const mk = s.match(/\[(\d{1,2})\]\s*$/);
+      if (mk && q && !/total/i.test(s)) {
+        const label = q + (part ? `(${part})` : '') + (sub ? `(${sub})` : '');
+        if (!out.some(o => o.label === label)) out.push({label, marks: +mk[1], page: p});
+      }
+    }
+  }
+  return out;
+}
+function study() {
+  const c = `var(--${SUBJ[ST.subject]})`, key = studyKey();
+  app.innerHTML = `<div style="--c:${c}"><div class="top"><div><h1>Past paper side by side</h1><p class="note" style="max-width:70ch">Download a real paper and its mark scheme from the link, then open them here. The paper shows on the left and your answers go on the right. The PDFs are saved on this device, so they open by themselves next time.</p></div></div>
+  <div class="row" style="flex-wrap:wrap;gap:8px">
+    <select id="s-subj" aria-label="Subject">${['Biology','Chemistry','Physics'].map(s=>`<option ${s===ST.subject?'selected':''}>${s}</option>`).join('')}</select>
+    <select id="s-series" aria-label="Series">${SERIES.map(s=>`<option ${s===ST.series?'selected':''}>${s}</option>`).join('')}</select>
+    <select id="s-paper" aria-label="Paper"><option value="3" ${ST.paper==3?'selected':''}>Paper 3</option><option value="4" ${ST.paper==4?'selected':''}>Paper 4</option></select>
+    <a class="btn alt" href="${LINKS[ST.subject].papers}" target="_blank" rel="noopener">Get ${ST.subject} papers ↗</a>
+  </div>
+  <div class="timer"><span class="clock" id="clock">1:45:00</span><button class="btn" id="tgo">Start</button><button class="btn alt" id="treset">Reset timer</button><span class="sum" id="s-total"></span></div>
+  <div class="study">
+    <section class="spane">
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin:0 0 8px">
+        <label class="btn">${ST.docs.paper ? 'Change paper' : 'Open paper PDF'}<input type="file" accept="application/pdf,.pdf" id="s-fp" hidden></label>
+        <label class="btn alt">${ST.docs.ms ? 'Change mark scheme' : 'Open mark scheme PDF'}<input type="file" accept="application/pdf,.pdf" id="s-fm" hidden></label>
+        <span class="seg" role="group" aria-label="Show"><button class="btn alt" id="v-paper" aria-pressed="${ST.view==='paper'}">Paper</button><button class="btn alt" id="v-ms" aria-pressed="${ST.view==='ms'}">Mark scheme</button></span>
+      </div>
+      <div class="row" style="margin:0 0 8px;justify-content:space-between"><span class="note" id="s-page"></span>${ST.docs.paper || ST.docs.ms ? '<button class="lnk" id="s-forget">Remove saved PDFs from this device</button>' : ''}</div>
+      <div class="pages" id="pages"><p class="note" style="padding:30px">${ST.loadedKey === key ? `Open the ${ST.subject} ${ST.series} Paper ${ST.paper} PDF to see it here.` : 'Looking for saved PDFs…'}</p></div>
+    </section>
+    <section class="apane">
+      <h2 style="font-size:20px;margin:0 0 6px">Your answers</h2>
+      <div id="s-chips"></div>
+      <details class="addq"${ST.docs.paper ? '' : ' open'}><summary>Add an answer box yourself</summary>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><input type="text" id="s-q" placeholder="Question, e.g. 17(b)" aria-label="Question number" style="width:10em"><input type="number" id="s-m" min="1" max="12" value="3" aria-label="Marks" style="width:5em"><span class="note">marks</span><button class="btn" id="s-add">Add answer box</button></div></details>
+      <div id="s-list"></div>
+      <div class="row" id="s-allrow" hidden><button class="btn alt" id="s-markall">Mark all unmarked answers with AI</button><span class="note" id="s-allmsg" role="status"></span></div>
+    </section>
+  </div></div>`;
+  const re = () => study();
+  $('#s-subj').onchange = e => { ST.subject = e.target.value; re(); };
+  $('#s-series').onchange = e => { ST.series = e.target.value; re(); };
+  $('#s-paper').onchange = e => { ST.paper = +e.target.value; re(); };
+  for (const [id, w] of [['#s-fp','paper'],['#s-fm','ms']]) $(id).onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    $('#pages').innerHTML = '<p class="note" style="padding:30px">Opening…</p>';
+    try {
+      const bytes = await f.arrayBuffer();
+      ST.docs[w] = await openPdf(bytes.slice(0)); ST.names[w] = f.name; ST.view = w; ST.loadedKey = key;
+      if (w === 'paper') ST.found.paper = null;
+      pdfStore.put(key + '|' + w, {name: f.name, bytes});
+      re();
+    } catch (err) { $('#pages').innerHTML = `<p class="note" style="padding:30px">${err.message==='lib' ? 'The PDF viewer could not load. Check your internet connection and try again.' : 'That file could not be opened as a PDF.'}</p>`; }
+  };
+  $('#v-paper').onclick = () => { ST.view = 'paper'; re(); };
+  $('#v-ms').onclick = () => { ST.view = 'ms'; re(); };
+  if ($('#s-forget')) $('#s-forget').onclick = async () => { await pdfStore.del(key + '|paper'); await pdfStore.del(key + '|ms'); ST.loadedKey = null; re(); };
+  $('#s-add').onclick = () => {
+    const q = $('#s-q').value.trim(); if (!q) { $('#s-q').focus(); return; }
+    studyList().push({q, marks: Math.max(1, Math.min(12, +$('#s-m').value || 1)), page: curPage(), mspage: '', ans: '', score: null});
+    save(); $('#s-q').value = ''; drawList(); drawChips();
+  };
+  $('#s-markall').onclick = markAll;
+  setupTimer('study|' + key);
+  drawList();
+  if (ST.loadedKey !== key) restorePdfs().then(() => { if (location.hash === '#study' && studyKey() === key) re(); });
+  else { drawPages(); drawChips(); }
+}
+async function drawChips() {
+  const el = $('#s-chips'); if (!el) return;
+  const doc = ST.docs.paper; if (!doc) { el.innerHTML = ''; return; }
+  if (!ST.found.paper) { el.innerHTML = '<p class="note">Finding the questions in this paper…</p>'; try { ST.found.paper = await findQuestions(doc); } catch (e) { ST.found.paper = []; } }
+  if (!$('#s-chips')) return;
+  const have = new Set(studyList().map(x => x.q.replace(/\s/g, '')));
+  const all = ST.found.paper, p = curPage(), view = ST.view;
+  if (!all.length) { el.innerHTML = '<p class="note">Question numbers could not be read from this PDF. Add answer boxes yourself below.</p>'; return; }
+  const here = view === 'paper' ? all.filter(x => x.page === p) : [];
+  const left = all.filter(x => !have.has(x.label)).length;
+  el.innerHTML = `<div class="chips"><p class="note" style="margin:0 0 6px">${here.length ? `Questions on page ${p}: tap one to add an answer box.` : view === 'paper' ? `No marked questions on page ${p}. Scroll the paper to find one.` : 'Switch to the paper to add questions.'}</p>
+    <div class="row" style="margin:0;gap:6px">${here.map(x => `<button class="chip" data-chip="${esc(x.label)}" ${have.has(x.label) ? 'disabled aria-disabled="true"' : ''}>${esc(x.label)} <span>[${x.marks}]</span></button>`).join('')}</div>
+    ${left ? `<button class="lnk" id="s-addall" style="margin-top:6px">Add boxes for all ${left} remaining questions in the paper</button>` : ''}</div>`;
+  const add = x => studyList().push({q: x.label, marks: x.marks, page: x.page, mspage: '', ans: '', score: null});
+  el.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { const x = all.find(y => y.label === b.dataset.chip); if (x && !have.has(x.label)) { add(x); save(); drawList(); drawChips(); } });
+  const aa = $('#s-addall'); if (aa) aa.onclick = () => { all.filter(x => !have.has(x.label)).forEach(add); save(); drawList(); drawChips(); };
+}
+function curPage() {
+  const box = $('#pages'); if (!box) return 1; let best = 1, top = Infinity;
+  box.querySelectorAll('canvas[data-p]').forEach(cv => { const d = Math.abs(cv.offsetTop - box.scrollTop); if (d < top) { top = d; best = +cv.dataset.p; } });
+  return best;
+}
+async function drawPages() {
+  const doc = ST.docs[ST.view], box = $('#pages'); if (!doc) { if (ST.view==='ms' && ST.docs.paper) box.innerHTML = '<p class="note" style="padding:30px">Open the mark scheme PDF to see it here.</p>'; return; }
+  box.innerHTML = ''; const w = box.clientWidth - 24;
+  for (let p = 1; p <= doc.numPages; p++) {
+    if (!document.body.contains(box)) return;
+    const page = await doc.getPage(p), v0 = page.getViewport({scale:1}), scale = w / v0.width, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const vp = page.getViewport({scale: scale * dpr}), cv = document.createElement('canvas');
+    cv.width = vp.width; cv.height = vp.height; cv.style.width = (vp.width/dpr) + 'px'; cv.dataset.p = p; cv.setAttribute('aria-label', `Page ${p}`);
+    box.appendChild(cv); await page.render({canvasContext: cv.getContext('2d'), viewport: vp}).promise;
+  }
+  let last = 0, t = null;
+  const lab = () => { const el = $('#s-page'); if (el) el.textContent = `${ST.view==='ms'?'Mark scheme':'Paper'}, page ${curPage()} of ${doc.numPages}`; clearTimeout(t); t = setTimeout(() => { const p = curPage(); if (p !== last) { last = p; drawChips(); } }, 200); };
+  box.onscroll = lab; lab();
+}
+async function markAll() {
+  const L = studyList(), btn = $('#s-markall'), msg = $('#s-allmsg');
+  const todo = L.map((x, i) => [x, i]).filter(([x]) => x.score == null && (x.ans || '').trim());
+  if (!todo.length) { msg.textContent = 'Nothing to mark: write some answers first.'; return; }
+  btn.disabled = true;
+  for (let n = 0; n < todo.length; n++) {
+    msg.textContent = `Marking ${n + 1} of ${todo.length}…`;
+    const b = document.querySelector(`[data-ai="${todo[n][1]}"]`); if (!b) continue;
+    await studyMark(todo[n][1], b);
+  }
+  btn.disabled = false; const m = $('#s-allmsg'); if (m) m.textContent = 'Done.';
+}
+async function pageJpeg(doc, p) {
+  if (!doc || !p || p < 1 || p > doc.numPages) return null;
+  const page = await doc.getPage(p), v0 = page.getViewport({scale:1}), vp = page.getViewport({scale: 1500 / Math.max(v0.width, v0.height)});
+  const cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+  await page.render({canvasContext: ctx, viewport: vp}).promise;
+  return new Promise(r => cv.toBlob(r, 'image/jpeg', 0.85));
+}
+function drawList() {
+  const L = studyList(), el = $('#s-list'); if (!el) return;
+  const done = L.filter(x => x.score != null), got = done.reduce((a,x) => a + x.score, 0), of = done.reduce((a,x) => a + x.marks, 0);
+  $('#s-total').textContent = L.length ? `${got} / ${of} marks from ${done.length} marked answer${done.length===1?'':'s'}` : 'No answers yet';
+  const ar = $('#s-allrow'); if (ar) ar.hidden = !L.some(x => x.score == null && (x.ans || '').trim());
+  el.innerHTML = L.length ? L.map((x,i) => `<div class="card" data-i="${i}">
+    <div class="row" style="justify-content:space-between;margin:0"><b>Question ${esc(x.q)} <span class="note">· ${x.marks} mark${x.marks>1?'s':''}</span></b><button class="lnk" data-del="${i}" aria-label="Delete answer to ${esc(x.q)}">Delete</button></div>
+    <div class="row" style="gap:8px;margin:6px 0;flex-wrap:wrap"><label class="note">On paper page <input type="number" min="1" data-k="page" value="${x.page||''}" style="width:4.5em"></label><label class="note">Mark scheme page <input type="number" min="1" data-k="mspage" value="${x.mspage||''}" placeholder="—" style="width:4.5em"></label></div>
+    <textarea data-k="ans" placeholder="Write your answer as you would in the exam.">${esc(x.ans||'')}</textarea>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-ai="${i}">Mark with AI</button><label class="note">My mark <input type="number" min="0" max="${x.marks}" data-k="score" value="${x.score ?? ''}" style="width:4.5em"> / ${x.marks}</label></div>
+    <div class="ai" ${x.fb ? '' : 'hidden'}>${x.fb ? fbHTML(x) : ''}</div></div>`).join('')
+    : '<p class="note" style="margin-top:14px">Type a question number and its marks, then press Add answer box. The page you are looking at on the left is saved with it, so the AI marker can see the question.</p>';
+  el.querySelectorAll('[data-k]').forEach(inp => inp.addEventListener('change', () => {
+    const x = L[+inp.closest('[data-i]').dataset.i], k = inp.dataset.k;
+    x[k] = k === 'ans' ? inp.value : inp.value === '' ? (k==='score' ? null : '') : (k==='score' ? Math.max(0, Math.min(x.marks, Math.round(+inp.value))) : Math.max(1, Math.round(+inp.value)));
+    save(); if (k === 'score') drawList();
+  }));
+  el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { L.splice(+b.dataset.del, 1); save(); drawList(); drawChips(); });
+  el.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => studyMark(+b.dataset.ai, b));
+}
+function fbHTML(x) {
+  const f = x.fb; if (typeof f === 'string') return esc(f);
+  return `<b>${f.score} / ${x.marks}${f.estimate ? ' (estimate: no mark scheme page given)' : ''}</b>${f.earned?.length ? '<div style="margin-top:6px"><b>You got credit for</b><ul>'+f.earned.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>' : ''}${f.missing?.length ? '<div><b>Missing</b><ul>'+f.missing.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>' : ''}${f.tip ? '<div>'+esc(f.tip)+'</div>' : ''}`;
+}
+async function studyMark(i, btn) {
+  const L = studyList(), x = L[i], card = btn.closest('.card'), out = card.querySelector('.ai');
+  x.ans = card.querySelector('textarea').value; save(); out.hidden = false;
+  const msg = t => { x.fb = t; save(); out.innerHTML = esc(t); };
+  if (!sample) return msg('AI marking needs you to be signed in to Claude. Open the mark scheme on the left and type your own mark.');
+  if (!sampleImages) return msg('The AI marker cannot see pages in this view. Mark it with the mark scheme on the left.');
+  if (!ST.docs.paper) return msg('Open the paper PDF on the left first, so the marker can see the question.');
+  if (!x.ans.trim()) return msg('Write your answer first.');
+  btn.disabled = true; out.textContent = 'Marking…';
+  try {
+    const qp = await pageJpeg(ST.docs.paper, +x.page), np = await pageJpeg(ST.docs.paper, +x.page + 1), ms = await pageJpeg(ST.docs.ms, +x.mspage);
+    const images = [qp, np, ms].filter(Boolean);
+    const prompt = `You are an experienced OCR GCSE (Gateway A, Higher) ${ST.subject} examiner. Mark one student's answer to question ${x.q} of ${ST.subject} ${ST.series} Paper ${ST.paper}, worth ${x.marks} marks.
+Attached images: page ${x.page} of the question paper${np ? ' and the page after it' : ''} (find question ${x.q} there)${ms ? ', then the mark scheme page' : ''}.
+STUDENT ANSWER:
+${x.ans}
+${ms ? 'Mark strictly by the mark scheme image.' : 'No mark scheme page was given: mark as an OCR examiner would, from the specification, and set estimate to true.'}
+Give a mark only for each creditable point, accept clear equivalent wording, and never exceed ${x.marks}. For a 6-mark question use OCR's levels of response. If question ${x.q} is not on these pages, say so in tip and give score 0.
+Reply as JSON only: {"score": integer, "estimate": boolean, "earned": [short strings], "missing": [short strings], "tip": "one or two sentences to the student as 'you'"}`;
+    const r = await sample.json(prompt, {modelTier:'default', images});
+    const score = Math.max(0, Math.min(x.marks, Math.round(+r.score || 0)));
+    x.fb = {score, estimate: !ms || !!r.estimate, earned: (r.earned||[]).map(String).slice(0,8), missing: (r.missing||[]).map(String).slice(0,8), tip: String(r.tip||'')};
+    x.score = score; save(); drawList();
+  } catch (e) { msg('The marker could not answer just now. Try again, or mark it yourself with the mark scheme.'); }
+  finally { btn.disabled = false; }
+}
+
+// ---- class questions: written by the teacher in the editor, shared with every student ----
+let DB = null, ASSETS = null, CAN_EDIT = false, CLASSQ = [], CLASS = [], classState = 'loading';
+const classCode = topic => topic + 'c';
+function buildClass() {
+  const by = {};
+  [...CLASSQ].sort((a,b) => (a.created||0) - (b.created||0)).forEach(q => (by[q.topic] = by[q.topic] || []).push(q));
+  CLASS = Object.entries(by).map(([tc, qs]) => {
+    const base = BANK.find(t => t.code === tc); if (!base) return null;
+    const mcq = [], sq = [];
+    qs.forEach(q => {
+      if (q.type === 'mcq') {
+        const ai = Math.max(0, 'ABCD'.indexOf(q.ans));
+        mcq.push({key: classCode(tc)+'-'+q.id, q: q.text||'', img: q.img||'', opts: ['A','B','C','D'].map((l,n) => [l, (q.opts||[])[n]||'']), ans: 'ABCD'[ai],
+          why: [0,1,2,3].map(n => { const w = ((q.why||[])[n]||'').trim(); return n===ai ? 'Correct. ' + (w || 'This is the right answer.') : (w || 'This is not the right answer.'); })});
+      } else {
+        const pts = (q.scheme||'').split('\n').map(s=>s.trim()).filter(Boolean);
+        const levels = (q.levels||'').split('\n').map(s=>s.trim()).filter(Boolean);
+        sq.push({key: classCode(tc)+'-'+q.id, n: 0, text: q.text||'', img: q.img||'', marks: Math.max(1, +q.marks||1), scheme: pts.map(p => ['', p, '']), levels: levels.length ? levels : null});
+      }
+    });
+    sq.forEach((q,i) => q.n = mcq.length + i + 1);
+    return {code: classCode(tc), name: base.name + ': class questions', subject: base.subject, mcq, sq, cls: true, topic: tc, total: 'These questions were added by your teacher.'};
+  }).filter(Boolean);
+}
+(async () => {
+  try {
+    DB = await window.claude?.use?.('db');
+    const user = await window.claude?.use?.('user');
+    CAN_EDIT = !!(await user?.canEdit());
+    try { UID = await user?.id(); } catch (e) { UID = null; }
+    if (CAN_EDIT) { const nv = document.querySelector('nav'); if (nv && !$('#n-students')) { const a = document.createElement('a'); a.href = '#students'; a.id = 'n-students'; a.textContent = 'Students'; nv.appendChild(a); } }
+    if (CAN_EDIT) ASSETS = await window.claude.use('assets');
+  } catch (e) { DB = null; }
+  if (!DB) { classState = 'off'; if (location.hash === '#class') route(); return; }
+  const timer = setTimeout(() => { if (classState === 'loading') { classState = 'slow'; refreshClass(); } }, 10000);
+  DB.collection('classq').onSnapshot(snap => {
+    CLASSQ = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+    if (!snap.metadata.fromCache) { clearTimeout(timer); classState = 'ready'; } else if (classState === 'loading') classState = 'cached';
+    buildClass(); refreshClass();
+  }, () => { clearTimeout(timer); classState = 'error'; refreshClass(); });
+})();
+function refreshClass() {
+  const h = location.hash;
+  if (h === '#class') { if ($('#ed') || $('#cl-list')) { if (CAN_EDIT && DB && !$('#ed')) classPage(); else drawClassList(); } else classPage(); }
+  else if (h === '#home' || h === '' ) home();
+}
+const blobUrl = id => '/_blob/' + encodeURIComponent(id);
+let EDIT = null, LAST = {topic: 'B1', type: 'mcq'}; // question being edited; last topic and type used
+function classPage() {
+  const intro = CAN_EDIT
+    ? 'Add your own questions here. Every student who opens this site sees them under each topic, with click-to-answer feedback for multiple choice and AI marking for written answers.'
+    : 'Extra questions your teacher has added. Pick a topic to practise.';
+  let h = `<div class="top"><div><h1>Class questions</h1><p class="note" style="max-width:66ch">${intro}</p></div></div>`;
+  if (classState === 'off') h += `<p class="card">Class questions need you to be signed in to Claude.</p>`;
+  if (classState === 'error') h += `<p class="card">Class questions could not be loaded just now. Try again later.</p>`;
+  if (classState === 'slow') h += `<p class="note">Still loading class questions…</p>`;
+  if (CAN_EDIT && DB) h += editorHTML();
+  h += `<div id="cl-list"></div>`;
+  app.innerHTML = h;
+  if (CAN_EDIT && DB) wireEditor();
+  drawClassList();
+}
+function drawClassList() {
+  const el = $('#cl-list'); if (!el) return;
+  if (!CLASS.length) { el.innerHTML = classState === 'loading' ? '<p class="note">Loading…</p>' : `<p class="note" style="margin-top:20px">${CAN_EDIT ? 'No questions yet. Your first one will appear here.' : 'Your teacher has not added any questions yet.'}</p>`; return; }
+  let h = '';
+  for (const name of ['Biology','Chemistry','Physics']) {
+    const ts = CLASS.filter(t => t.subject === name).sort((a,b) => BANK.findIndex(x=>x.code===a.topic) - BANK.findIndex(x=>x.code===b.topic)); if (!ts.length) continue;
+    h += `<section class="subj"><h2><i style="background:var(--${SUBJ[name]})"></i>${name}</h2><div class="grid">` +
+      ts.map(t => { const s = topicScore(t), pct = s.total ? Math.round(100*s.got/s.total) : 0;
+        return elTile(BANK.find(x=>x.code===t.topic), '#t-'+t.code, `${t.mcq.length + t.sq.length} question${t.mcq.length + t.sq.length === 1 ? '' : 's'}${s.max ? `, ${s.got} of ${s.max} marks so far` : ''}`, pct, `var(--${SUBJ[name]})`); }).join('') + `</div></section>`;
+  }
+  if (CAN_EDIT) {
+    h += `<h2 class="sec">All your questions (${CLASSQ.length})</h2>` + [...CLASSQ].sort((a,b) => (b.created||0)-(a.created||0)).map(q => `<div class="card qrow"><div><b>${esc(q.topic)} · ${q.type==='mcq' ? 'Multiple choice' : (q.marks||1) + ' mark' + ((q.marks||1)>1?'s':'')}</b><div class="note clip">${esc(q.text||'')}</div></div><div class="row" style="margin:0;gap:6px"><button class="btn alt" data-edit="${esc(q.id)}">Edit</button><button class="btn alt" data-delq="${esc(q.id)}">Delete</button></div></div>`).join('');
+  }
+  el.innerHTML = h;
+  el.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { EDIT = CLASSQ.find(q => q.id === b.dataset.edit) || null; classPage(); window.scrollTo(0,0); });
+  el.querySelectorAll('[data-delq]').forEach(b => b.onclick = async () => {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; return; }
+    b.disabled = true;
+    try { await DB.doc('classq/' + b.dataset.delq).delete(); } catch (e) { b.textContent = 'Could not delete'; }
+  });
+}
+function editorHTML() {
+  const q = EDIT || {topic: LAST.topic, type: LAST.type, marks: 3};
+  const subj = q.topic ? BANK.find(t=>t.code===q.topic)?.subject : (q.subject || 'Biology');
+  const topics = BANK.filter(t => t.subject === subj);
+  return `<form class="card editor" id="ed" autocomplete="off"><h2 style="font-size:20px;margin:0 0 10px">${EDIT ? 'Edit question' : 'Add a question'}</h2>
+  <div class="row" style="flex-wrap:wrap;gap:8px">
+    <select id="ed-subj" aria-label="Subject">${['Biology','Chemistry','Physics'].map(s=>`<option ${s===subj?'selected':''}>${s}</option>`).join('')}</select>
+    <select id="ed-topic" aria-label="Topic">${topics.map(t=>`<option value="${t.code}" ${t.code===q.topic?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
+    <span class="seg" role="radiogroup" aria-label="Question type"><button type="button" class="btn alt" data-type="mcq" aria-pressed="${q.type==='mcq'}">Multiple choice</button><button type="button" class="btn alt" data-type="written" aria-pressed="${q.type!=='mcq'}">Written answer</button></span>
+  </div>
+  <label for="ed-text">Question</label><textarea id="ed-text" placeholder="Type the question. For a written question, include parts like (a), (b) and their marks in brackets.">${esc(q.text||'')}</textarea>
+  <label>Diagram or picture (optional)</label>
+  <div class="row" style="gap:8px;flex-wrap:wrap">${ASSETS ? `<label class="btn alt">Choose image<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" id="ed-img" hidden></label>` : '<span class="note">Pictures can be added only by people who can edit this site.</span>'}<span id="ed-imgbox">${q.img ? `<img src="${blobUrl(q.img)}" alt="" class="thumb"><button type="button" class="lnk" id="ed-imgx">Remove</button>` : ''}</span></div>
+  <div id="ed-mcq" ${q.type==='mcq'?'':'hidden'}>
+    <p class="note" style="margin:12px 0 4px">Options: tick the correct one. Explanations are optional but help students learn why.</p>
+    ${[0,1,2,3].map(n => `<div class="optrow"><label class="note"><input type="radio" name="ed-ans" value="${'ABCD'[n]}" ${(q.ans||'A')==='ABCD'[n]?'checked':''}> ${'ABCD'[n]}</label><input type="text" data-opt="${n}" placeholder="Option ${'ABCD'[n]}" value="${esc((q.opts||[])[n]||'')}" aria-label="Option ${'ABCD'[n]}"><input type="text" data-why="${n}" placeholder="Why it is right or wrong (optional)" value="${esc((q.why||[])[n]||'')}" aria-label="Explanation for option ${'ABCD'[n]}"></div>`).join('')}
+  </div>
+  <div id="ed-written" ${q.type==='mcq'?'hidden':''}>
+    <label for="ed-marks">Total marks</label><input type="number" id="ed-marks" min="1" max="12" value="${q.marks||3}" style="width:6em">
+    <label for="ed-scheme">Mark scheme: one marking point per line</label><textarea id="ed-scheme" placeholder="e.g. (a) higher resolution (1)&#10;(a) ribosomes smaller than 200 nm (1)">${esc(q.scheme||'')}</textarea>
+    <label for="ed-levels">Levels for a 6-mark question (optional, one per line)</label><textarea id="ed-levels" style="min-height:70px" placeholder="Level 3 (5–6 marks): …">${esc(q.levels||'')}</textarea>
+  </div>
+  <div class="row" style="gap:8px"><button class="btn" id="ed-save" type="submit">${EDIT ? 'Save changes' : 'Add question'}</button>${EDIT ? '<button type="button" class="btn alt" id="ed-cancel">Cancel</button>' : ''}<span class="note" id="ed-msg" role="status"></span></div>
+  </form>`;
+}
+function wireEditor() {
+  let type = (EDIT && EDIT.type) || 'mcq', img = (EDIT && EDIT.img) || '';
+  $('#ed-subj').onchange = e => { const tps = BANK.filter(t => t.subject === e.target.value); $('#ed-topic').innerHTML = tps.map(t=>`<option value="${t.code}">${esc(t.name)}</option>`).join(''); };
+  app.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { type = b.dataset.type; app.querySelectorAll('[data-type]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ed-mcq').hidden = type !== 'mcq'; $('#ed-written').hidden = type === 'mcq'; });
+  const drawImg = () => { $('#ed-imgbox').innerHTML = img ? `<img src="${blobUrl(img)}" alt="" class="thumb"><button type="button" class="lnk" id="ed-imgx">Remove</button>` : ''; const x = $('#ed-imgx'); if (x) x.onclick = () => { img = ''; drawImg(); }; };
+  drawImg();
+  const fi = $('#ed-img');
+  if (fi) fi.onchange = async () => {
+    const f = fi.files[0]; if (!f) return; const msg = $('#ed-msg'); msg.textContent = 'Uploading picture…';
+    try { const b = await shrink(f); const r = await ASSETS.upload(b, {type: b.type || 'image/jpeg'}); img = r.id; drawImg(); msg.textContent = ''; }
+    catch (e) { msg.textContent = e && e.code === 'unsupported_type' ? e.message : 'The picture could not be uploaded. Try a smaller PNG or JPEG.'; }
+    fi.value = '';
+  };
+  if ($('#ed-cancel')) $('#ed-cancel').onclick = () => { EDIT = null; classPage(); };
+  $('#ed').onsubmit = async e => {
+    e.preventDefault(); const msg = $('#ed-msg');
+    const doc = {topic: $('#ed-topic').value, type, text: $('#ed-text').value.trim(), img, created: (EDIT && EDIT.created) || Date.now()};
+    if (!doc.text) { msg.textContent = 'Type the question first.'; $('#ed-text').focus(); return; }
+    if (type === 'mcq') {
+      doc.opts = [0,1,2,3].map(n => app.querySelector(`[data-opt="${n}"]`).value.trim());
+      doc.why = [0,1,2,3].map(n => app.querySelector(`[data-why="${n}"]`).value.trim());
+      doc.ans = (app.querySelector('[name=ed-ans]:checked') || {}).value || 'A';
+      if (doc.opts.some(o => !o)) { msg.textContent = 'Fill in all four options.'; return; }
+    } else {
+      doc.marks = Math.max(1, Math.min(12, Math.round(+$('#ed-marks').value || 1)));
+      doc.scheme = $('#ed-scheme').value.trim(); doc.levels = $('#ed-levels').value.trim();
+      if (!doc.scheme) { msg.textContent = 'Add the mark scheme, so answers can be marked.'; $('#ed-scheme').focus(); return; }
+    }
+    $('#ed-save').disabled = true; msg.textContent = 'Saving…';
+    try {
+      if (EDIT) await DB.doc('classq/' + EDIT.id).set(doc); else await DB.collection('classq').add(doc);
+      LAST = {topic: doc.topic, type}; EDIT = null; classPage();
+      $('#ed-msg').textContent = 'Saved. Students can see it now.';
+    } catch (err) {
+      msg.textContent = err && err.code === 'quota_exceeded' ? 'The question store is full. Delete some old questions first.' : err && err.code === 'invalid_argument' ? 'You cannot add questions with your access to this site.' : 'Could not save just now. Try again.';
+      $('#ed-save').disabled = false;
+    }
+  };
+}
+
+// ---- flashcards ----
+let CARDS = {};
+const deckState = code => (S.cards = S.cards || {}, S.cards[code] = S.cards[code] || {known: []}, S.cards[code].srs = S.cards[code].srs || {}, S.cards[code]);
+const GAPS = [1, 3, 7, 14, 30];
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const isDue = (st, i) => !st.known.includes(i) || (st.srs[i] && st.srs[i].d <= today());
+const dueList = code => { const st = deckState(code); return (CARDS[code] || []).map((c, i) => i).filter(i => isDue(st, i)); };
+const fmtDay = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, {weekday: 'long', day: 'numeric', month: 'long'});
+function cardsHome() {
+  const allDue = BANK.reduce((a, t) => a + (CARDS[t.code] ? dueList(t.code).filter(i => deckState(t.code).known.includes(i)).length : 0), 0);
+  let h = `<div class="top"><div><h1>Flashcards</h1><p class="note" style="max-width:64ch">Say the answer out loud, flip the card, then mark it. A card you get right comes back for review after 1 day, then 3, 7, 14 and 30 days, just before you would forget it.</p></div>${allDue ? `<a class="btn" href="#f-review">Review ${allDue} card${allDue === 1 ? '' : 's'} due today</a>` : ''}</div>`;
+  for (const name of ['Biology','Chemistry','Physics']) {
+    h += `<section class="subj"><h2><i style="background:var(--${SUBJ[name]})"></i>${name}</h2><div class="grid">` +
+      BANK.filter(t => t.subject === name && CARDS[t.code]).map(t => { const n = CARDS[t.code].length, st = deckState(t.code), k = st.known.filter(i => i < n).length, due = dueList(t.code).filter(i => st.known.includes(i)).length, pct = Math.round(100*k/n);
+        return elTile(t, '#f-'+t.code, `${n} cards${k ? `, ${k} learnt` : ''}${due ? `, ${due} to review` : ''}`, pct, `var(--${SUBJ[name]})`); }).join('') + `</div></section>`;
+  }
+  app.innerHTML = h;
+}
+function deck(code) {
+  const review = code === 'review';
+  const t = review ? null : BANK.find(x => x.code === code); if (!review && (!t || !CARDS[code])) return cardsHome();
+  const codes = review ? BANK.map(x => x.code).filter(c => CARDS[c]) : [code];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let queue = shuffle(codes.flatMap(c => dueList(c).filter(i => !review || deckState(c).known.includes(i)).map(i => ({c, i})))), flipped = false;
+  const total = codes.reduce((a, c) => a + CARDS[c].length, 0);
+  const color = review ? 'var(--ink)' : `var(--${SUBJ[t.subject]})`;
+  const draw = () => {
+    const k = codes.reduce((a, c) => a + deckState(c).known.filter(i => i < CARDS[c].length).length, 0);
+    let h = `<div style="--c:${color}"><div class="top"><div><a class="crumb" href="#cards">← All flashcards</a><h1>${review ? 'Cards due for review' : esc(t.name)}</h1><p class="note">${review ? `${queue.length} left to review today` : `${k} of ${total} learnt`}</p></div><div class="row">${review ? '' : `<a class="btn alt" href="#t-${code}">Practise questions on this topic</a><button class="btn alt" id="fc-reset">Start again</button>`}</div></div>
+      ${review ? '' : `<div class="bar" style="max-width:640px;margin:0 auto 18px"><i style="width:${Math.round(100*k/total)}%"></i></div>`}`;
+    if (!queue.length) {
+      const next = codes.flatMap(c => Object.values(deckState(c).srs).map(x => x.d)).filter(d => d > today()).sort()[0];
+      h += `<div class="fc done"><div><b style="font-size:24px">${review ? 'All reviews done for today.' : `All ${total} cards learnt.`}</b><p class="note">${next ? `Your next review is on ${fmtDay(next)}.` : 'Come back tomorrow to review them.'} Spacing out reviews is what makes facts stick.</p><div class="row" style="justify-content:center">${review ? '<a class="btn" href="#cards">Back to flashcards</a>' : `<button class="btn" id="fc-again">Go through all cards now anyway</button><a class="btn alt" href="#t-${code}">Try the questions</a>`}</div></div></div>`;
+    } else {
+      const {c, i} = queue[0], [front, back] = CARDS[c][i], tt = BANK.find(x => x.code === c);
+      h += `<button class="fc ${flipped ? 'flip' : ''}" id="fc" style="--c:var(--${SUBJ[tt.subject]})" aria-live="polite" aria-label="${flipped ? 'Answer' : 'Question'}. Press to ${flipped ? 'see the question' : 'show the answer'}">
+        <span class="fc-tag">${review ? esc(tt.name) + ', ' : ''}${flipped ? 'answer' : 'question'}, ${queue.length} left</span><span class="fc-text">${esc(flipped ? back : front)}</span>${flipped ? '' : '<span class="note">Tap or press Space to flip</span>'}</button>
+        <div class="row" style="justify-content:center;gap:10px;margin-top:14px">${flipped ? `<button class="btn alt" id="fc-no">Not yet <span class="note">(1)</span></button><button class="btn" id="fc-yes">Got it <span class="note" style="color:inherit;opacity:.7">(2)</span></button>` : `<button class="btn" id="fc-flip">Show answer</button>`}</div>`;
+    }
+    app.innerHTML = h + '</div>';
+    const rs = $('#fc-reset'); if (rs) rs.onclick = () => { if (rs.dataset.sure !== '1') { rs.dataset.sure = '1'; rs.textContent = 'Tap again to reset'; return; } const st = deckState(code); st.known = []; st.srs = {}; save(); deck(code); };
+    if ($('#fc-again')) $('#fc-again').onclick = () => { queue = shuffle(CARDS[code].map((x, i) => ({c: code, i}))); flipped = false; draw(); };
+    const flip = () => { flipped = !flipped; draw(); ($('#fc-yes') || $('#fc')).focus(); };
+    if ($('#fc')) { $('#fc').onclick = flip; if ($('#fc-flip')) $('#fc-flip').onclick = flip; }
+    if ($('#fc-yes')) $('#fc-yes').onclick = () => mark(true);
+    if ($('#fc-no')) $('#fc-no').onclick = () => mark(false);
+  };
+  const mark = ok => {
+    const it = queue.shift(), st = deckState(it.c), cur = st.srs[it.i];
+    if (ok) { const b = Math.min((cur ? cur.b : 0) + 1, GAPS.length); st.srs[it.i] = {b, d: addDays(GAPS[b - 1])}; if (!st.known.includes(it.i)) st.known.push(it.i); }
+    else { st.srs[it.i] = {b: 0, d: today()}; st.known = st.known.filter(x => x !== it.i); queue.splice(Math.min(queue.length, 3), 0, it); }
+    save(); flipped = false; draw(); const f = $('#fc'); if (f) f.focus();
+  };
+  document.onkeydown = e => {
+    if (!location.hash.startsWith('#f-') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+    if (e.key === ' ' && $('#fc') && document.activeElement !== $('#fc')) { e.preventDefault(); $('#fc').click(); }
+    else if (flipped && queue.length && e.key === '1') mark(false);
+    else if (flipped && queue.length && e.key === '2') mark(true);
+  };
+  draw();
+}
+
+// ---- practice hub: quick quiz, equations drill, command words ----
+const EQS = [
+ {name:'density', k:1, main:'rho', v:{rho:['density','kg/m³',1],m:['mass','kg',1],V:['volume','m³',-1]}, eq:'density = mass ÷ volume', sym:'ρ = m ÷ V', r:{rho:'ρ = m ÷ V',m:'m = ρ × V',V:'V = m ÷ ρ'}, vals:{m:[0.5,20,0.5],V:[0.001,0.02,0.001]}},
+ {name:'speed', k:1, main:'v', v:{v:['speed','m/s',1],d:['distance','m',1],t:['time','s',-1]}, eq:'speed = distance ÷ time', sym:'v = d ÷ t', r:{v:'v = d ÷ t',d:'d = v × t',t:'t = d ÷ v'}, vals:{d:[20,2000,10],t:[2,200,1]}},
+ {name:'acceleration', k:1, main:'a', v:{a:['acceleration','m/s²',1],dv:['change in velocity','m/s',1],t:['time','s',-1]}, eq:'acceleration = change in velocity ÷ time', sym:'a = Δv ÷ t', r:{a:'a = Δv ÷ t',dv:'Δv = a × t',t:'t = Δv ÷ a'}, vals:{dv:[2,40,1],t:[2,20,1]}},
+ {name:'force', k:1, main:'F', v:{F:['force','N',1],m:['mass','kg',1],a:['acceleration','m/s²',1]}, eq:'force = mass × acceleration', sym:'F = m × a', r:{F:'F = m × a',m:'m = F ÷ a',a:'a = F ÷ m'}, vals:{m:[2,1500,1],a:[0.5,10,0.5]}},
+ {name:'weight', k:1, main:'W', v:{W:['weight','N',1],m:['mass','kg',1],g:['gravitational field strength','N/kg',1]}, eq:'weight = mass × gravitational field strength', sym:'W = m × g', r:{W:'W = m × g',m:'m = W ÷ g',g:'g = W ÷ m'}, vals:{m:[1,100,1],g:[10,10,1]}, ask:['W','m']},
+ {name:'momentum', k:1, main:'p', v:{p:['momentum','kg m/s',1],m:['mass','kg',1],v:['velocity','m/s',1]}, eq:'momentum = mass × velocity', sym:'p = m × v', r:{p:'p = m × v',m:'m = p ÷ v',v:'v = p ÷ m'}, vals:{m:[1,1500,1],v:[1,30,1]}},
+ {name:'work done', k:1, main:'W', v:{W:['work done','J',1],F:['force','N',1],d:['distance','m',1]}, eq:'work done = force × distance', sym:'W = F × d', r:{W:'W = F × d',F:'F = W ÷ d',d:'d = W ÷ F'}, vals:{F:[5,5000,5],d:[1,100,1]}},
+ {name:'kinetic energy', k:0.5, main:'Ek', v:{Ek:['kinetic energy','J',1],m:['mass','kg',1],v:['speed','m/s',2]}, eq:'kinetic energy = ½ × mass × speed²', sym:'Ek = ½ × m × v²', r:{Ek:'Ek = ½ × m × v²',m:'m = 2 × Ek ÷ v²',v:'v = √(2 × Ek ÷ m)'}, vals:{m:[0.5,1500,0.5],v:[1,30,1]}},
+ {name:'gravitational potential energy', k:1, main:'Ep', v:{Ep:['gravitational potential energy','J',1],m:['mass','kg',1],g:['gravitational field strength','N/kg',1],h:['height','m',1]}, eq:'potential energy = mass × gravitational field strength × height', sym:'Ep = m × g × h', r:{Ep:'Ep = m × g × h',m:'m = Ep ÷ (g × h)',h:'h = Ep ÷ (m × g)'}, vals:{m:[0.5,80,0.5],g:[10,10,1],h:[1,50,1]}, ask:['Ep','m','h']},
+ {name:'power', k:1, main:'P', v:{P:['power','W',1],E:['energy transferred','J',1],t:['time','s',-1]}, eq:'power = energy transferred ÷ time', sym:'P = E ÷ t', r:{P:'P = E ÷ t',E:'E = P × t',t:'t = E ÷ P'}, vals:{E:[100,90000,100],t:[5,600,5]}},
+ {name:'charge', k:1, main:'Q', v:{Q:['charge','C',1],I:['current','A',1],t:['time','s',1]}, eq:'charge = current × time', sym:'Q = I × t', r:{Q:'Q = I × t',I:'I = Q ÷ t',t:'t = Q ÷ I'}, vals:{I:[0.1,13,0.1],t:[5,600,5]}},
+ {name:'potential difference', k:1, main:'V', v:{V:['potential difference','V',1],I:['current','A',1],R:['resistance','Ω',1]}, eq:'potential difference = current × resistance', sym:'V = I × R', r:{V:'V = I × R',I:'I = V ÷ R',R:'R = V ÷ I'}, vals:{I:[0.1,5,0.1],R:[2,100,1]}},
+ {name:'electrical power (V and I)', k:1, main:'P', v:{P:['power','W',1],V:['potential difference','V',1],I:['current','A',1]}, eq:'power = potential difference × current', sym:'P = V × I', r:{P:'P = V × I',V:'V = P ÷ I',I:'I = P ÷ V'}, vals:{V:[1.5,230,0.5],I:[0.1,13,0.1]}},
+ {name:'electrical power (I and R)', k:1, main:'P', v:{P:['power','W',1],I:['current','A',2],R:['resistance','Ω',1]}, eq:'power = current² × resistance', sym:'P = I² × R', r:{P:'P = I² × R',I:'I = √(P ÷ R)',R:'R = P ÷ I²'}, vals:{I:[0.1,10,0.1],R:[2,200,1]}},
+ {name:'energy transferred (charge and p.d.)', k:1, main:'E', v:{E:['energy transferred','J',1],Q:['charge','C',1],V:['potential difference','V',1]}, eq:'energy transferred = charge × potential difference', sym:'E = Q × V', r:{E:'E = Q × V',Q:'Q = E ÷ V',V:'V = E ÷ Q'}, vals:{Q:[1,500,1],V:[1.5,230,0.5]}},
+ {name:'wave speed', k:1, main:'v', v:{v:['wave speed','m/s',1],f:['frequency','Hz',1],lam:['wavelength','m',1]}, eq:'wave speed = frequency × wavelength', sym:'v = f × λ', r:{v:'v = f × λ',f:'f = v ÷ λ',lam:'λ = v ÷ f'}, vals:{f:[2,1000,1],lam:[0.05,20,0.05]}},
+ {name:'spring force', k:1, main:'F', v:{F:['force','N',1],k:['spring constant','N/m',1],x:['extension','m',1]}, eq:'force = spring constant × extension', sym:'F = k × x', r:{F:'F = k × x',k:'k = F ÷ x',x:'x = F ÷ k'}, vals:{k:[10,500,10],x:[0.01,0.2,0.01]}},
+ {name:'moment', k:1, main:'M', v:{M:['moment','N m',1],F:['force','N',1],d:['distance from the pivot','m',1]}, eq:'moment = force × distance (normal to direction of force)', sym:'M = F × d', r:{M:'M = F × d',F:'F = M ÷ d',d:'d = M ÷ F'}, vals:{F:[5,500,5],d:[0.1,3,0.05]}},
+ {name:'pressure', k:1, main:'p', v:{p:['pressure','Pa',1],F:['force','N',1],A:['area','m²',-1]}, eq:'pressure = force ÷ area', sym:'p = F ÷ A', r:{p:'p = F ÷ A',F:'F = p × A',A:'A = F ÷ p'}, vals:{F:[10,5000,10],A:[0.01,2,0.01]}},
+ {name:'energy from power and time', k:1, main:'E', v:{E:['energy transferred','J',1],P:['power','W',1],t:['time','s',1]}, eq:'energy transferred = power × time', sym:'E = P × t', r:{E:'E = P × t',P:'P = E ÷ t',t:'t = E ÷ P'}, vals:{P:[5,3000,5],t:[10,600,10]}},
+];
+const rnd = ([a,b,s]) => { const n = Math.round((b - a) / s); return +(a + s * Math.floor(Math.random() * (n + 1))).toPrecision(6); };
+const sig = (x, n = 3) => { if (!isFinite(x)) return x; const r = +x.toPrecision(n); return Math.abs(r) >= 1e6 || (Math.abs(r) < 0.001 && r !== 0) ? r.toExponential(2) : String(r); };
+function eqCalcQ(e) {
+  const ask = e.ask || Object.keys(e.v);
+  const target = ask[Math.floor(Math.random() * ask.length)];
+  const val = {}; Object.keys(e.v).filter(k => k !== e.main).forEach(k => val[k] = rnd(e.vals[k]));
+  val[e.main] = e.k * Object.keys(e.v).filter(k => k !== e.main).reduce((a, k) => a * Math.pow(val[k], e.v[k][2]), 1);
+  if (target !== e.main) val[e.main] = +(+val[e.main].toPrecision(3));
+  const given = Object.keys(e.v).filter(k => k !== target);
+  let ans;
+  if (target === e.main) ans = val[e.main];
+  else { const others = given.filter(k => k !== e.main).reduce((a, k) => a * Math.pow(val[k], e.v[k][2]), 1); ans = Math.pow(val[e.main] / (e.k * others), 1 / e.v[target][2]); }
+  const nm = k => e.v[k][0], un = k => e.v[k][1];
+  const text = `Calculate the ${nm(target)} when the ${given.map(k => `${nm(k)} is ${sig(val[k], 4)} ${un(k)}`).join(' and the ')}.`;
+  return {text, ans, unit: un(target), work: `${e.r[target] || e.sym}. Answer: ${sig(ans)} ${un(target)}.`};
+}
+let PRAC = 'quiz';
+function practice() {
+  app.innerHTML = `<div class="top"><div><h1>Practice</h1><p class="note" style="max-width:62ch">Short, quick practice: a mixed quiz from any topics, the Physics equations you must learn, calculation practice with new numbers every time, and what each exam command word wants.</p></div></div>
+  <div class="tabs" role="tablist">${[['quiz','Quick quiz'],['eq','Physics equations'],['calc','Calculations'],['cw','Command words']].map(([k,l]) => `<button class="tab" data-p="${k}" aria-pressed="${PRAC===k}">${l}</button>`).join('')}<a class="tab plinkt" href="#practicals">Practical activities</a><a class="tab mlink" href="#mistakes">Mistakes notebook${mistakeCount() ? ` (${mistakeCount()})` : ''}</a></div><div id="pr"></div>`;
+  app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { PRAC = b.dataset.p; practice(); });
+  ({quiz: quizSetup, eq: eqSetup, calc: calcSetup, cw: commandWords})[PRAC]();
+}
+function quizSetup() {
+  const subs = S.quizSubs || ['Biology','Chemistry','Physics'];
+  $('#pr').innerHTML = `<div class="card"><h2 style="font-size:20px;margin:0 0 8px">Mixed multiple choice</h2>
+   <p class="note">Questions are picked at random from the topics you have been taught. Your answers also count towards each topic's score.</p>
+   <div class="row" style="flex-wrap:wrap;gap:14px">${['Biology','Chemistry','Physics'].map(s => `<label><input type="checkbox" data-qs="${s}" ${subs.includes(s)?'checked':''}> ${s}</label>`).join('')}</div>
+   <label for="qz-top">Topics</label><select id="qz-top"><option value="all">All topics in these subjects</option><option value="weak">My weakest topics</option><option value="new">Questions I have not tried yet</option></select>
+   <label for="qz-n">Number of questions</label><select id="qz-n"><option>10</option><option>20</option><option>30</option></select>
+   <div class="row"><button class="btn" id="qz-go">Start quiz</button></div></div>`;
+  $('#qz-go').onclick = () => {
+    const sel = [...app.querySelectorAll('[data-qs]')].filter(x => x.checked).map(x => x.dataset.qs); if (!sel.length) return;
+    S.quizSubs = sel; save();
+    let pool = [];
+    BANK.filter(t => sel.includes(t.subject)).forEach(t => t.mcq.forEach((q, i) => pool.push({t, i, q, k: t.code + '-m' + (i + 1)})));
+    const mode = $('#qz-top').value;
+    if (mode === 'new') pool = pool.filter(p => !S.mcq[p.k]);
+    if (mode === 'weak') { const weak = weakTopics(sel, 4).map(w => w.t.code); pool = pool.filter(p => weak.includes(p.t.code)); }
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    runQuiz(pool.slice(0, +$('#qz-n').value));
+  };
+}
+function runQuiz(qs) {
+  if (!qs.length) { $('#pr').innerHTML = '<p class="card">No questions match. Try other settings.</p>'; return; }
+  let n = 0, right = 0; const wrong = [];
+  const show = () => {
+    if (n >= qs.length) {
+      const pct = Math.round(100 * right / qs.length);
+      $('#pr').innerHTML = `<div class="card"><h2 style="font-size:24px;margin:0">${right} / ${qs.length} (${pct}%)</h2><p>${pct >= 80 ? 'Great work. Keep it up.' : pct >= 50 ? 'Good effort. Go over the ones you missed.' : 'Keep going: revise these topics and try again.'}</p>
+       ${wrong.length ? `<b>Go over these:</b><ul>${wrong.map(w => `<li><a href="#t-${w.t.code}">${esc(w.t.name)}</a>: ${esc(w.q.q)}</li>`).join('')}</ul>` : ''}
+       <div class="row"><button class="btn" id="qz-again">New quiz</button></div></div>`;
+      $('#qz-again').onclick = quizSetup; markDay(); return;
+    }
+    const {t, i, q, k} = qs[n];
+    $('#pr').innerHTML = `<div class="note" style="margin:6px 0">Question ${n + 1} of ${qs.length} · ${esc(t.name)} · ${right} correct so far</div>
+     <div class="bar" style="margin:0 0 12px"><i style="width:${Math.round(100*n/qs.length)}%"></i></div>
+     <div class="card" style="--c:var(--${SUBJ[t.subject]})"><div class="qt">${esc(q.q)}</div><div class="opts">${q.opts.map(([l, o], j) => `<button class="opt" data-j="${j}"><b>${l}</b><span>${esc(o)}</span></button>`).join('')}</div><div class="fb"></div></div>
+     <div class="row"><button class="btn" id="qz-next" hidden>${n + 1 === qs.length ? 'See my score' : 'Next question'}</button></div>`;
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if (b.closest('.card').dataset.done) return; b.closest('.card').dataset.done = 1;
+      const j = +b.dataset.j, ai = 'ABCD'.indexOf(q.ans), ok = j === ai;
+      app.querySelectorAll('.opt').forEach((x, m) => { if (m === ai) x.classList.add('ok'); else if (m === j) x.classList.add('no'); });
+      $('#pr .fb').innerHTML = ok ? `<p class="r">Correct.</p><p>${esc(q.why[ai].replace(/^Correct\.\s*/, ''))}</p>` : `<p class="w">Not quite.</p><p>${esc(q.why[j])}</p><p><b>The answer is ${q.ans}.</b> ${esc(q.why[ai].replace(/^Correct\.\s*/, ''))}</p>`;
+      if (ok) right++; else wrong.push(qs[n]);
+      S.mcq[k] = {pick: j, ok}; if (!ok && S.cleared) delete S.cleared[k]; save();
+      const nx = $('#qz-next'); nx.hidden = false; nx.focus(); nx.onclick = () => { n++; show(); };
+    });
+  };
+  show();
+}
+function eqSetup() {
+  const st = S.eq = S.eq || {done: 0, right: 0};
+  $('#pr').innerHTML = `<div class="card"><h2 style="font-size:20px;margin:0 0 6px">Physics equations drill</h2>
+   <p class="note">OCR expects you to recall these ${EQS.length} equations and use them. Each round mixes "which equation?" questions with calculations using random numbers. So far: ${st.right} of ${st.done} correct.</p>
+   <div class="row"><button class="btn" id="eq-go">Start a round of 10</button><button class="btn alt" id="eq-list">Show all equations</button></div><div id="eq-all"></div></div>`;
+  $('#eq-list').onclick = () => { $('#eq-all').innerHTML = `<div class="scroll"><table><tr><th>Equation in words</th><th>Symbols</th><th>Units</th></tr>${EQS.map(e => `<tr><td>${esc(e.eq)}</td><td>${esc(e.sym)}</td><td>${esc(Object.values(e.v).map(([n,u]) => `${n}: ${u}`).join('; '))}</td></tr>`).join('')}</table></div>`; };
+  $('#eq-go').onclick = () => eqRound();
+}
+function eqRound() {
+  const st = S.eq; let n = 0, right = 0;
+  const qs = Array.from({length: 10}, (_, i) => { const e = EQS[Math.floor(Math.random() * EQS.length)]; return {e, kind: i % 2 ? 'calc' : 'recall'}; });
+  const next = () => {
+    if (n >= qs.length) { $('#pr').innerHTML = `<div class="card"><h2 style="font-size:24px;margin:0">${right} / 10</h2><p>${right >= 8 ? 'Excellent: you know your equations.' : 'Look at the equations you missed, then try another round.'}</p><div class="row"><button class="btn" id="eq-again">Another round</button><button class="btn alt" id="eq-back">Back</button></div></div>`; $('#eq-again').onclick = eqRound; $('#eq-back').onclick = eqSetup; markDay(); return; }
+    const {e, kind} = qs[n];
+    const head = `<div class="note" style="margin:6px 0">Question ${n + 1} of 10 · ${right} correct so far</div><div class="bar" style="margin:0 0 12px"><i style="width:${n*10}%"></i></div>`;
+    const done = ok => { n++; if (ok) right++; st.done++; if (ok) st.right++; save(); const b = $('#eq-next'); b.hidden = false; b.focus(); b.onclick = next; };
+    if (kind === 'recall') {
+      const others = EQS.filter(x => x !== e).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.eq);
+      const opts = [e.eq, ...others].sort(() => Math.random() - 0.5);
+      const vars = Object.values(e.v).map(x => x[0]);
+      $('#pr').innerHTML = head + `<div class="card" style="--c:var(--P)"><div class="qt">Which equation links ${vars.slice(0, -1).join(', ')} and ${vars[vars.length - 1]}?</div><div class="opts">${opts.map((o, j) => `<button class="opt" data-j="${j}"><b>${'ABCD'[j]}</b><span>${esc(o)}</span></button>`).join('')}</div><div class="fb"></div></div><div class="row"><button class="btn" id="eq-next" hidden>Next</button></div>`;
+      app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        if (b.closest('.card').dataset.done) return; b.closest('.card').dataset.done = 1;
+        const ok = opts[+b.dataset.j] === e.eq;
+        app.querySelectorAll('.opt').forEach((x, m) => { if (opts[m] === e.eq) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
+        $('#pr .fb').innerHTML = `<p class="${ok ? 'r' : 'w'}">${ok ? 'Correct.' : 'Not quite.'}</p><p>${esc(e.eq)} (${esc(e.sym)})</p>`;
+        done(ok);
+      });
+    } else {
+      const q = eqCalcQ(e);
+      $('#pr').innerHTML = head + `<div class="card" style="--c:var(--P)"><div class="qt">${esc(q.text)}</div>
+        <div class="row" style="gap:8px"><input type="text" inputmode="decimal" id="eq-ans" aria-label="Your answer" style="width:10em" autocomplete="off"><span>${esc(q.unit)}</span><button class="btn" id="eq-check">Check</button><button class="btn alt" id="eq-hint">Which equation?</button></div><div class="fb"></div></div><div class="row"><button class="btn" id="eq-next" hidden>Next</button></div>`;
+      $('#eq-ans').focus();
+      $('#eq-hint').onclick = () => { $('#pr .fb').innerHTML = `<p class="note">${esc(e.eq)}</p>`; };
+      const check = () => {
+        if ($('#eq-check').disabled) return;
+        const raw = $('#eq-ans').value.replace(/,/g, '').replace(/×\s*10\^?/,'e').trim(); if (!raw) return;
+        const x = parseFloat(raw), ok = isFinite(x) && Math.abs(x - q.ans) <= Math.abs(q.ans) * 0.02 + 1e-9;
+        $('#eq-check').disabled = true;
+        $('#pr .fb').innerHTML = `<p class="${ok ? 'r' : 'w'}">${ok ? 'Correct.' : 'Not quite.'}</p><p>Use ${esc(q.work)}</p>`;
+        done(ok);
+      };
+      $('#eq-check').onclick = check; $('#eq-ans').onkeydown = ev => { if (ev.key === 'Enter') check(); };
+    }
+  };
+  next();
+}
+const CW = [
+ ['State / Give / Name','A short answer: a word, phrase or fact. No explanation needed.','State the unit of power. → watt'],
+ ['Identify','Pick out a feature from a diagram, data or text.','Identify the anomalous result in the table.'],
+ ['Describe','Say what happens or what something is like, step by step. You do not need to give reasons.','Describe the trend in the graph: as temperature rises, the rate increases, then falls above 40 °C.'],
+ ['Explain','Give reasons: say what happens AND why. Use "because", "so" and "this means".','Explain why the rate increases: particles move faster, so they collide more often.'],
+ ['Suggest','Apply what you know to a new situation. There may be more than one right answer.','Suggest why the plant grew less in the shade.'],
+ ['Calculate','Work out a number. Write the equation, show your working, give units and a sensible number of significant figures.','Calculate the speed: v = d ÷ t = 100 ÷ 20 = 5 m/s.'],
+ ['Determine','Get the answer from data given, often a graph or table. Show how you got it.','Determine the half-life from the graph.'],
+ ['Estimate','Give an approximate value, using rounded numbers or a quick reading.','Estimate the number of cells in the field of view.'],
+ ['Compare','Give similarities AND differences, talking about both things in each point. Use words like "whereas" and "both".','Arteries have thick walls, whereas veins have thin walls.'],
+ ['Evaluate','Weigh up points for and against, using evidence, and finish with a justified conclusion.','Evaluate wind power: list advantages and disadvantages, then say which matters more and why.'],
+ ['Justify','Give evidence or reasons to support an answer or decision.','Justify your choice of indicator.'],
+ ['Predict','Say what you think will happen, using a pattern or science. A reason is not always needed.','Predict the reading at 60 °C.'],
+ ['Plan','Write a method someone else could follow: equipment, steps, measurements, variables to control, repeats and safety.','Plan an investigation into the effect of light on photosynthesis.'],
+ ['Sketch','Draw roughly to show the shape or main features. Label axes, no exact values needed.','Sketch the I–V graph for a filament lamp.'],
+ ['Show that','Prove a given answer is right. Show every step; give more significant figures than the answer shown.','Show that the energy is about 2000 J.'],
+];
+function commandWords() {
+  $('#pr').innerHTML = `<p class="note" style="max-width:66ch">The command word tells you what kind of answer gets the marks. Read it first, underline it, and check the number of marks: roughly one mark for each clear point.</p>
+   <div class="scroll"><table class="cw"><tr><th>Command word</th><th>What to do</th><th>Example</th></tr>${CW.map(([w, d, e]) => `<tr><td><b>${esc(w)}</b></td><td>${esc(d)}</td><td>${esc(e)}</td></tr>`).join('')}</table></div>
+   <h2 class="sec">Tips for 6-mark questions</h2><ul class="tips"><li>Plan first: jot the key points before you write.</li><li>Answer every part of the question; many 6-markers have two parts.</li><li>Write in a logical order with linking words (first, then, because, so, therefore).</li><li>Use the correct scientific words, e.g. "osmosis", "resultant force", "electrostatic attraction".</li><li>For a plan, include variables, measurements, repeats and safety.</li><li>For an evaluation, finish with a conclusion and a reason.</li></ul>`;
+}
+
+// ---- study days, streak, exam countdown, what to revise next, report ----
+const today = () => new Date().toISOString().slice(0, 10);
+function markDay() { S.days = S.days || []; const d = today(); if (!S.days.includes(d)) { S.days.push(d); if (S.days.length > 400) S.days = S.days.slice(-400); } }
+function streak() {
+  const set = new Set(S.days || []); let n = 0; const d = new Date();
+  if (!set.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1);
+  while (set.has(d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function daysToExam() { if (!S.examDate) return null; const t = new Date(S.examDate + 'T09:00:00'), now = new Date(); return Math.ceil((t - now) / 86400000); }
+function weakTopics(subjects, n = 3) {
+  const subs = subjects || ['Biology','Chemistry','Physics'];
+  return BANK.filter(t => subs.includes(t.subject)).map(t => { const s = topicScore(t); return {t, pct: s.max ? s.got / s.max : null, tried: s.max}; })
+    .filter(x => x.tried >= 3 && x.pct < 0.8).sort((a, b) => a.pct - b.pct).slice(0, n);
+}
+function untried(n = 3) { return BANK.filter(t => !topicScore(t).max).slice(0, n); }
+function dashHTML() {
+  const d = daysToExam(), s = streak(), weak = weakTopics(), fresh = untried(3 - Math.min(3, weak.length));
+  const cards = Object.entries(S.cards || {}).reduce((a, [k, v]) => a + (v.known || []).length, 0);
+  const dueAll = BANK.reduce((a, t) => a + (CARDS[t.code] ? dueList(t.code).filter(i => deckState(t.code).known.includes(i)).length : 0), 0);
+  let h = `<section class="dash"><div class="dstat"><div>${d == null ? '<button class="setexam" id="set-exam">Add your first exam date to see a countdown</button>' : `<b>${d > 0 ? d : 0}</b>`}<span>${d == null ? '' : d > 0 ? `days to your first exam <button class="lnk" id="set-exam">change</button>` : 'Exams have started. Good luck!'}</span></div>
+    <div><b>${s}</b><span>day${s === 1 ? '' : 's'} in a row studying${s >= 3 ? ' 🔥' : ''}</span></div><div><b>${cards}</b><span>flashcards learnt${dueAll ? `, <a href="#f-review">${dueAll} to review today</a>` : ''}</span></div></div>
+    <div id="exam-form" hidden class="row" style="gap:8px;margin:6px 0 0"><label for="exam-date" class="note">First exam date</label><input type="date" id="exam-date" value="${S.examDate || ''}"><button class="btn" id="exam-save">Save</button></div>`;
+  const items = [...weak.map(w => ({t: w.t, why: `${Math.round(100 * w.pct)}% so far`})), ...fresh.map(t => ({t, why: 'not started'}))];
+  const mc = mistakeCount(); if (mc) h += `<div class="nrow" style="--c:var(--no);margin-top:12px"><span><b>Mistakes notebook</b> <span class="note">${mc} question${mc === 1 ? '' : 's'} to fix</span></span><a class="btn" href="#mistakes">Fix them</a></div>`;
+  if (items.length) h += `<div class="next"><b>What to revise next</b>${items.map(({t, why}) => `<div class="nrow" style="--c:var(--${SUBJ[t.subject]})"><span><b>${esc(t.name)}</b> <span class="note">${why}</span></span><span class="row" style="margin:0;gap:6px">${CARDS[t.code] ? `<a class="btn alt" href="#f-${t.code}">Flashcards</a>` : ''}<a class="btn" href="#t-${t.code}">Questions</a></span></div>`).join('')}</div>`;
+  return h + `</section>`;
+}
+function wireDash() {
+  const b = $('#set-exam'); if (b) b.onclick = () => { $('#exam-form').hidden = false; $('#exam-date').focus(); };
+  const sv = $('#exam-save'); if (sv) sv.onclick = () => { S.examDate = $('#exam-date').value || null; save(); route(); };
+}
+function reportText() {
+  const lines = [`Science progress report · ${new Date().toLocaleDateString()}`];
+  if (S.reportName) lines[0] += ` · ${S.reportName}`;
+  const mAll = Object.values(S.mcq), mOk = mAll.filter(x => x.ok).length;
+  lines.push(`Study streak: ${streak()} day${streak() === 1 ? '' : 's'}. Multiple choice: ${mOk}/${mAll.length} correct. Flashcards learnt: ${Object.values(S.cards || {}).reduce((a, v) => a + (v.known || []).length, 0)}.`);
+  for (const name of ['Biology','Chemistry','Physics']) {
+    const ts = BANK.filter(t => t.subject === name).map(t => { const s = topicScore(t); return s.max ? `${t.code} ${Math.round(100 * s.got / s.max)}%` : null; }).filter(Boolean);
+    lines.push(`${name}: ${ts.length ? ts.join(', ') : 'no topics started'}`);
+  }
+  const ms = MOCKS.map(m => { const s = mockScore(m); return s.any ? `${m.name} ${s.total}/90` : null; }).filter(Boolean);
+  if (ms.length) lines.push('Mock papers: ' + ms.join('; '));
+  const ps = S.papers.filter(x => x.total != null);
+  if (ps.length) lines.push('Past papers: ' + ps.map(x => `${x.subject} ${x.series} P${x.paper} ${x.total}/90`).join('; '));
+  const sb = Object.entries(S.study || {}).map(([k, L]) => { const d = L.filter(x => x.score != null); if (!d.length) return null; const [sub, ser, pap] = k.split('|'); return `${sub} ${ser} P${pap} ${d.reduce((a,x)=>a+x.score,0)}/${d.reduce((a,x)=>a+x.marks,0)} (${d.length} answers marked)`; }).filter(Boolean);
+  if (sb.length) lines.push('Real papers, side by side: ' + sb.join('; '));
+  const w = weakTopics(); if (w.length) lines.push('Working on: ' + w.map(x => x.t.name).join(', '));
+  return lines.join('\n');
+}
+
+// ---- calculation drills for Chemistry and Biology: new numbers every time ----
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const r1 = (a, b, s = 0.1) => +(a + s * Math.floor(Math.random() * (Math.round((b - a) / s) + 1))).toFixed(4);
+const CMPD = [['water','H₂O',18],['carbon dioxide','CO₂',44],['sodium chloride','NaCl',58.5],['calcium carbonate','CaCO₃',100],['magnesium oxide','MgO',40],['sodium hydroxide','NaOH',40],['sulfuric acid','H₂SO₄',98],['ammonia','NH₃',17],['glucose','C₆H₁₂O₆',180],['copper(II) oxide','CuO',79.5]];
+const MRQ = [['calcium hydroxide','Ca(OH)₂','Ca = 40, O = 16, H = 1','40 + 2 × (16 + 1)',74],['sodium carbonate','Na₂CO₃','Na = 23, C = 12, O = 16','2 × 23 + 12 + 3 × 16',106],['magnesium nitrate','Mg(NO₃)₂','Mg = 24, N = 14, O = 16','24 + 2 × (14 + 3 × 16)',148],['ammonium sulfate','(NH₄)₂SO₄','N = 14, H = 1, S = 32, O = 16','2 × (14 + 4 × 1) + 32 + 4 × 16',132],['aluminium oxide','Al₂O₃','Al = 27, O = 16','2 × 27 + 3 × 16',102],['iron(III) chloride','FeCl₃','Fe = 56, Cl = 35.5','56 + 3 × 35.5',162.5],['ethanol','C₂H₅OH','C = 12, H = 1, O = 16','2 × 12 + 6 × 1 + 16',46],['copper(II) sulfate','CuSO₄','Cu = 63.5, S = 32, O = 16','63.5 + 32 + 4 × 16',159.5]];
+const AE = [['CaCO₃ → CaO + CO₂','calcium oxide (CaO)','56 ÷ 100 × 100',56],['Fe₂O₃ + 3CO → 2Fe + 3CO₂','iron (Fe)','(2 × 56) ÷ (160 + 3 × 28) × 100 = 112 ÷ 244 × 100',45.9],['C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂','ethanol (C₂H₅OH)','(2 × 46) ÷ 180 × 100 = 92 ÷ 180 × 100',51.1],['N₂ + 3H₂ → 2NH₃','ammonia (NH₃)','(2 × 17) ÷ (28 + 3 × 2) × 100 = 34 ÷ 34 × 100',100],['CH₄ + H₂O → CO + 3H₂','hydrogen (H₂)','(3 × 2) ÷ (16 + 18) × 100 = 6 ÷ 34 × 100',17.6],['2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂','sodium hydroxide (NaOH)','(2 × 40) ÷ (2 × 58.5 + 2 × 18) × 100 = 80 ÷ 153 × 100',52.3]];
+const RXN = [['2Mg + O₂ → 2MgO','magnesium','Mg',24,'magnesium oxide','MgO',40,1],['CaCO₃ → CaO + CO₂','calcium carbonate','CaCO₃',100,'calcium oxide','CaO',56,1],['CuO + H₂SO₄ → CuSO₄ + H₂O','copper(II) oxide','CuO',79.5,'copper(II) sulfate','CuSO₄',159.5,1],['2Na + Cl₂ → 2NaCl','sodium','Na',23,'sodium chloride','NaCl',58.5,1],['N₂ + 3H₂ → 2NH₃','nitrogen','N₂',28,'ammonia','NH₃',17,2]];
+const CALC = {
+ Chemistry: [
+  {id:'mol', name:'Moles from mass', gen() { const [n, f, Mr] = pick(CMPD); if (Math.random() < .5) { const m = r1(1, 60, 0.5); return {text:`Calculate the number of moles in ${m} g of ${n}, ${f}. (Mr = ${Mr})`, ans:m/Mr, unit:'mol', work:`moles = mass ÷ Mr = ${m} ÷ ${Mr} = ${sig(m/Mr)} mol`}; } const mol = r1(0.05, 3, 0.05); return {text:`Calculate the mass of ${mol} mol of ${n}, ${f}. (Mr = ${Mr})`, ans:mol*Mr, unit:'g', work:`mass = moles × Mr = ${mol} × ${Mr} = ${sig(mol*Mr)} g`}; }},
+  {id:'mr', name:'Relative formula mass', gen() { const [n, f, ar, w, Mr] = pick(MRQ); return {text:`Calculate the relative formula mass (Mr) of ${n}, ${f}. (Ar: ${ar})`, ans:Mr, unit:'', work:`Mr = ${w} = ${Mr}`}; }},
+  {id:'gdm', name:'Concentration in g/dm³', gen() { const m = r1(1, 40, 0.5), v = pick([50,100,200,250,500]); return {text:`${m} g of solute is dissolved to make ${v} cm³ of solution. Calculate the concentration in g/dm³.`, ans:m/(v/1000), unit:'g/dm³', work:`volume = ${v} ÷ 1000 = ${v/1000} dm³; concentration = ${m} ÷ ${v/1000} = ${sig(m/(v/1000))} g/dm³`}; }},
+  {id:'moldm', name:'Concentration in mol/dm³', gen() { const n = r1(0.01, 0.5, 0.01), v = pick([25,50,100,200,250,500]); return {text:`A solution contains ${n} mol of solute in ${v} cm³. Calculate its concentration in mol/dm³.`, ans:n/(v/1000), unit:'mol/dm³', work:`volume = ${v/1000} dm³; concentration = moles ÷ volume = ${n} ÷ ${v/1000} = ${sig(n/(v/1000))} mol/dm³`}; }},
+  {id:'yield', name:'Percentage yield', gen() { const th = r1(5, 50, 0.5), ac = +(th * r1(0.55, 0.95, 0.01)).toFixed(1); return {text:`The theoretical yield of a reaction is ${th} g. A student makes ${ac} g. Calculate the percentage yield.`, ans:ac/th*100, unit:'%', work:`percentage yield = actual ÷ theoretical × 100 = ${ac} ÷ ${th} × 100 = ${sig(ac/th*100)}%`}; }},
+  {id:'ae', name:'Atom economy', gen() { const [eq, p, w, a] = pick(AE); return {text:`Calculate the atom economy for making ${p} in this reaction: ${eq}. (Ar: H = 1, C = 12, N = 14, O = 16, Na = 23, Ca = 40, Fe = 56, Cl = 35.5)`, ans:a, unit:'%', tol:.01, work:`atom economy = Mr of useful product ÷ total Mr of reactants × 100 = ${w} = ${a}%`}; }},
+  {id:'react', name:'Reacting masses', gen() { const [eq, rn, rf, rM, pn, pf, pM, k] = pick(RXN); const m = r1(2, 50, 0.5); const ans = m / rM * k * pM; return {text:`Calculate the mass of ${pn} made from ${m} g of ${rn}. ${eq} (Mr: ${rf} = ${rM}, ${pf} = ${pM})`, ans, unit:'g', work:`moles of ${rf} = ${m} ÷ ${rM} = ${sig(m/rM)}; moles of ${pf} = ${k === 1 ? 'the same' : k + ' × that'} = ${sig(m/rM*k)}; mass = ${sig(m/rM*k)} × ${pM} = ${sig(ans)} g`}; }},
+  {id:'gas', name:'Volume of gas', gen() { if (Math.random() < .5) { const n = r1(0.05, 2.5, 0.05); return {text:`Calculate the volume of ${n} mol of carbon dioxide at room temperature and pressure. (1 mol of gas = 24 dm³)`, ans:n*24, unit:'dm³', work:`volume = moles × 24 = ${n} × 24 = ${sig(n*24)} dm³`}; } const v = r1(0.6, 48, 0.6); return {text:`How many moles of hydrogen are in ${v} dm³ of gas at room temperature and pressure? (1 mol = 24 dm³)`, ans:v/24, unit:'mol', work:`moles = volume ÷ 24 = ${v} ÷ 24 = ${sig(v/24)} mol`}; }},
+  {id:'titr', name:'Titration', gen() { const ca = pick([0.100,0.150,0.200,0.050]), t = r1(18, 30, 0.05), va = 25.0; const ans = ca * t / va; return {text:`25.0 cm³ of sodium hydroxide is neutralised by ${t.toFixed(2)} cm³ of ${ca.toFixed(3)} mol/dm³ hydrochloric acid. NaOH + HCl → NaCl + H₂O. Calculate the concentration of the sodium hydroxide in mol/dm³.`, ans, unit:'mol/dm³', work:`moles HCl = ${ca} × ${t.toFixed(2)} ÷ 1000 = ${sig(ca*t/1000,4)}; ratio 1 : 1, so moles NaOH are the same; concentration = ${sig(ca*t/1000,4)} ÷ (25.0 ÷ 1000) = ${sig(ans)} mol/dm³`}; }},
+  {id:'rf', name:'Rf values', gen() { const sv = r1(6, 10, 0.1), sp = +(sv * r1(0.15, 0.9, 0.01)).toFixed(1); return {text:`On a chromatogram the solvent moved ${sv} cm and a spot moved ${sp} cm. Calculate the Rf value.`, ans:sp/sv, unit:'', tol:.05, work:`Rf = distance moved by spot ÷ distance moved by solvent = ${sp} ÷ ${sv} = ${sig(sp/sv, 2)}`}; }},
+  {id:'rate', name:'Mean rate of reaction', gen() { const v = rint(20, 120), t = pick([20,30,40,50,60,90,120]); return {text:`A reaction gives off ${v} cm³ of gas in ${t} s. Calculate the mean rate of reaction in cm³/s.`, ans:v/t, unit:'cm³/s', work:`mean rate = amount of product ÷ time = ${v} ÷ ${t} = ${sig(v/t)} cm³/s`}; }},
+  {id:'ar', name:'Relative atomic mass from isotopes', gen() { const el = pick([['chlorine',35,37],['copper',63,65],['boron',10,11],['bromine',79,81],['lithium',6,7]]); const p = rint(10, 90); const ans = (el[1]*p + el[2]*(100-p))/100; return {text:`A sample of ${el[0]} is ${p}% ${el[0]}-${el[1]} and ${100-p}% ${el[0]}-${el[2]}. Calculate its relative atomic mass.`, ans, unit:'', tol:.005, work:`Ar = (${el[1]} × ${p} + ${el[2]} × ${100-p}) ÷ 100 = ${sig(ans,4)}`}; }},
+ ],
+ Biology: [
+  {id:'mag', name:'Magnification', gen() { const real = rint(10, 200), M = pick([40,100,400,500,1000,1500]); const img = real * M / 1000; const k = rint(0, 2);
+    if (k === 0) return {text:`A cell is ${real} µm long. Its image in a drawing is ${img} mm long. Calculate the magnification.`, ans:M, unit:'×', work:`image = ${img} mm = ${img*1000} µm; magnification = image ÷ real = ${img*1000} ÷ ${real} = ×${M}`};
+    if (k === 1) return {text:`An image of a cell is ${img} mm long at a magnification of ×${M}. Calculate the real length of the cell in µm.`, ans:real, unit:'µm', work:`real = image ÷ magnification = ${img*1000} µm ÷ ${M} = ${real} µm`};
+    return {text:`A structure is ${real} µm long. Calculate the length of its image in mm at a magnification of ×${M}.`, ans:img, unit:'mm', work:`image = real × magnification = ${real} × ${M} = ${real*M} µm = ${sig(img)} mm`}; }},
+  {id:'pc', name:'Percentage change in mass', gen() { const a = r1(1.5, 4, 0.01), b = +(a * r1(0.7, 1.3, 0.01)).toFixed(2); return {text:`A potato cylinder had a mass of ${a.toFixed(2)} g. After an hour in a sugar solution its mass was ${b.toFixed(2)} g. Calculate the percentage change in mass.`, ans:(b-a)/a*100, unit:'%', work:`percentage change = (final − initial) ÷ initial × 100 = (${b.toFixed(2)} − ${a.toFixed(2)}) ÷ ${a.toFixed(2)} × 100 = ${sig((b-a)/a*100)}%`}; }},
+  {id:'mean', name:'Mean (ignoring an anomaly)', gen() { const base = rint(20, 60), vals = [base + rint(-3,3), base + rint(-3,3), base + rint(-3,3)]; const anom = base + pick([-1,1]) * rint(15, 25); const all = [...vals.slice(0,2), anom, vals[2]]; const m = vals.reduce((x,y)=>x+y,0)/3; return {text:`A student counts bubbles from pondweed in one minute, four times: ${all.join(', ')}. Calculate the mean, leaving out the anomalous result.`, ans:m, unit:'bubbles per minute', work:`${anom} is anomalous; mean = (${vals.join(' + ')}) ÷ 3 = ${sig(m)}`}; }},
+  {id:'rate1', name:'Rate from time (1 ÷ t)', gen() { const t = rint(20, 300); return {text:`Starch was broken down by amylase in ${t} s. Calculate the rate of reaction as 1 ÷ time, in s⁻¹.`, ans:1/t, unit:'s⁻¹', work:`rate = 1 ÷ ${t} = ${sig(1/t)} s⁻¹`}; }},
+  {id:'cr', name:'Capture–recapture', gen() { const m1 = rint(20, 80), c2 = rint(30, 90), m2 = rint(4, Math.min(20, c2-1)); return {text:`${m1} snails were caught, marked and released. Later ${c2} snails were caught, and ${m2} of them were marked. Estimate the population.`, ans:m1*c2/m2, unit:'snails', work:`population = ${m1} × ${c2} ÷ ${m2} = ${sig(m1*c2/m2)}`}; }},
+  {id:'quad', name:'Quadrat estimate', gen() { const mean = r1(1.5, 12, 0.5), A = rint(20, 200) * 10, q = pick([0.25, 1]); return {text:`The mean number of daisies in a ${q === 1 ? '1 m²' : '0.25 m²'} quadrat is ${mean}. The field is ${A} m². Estimate the number of daisies in the field.`, ans:mean*A/q, unit:'daisies', work:`number = mean per quadrat × (field area ÷ quadrat area) = ${mean} × (${A} ÷ ${q}) = ${sig(mean*A/q)}`}; }},
+  {id:'eff', name:'Efficiency of energy transfer', gen() { const a = rint(5, 50) * 1000, b = Math.round(a * r1(0.05, 0.2, 0.005)); return {text:`A producer level contains ${a} kJ of energy. The primary consumers receive ${b} kJ. Calculate the efficiency of energy transfer.`, ans:b/a*100, unit:'%', work:`efficiency = energy transferred ÷ energy available × 100 = ${b} ÷ ${a} × 100 = ${sig(b/a*100)}%`}; }},
+  {id:'sav', name:'Surface area to volume ratio', gen() { const n = rint(1, 6); return {text:`Calculate the surface area to volume ratio of a cube with sides of ${n} cm. Give your answer as x : 1.`, ans:6/n, unit:': 1', work:`surface area = 6 × ${n}² = ${6*n*n} cm²; volume = ${n}³ = ${n**3} cm³; ratio = ${6*n*n} ÷ ${n**3} = ${sig(6/n)} : 1`}; }},
+  {id:'co', name:'Cardiac output', gen() { const hr = rint(55, 120), sv = rint(55, 110); return {text:`A person's heart rate is ${hr} beats per minute and their stroke volume is ${sv} cm³. Calculate the cardiac output in cm³ per minute.`, ans:hr*sv, unit:'cm³/min', work:`cardiac output = heart rate × stroke volume = ${hr} × ${sv} = ${hr*sv} cm³/min`}; }},
+  {id:'pot', name:'Rate of water uptake (potometer)', gen() { const d = r1(5, 60, 1), t = pick([2,4,5,10,15]); return {text:`In a potometer the air bubble moved ${d} mm in ${t} minutes. Calculate the rate of water uptake in mm per minute.`, ans:d/t, unit:'mm/min', work:`rate = distance ÷ time = ${d} ÷ ${t} = ${sig(d/t)} mm/min`}; }},
+ ],
+};
+CALC.Physics = [
+  {id:'shc', name:'Specific heat capacity', gen() { const m = r1(0.2, 5, 0.1), c = pick([[4200,'water'],[900,'aluminium'],[390,'copper'],[450,'iron'],[2100,'ice']]), dt = rint(5, 60); const E = m*c[0]*dt; const k = rint(0, 2);
+    if (k === 0) return {text:`Calculate the energy needed to heat ${m} kg of ${c[1]} by ${dt} °C. (specific heat capacity = ${c[0]} J/kg °C)`, ans:E, unit:'J', work:`ΔE = m × c × Δθ = ${m} × ${c[0]} × ${dt} = ${sig(E,4)} J`};
+    if (k === 1) return {text:`${sig(E,4)} J heats ${m} kg of a metal block by ${dt} °C. Calculate the specific heat capacity of the metal.`, ans:c[0], unit:'J/kg °C', work:`c = ΔE ÷ (m × Δθ) = ${sig(E,4)} ÷ (${m} × ${dt}) = ${c[0]} J/kg °C`};
+    return {text:`${sig(E,4)} J of energy is transferred to ${m} kg of ${c[1]} (c = ${c[0]} J/kg °C). Calculate the temperature rise.`, ans:dt, unit:'°C', work:`Δθ = ΔE ÷ (m × c) = ${sig(E,4)} ÷ (${m} × ${c[0]}) = ${dt} °C`}; }},
+  {id:'slh', name:'Specific latent heat', gen() { const s = pick([['ice','melt',334000,'fusion'],['water','boil away',2260000,'vaporisation']]), m = r1(0.1, 3, 0.1); return {text:`Calculate the energy needed to ${s[1]} ${m} kg of ${s[0]} with no change in temperature. (specific latent heat of ${s[3]} = ${s[2]} J/kg)`, ans:m*s[2], unit:'J', work:`E = m × L = ${m} × ${s[2]} = ${sig(m*s[2],4)} J`}; }},
+  {id:'kwh', name:'Cost of electricity', gen() { const P = pick([60, 100, 500, 800, 1200, 2000, 2500, 3000]), h = r1(0.5, 8, 0.5), p = pick([25, 28, 30, 34]); const kwh = P/1000*h; return {text:`A ${P} W appliance is used for ${h} hours. Electricity costs ${p}p per kWh. Calculate the cost in pence.`, ans:kwh*p, unit:'p', work:`energy = ${P/1000} kW × ${h} h = ${sig(kwh)} kWh; cost = ${sig(kwh)} × ${p} = ${sig(kwh*p)}p`}; }},
+  {id:'effp', name:'Efficiency', gen() { const inp = rint(2, 50) * 100, e = r1(0.15, 0.95, 0.01), out = Math.round(inp*e); if (Math.random() < .5) return {text:`A motor transfers ${out} J of useful energy from ${inp} J of electrical energy. Calculate its efficiency as a percentage.`, ans:out/inp*100, unit:'%', work:`efficiency = useful output ÷ total input × 100 = ${out} ÷ ${inp} × 100 = ${sig(out/inp*100)}%`};
+    const pct = Math.round(e*100); return {text:`A lamp is ${pct}% efficient. It is supplied with ${inp} J of energy. How much energy is wasted?`, ans:inp*(1-pct/100), unit:'J', work:`useful = ${pct}% of ${inp} = ${sig(inp*pct/100)} J; wasted = ${inp} − ${sig(inp*pct/100)} = ${sig(inp*(1-pct/100))} J`}; }},
+  {id:'hl', name:'Half-life', gen() { const A = pick([800, 1600, 640, 1200, 3200, 960]), T = pick([2, 5, 6, 8, 10, 15, 30]), n = rint(1, 4); const un = pick(['hours','minutes','days']);
+    if (Math.random() < .5) return {text:`A source has an activity of ${A} Bq and a half-life of ${T} ${un}. Calculate its activity after ${T*n} ${un}.`, ans:A/2**n, unit:'Bq', work:`${T*n} ÷ ${T} = ${n} half-li${n>1?'ves':'fe'}; ${A} ÷ 2${n>1?`^${n}`:''} = ${sig(A/2**n)} Bq`};
+    return {text:`The activity of a source falls from ${A} Bq to ${A/2**n} Bq in ${T*n} ${un}. Calculate its half-life in ${un}.`, ans:T, unit:un, work:`${A} → ${A/2**n} is ${n} halving${n>1?'s':''}; half-life = ${T*n} ÷ ${n} = ${T} ${un}`}; }},
+  {id:'trans', name:'Transformers', gen() { const Np = pick([200, 400, 500, 1000, 2000]), ratio = pick([0.05, 0.1, 0.2, 0.5, 2, 5, 10, 20]), Vp = pick([12, 24, 230, 400]); const Ns = Np*ratio, Vs = Vp*ratio; if (Math.random() < .6) return {text:`A transformer has ${Np} turns on the primary coil and ${Ns} turns on the secondary coil. The primary p.d. is ${Vp} V. Calculate the secondary p.d.`, ans:Vs, unit:'V', work:`Vs = Vp × Ns ÷ Np = ${Vp} × ${Ns} ÷ ${Np} = ${sig(Vs)} V (${ratio > 1 ? 'step-up' : 'step-down'})`};
+    const Ip = r1(0.5, 10, 0.5); return {text:`An ideal transformer changes ${Vp} V to ${sig(Vs)} V. The primary current is ${Ip} A. Calculate the secondary current.`, ans:Vp*Ip/Vs, unit:'A', work:`Vp × Ip = Vs × Is, so Is = ${Vp} × ${Ip} ÷ ${sig(Vs)} = ${sig(Vp*Ip/Vs)} A`}; }},
+  {id:'fall', name:'Falling objects (energy)', gen() { const h = rint(2, 45), m = r1(0.2, 5, 0.1); const v = Math.sqrt(2*10*h); return {text:`A ${m} kg ball is dropped from ${h} m. Ignoring air resistance, calculate its speed just before it hits the ground. (g = 10 N/kg)`, ans:v, unit:'m/s', work:`Ep lost = Ek gained: m g h = ½ m v², so v = √(2 g h) = √(2 × 10 × ${h}) = ${sig(v)} m/s`}; }},
+  {id:'brake', name:'Braking distance (work done)', gen() { const m = rint(8, 20)*100, v = rint(8, 30), F = rint(4, 12)*1000; const Ek = 0.5*m*v*v; return {text:`A ${m} kg car travelling at ${v} m/s brakes with a constant force of ${F} N. Calculate the braking distance.`, ans:Ek/F, unit:'m', work:`Ek = ½ × ${m} × ${v}² = ${sig(Ek,4)} J; work done by brakes = Ek, so d = ${sig(Ek,4)} ÷ ${F} = ${sig(Ek/F)} m`}; }},
+  {id:'mom', name:'Momentum in collisions', gen() { const m1 = r1(0.5, 3, 0.5), m2 = r1(0.5, 3, 0.5), u = r1(0.5, 6, 0.5); const v = m1*u/(m1+m2); return {text:`A ${m1} kg trolley moving at ${u} m/s hits a stationary ${m2} kg trolley and they move off together. Calculate their speed after the collision.`, ans:v, unit:'m/s', work:`momentum before = ${m1} × ${u} = ${sig(m1*u)} kg m/s; after: (${m1} + ${m2}) × v = ${sig(m1*u)}, so v = ${sig(v)} m/s`}; }},
+  {id:'acc2', name:'Acceleration and distance (v² = u² + 2as)', gen() { const u = rint(0, 10), a = r1(0.5, 5, 0.5), s = rint(10, 100); const v = Math.sqrt(u*u + 2*a*s); return {text:`A cyclist starts at ${u} m/s and accelerates at ${a} m/s² over ${s} m. Calculate the final speed.`, ans:v, unit:'m/s', work:`v² = u² + 2as = ${u}² + 2 × ${a} × ${s} = ${sig(v*v,4)}; v = ${sig(v)} m/s`}; }},
+];
+function calcSetup() {
+  const st = S.calc = S.calc || {};
+  const sub = S.calcSub || 'Chemistry';
+  const types = CALC[sub];
+  const scoreOf = id => st[id] ? `${st[id].r}/${st[id].n}` : '';
+  $('#pr').innerHTML = `<div class="card"><h2 style="font-size:20px;margin:0 0 6px">Calculation practice</h2>
+   <p class="note">Every question has new numbers, so you can practise each type as often as you need. Show your working on paper, then type your answer.</p>
+   <div class="row" style="gap:6px">${['Biology','Chemistry','Physics'].map(s => `<button class="tab" data-cs="${s}" aria-pressed="${s===sub}" style="--c:var(--${SUBJ[s]})">${s}</button>`).join('')}</div>
+   <label for="cl-type">Type of calculation</label><select id="cl-type"><option value="mix">A mix of all types</option>${types.map(t => `<option value="${t.id}">${esc(t.name)}${scoreOf(t.id) ? ` (${scoreOf(t.id)} so far)` : ''}</option>`).join('')}</select>
+   <div class="row"><button class="btn" id="cl-go">Start 10 questions</button></div></div>`;
+  app.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { S.calcSub = b.dataset.cs; save(); calcSetup(); });
+  $('#cl-go').onclick = () => { const v = $('#cl-type').value; calcRound(sub, v === 'mix' ? types : types.filter(t => t.id === v)); };
+}
+function calcRound(sub, types) {
+  const st = S.calc; let n = 0, right = 0;
+  const next = () => {
+    if (n >= 10) { $('#pr').innerHTML = `<div class="card"><h2 style="font-size:24px;margin:0">${right} / 10</h2><p>${right >= 8 ? 'Excellent work.' : 'Read the worked answers for the ones you missed, then try again.'}</p><div class="row"><button class="btn" id="cl-again">Another 10</button><button class="btn alt" id="cl-back">Choose another type</button></div></div>`; $('#cl-again').onclick = () => calcRound(sub, types); $('#cl-back').onclick = calcSetup; return; }
+    const ty = types[n % types.length === 0 && types.length > 1 ? Math.floor(Math.random() * types.length) : Math.floor(Math.random() * types.length)];
+    const q = ty.gen();
+    $('#pr').innerHTML = `<div class="note" style="margin:6px 0">Question ${n + 1} of 10, ${esc(ty.name)}, ${right} correct so far</div><div class="bar" style="margin:0 0 12px"><i style="width:${n*10}%"></i></div>
+     <div class="card" style="--c:var(--${SUBJ[sub]})"><div class="qt">${esc(q.text)}</div>
+      <div class="row" style="gap:8px"><input type="text" inputmode="decimal" id="cl-ans" aria-label="Your answer" style="width:10em" autocomplete="off"><span>${esc(q.unit)}</span><button class="btn" id="cl-check">Check</button></div><div class="fb"></div></div>
+     <div class="row"><button class="btn" id="cl-next" hidden>${n === 9 ? 'See my score' : 'Next'}</button></div>`;
+    $('#cl-ans').focus();
+    const check = () => {
+      if ($('#cl-check').disabled) return;
+      const raw = $('#cl-ans').value.replace(/,/g, '').replace(/[×x]\s*10\^?/i, 'e').replace(/^×/, '').trim(); if (!raw) return;
+      const x = parseFloat(raw), tol = q.tol ?? 0.02, ok = isFinite(x) && Math.abs(x - q.ans) <= Math.abs(q.ans) * tol + 1e-9;
+      $('#cl-check').disabled = true;
+      st[ty.id] = st[ty.id] || {n: 0, r: 0}; st[ty.id].n++; if (ok) { st[ty.id].r++; right++; } else { S.calcWrong = [{sub, id: ty.id, name: ty.name, text: q.text, work: q.work}, ...(S.calcWrong || [])].slice(0, 40); } save();
+      $('#pr .fb').innerHTML = `<p class="${ok ? 'r' : 'w'}">${ok ? 'Correct.' : 'Not quite.'}</p><p>${esc(q.work)}</p>`;
+      n++; const b = $('#cl-next'); b.hidden = false; b.focus(); b.onclick = next;
+    };
+    $('#cl-check').onclick = check; $('#cl-ans').onkeydown = e => { if (e.key === 'Enter') check(); };
+  };
+  next();
+}
+
+// ---- mistakes notebook: every wrong answer in one place until it is put right ----
+function mistakeItems() {
+  S.cleared = S.cleared || {};
+  const mcq = [], written = [];
+  const scan = (t, mock) => {
+    if (mock && !S.checked[t.code]) return;
+    t.mcq.forEach((q, i) => { const k = q.key || t.code + '-m' + (i + 1), r = S.mcq[k]; if (r && !r.ok && !S.cleared[k]) mcq.push({t, i, q, k, pick: r.pick}); });
+    t.sq.forEach(q => { const k = q.key || t.code + '-q' + q.n, r = S.sq[k]; if (r && r.score != null && r.score < q.marks / 2 && !S.cleared[k]) written.push({t, q, k, score: r.score}); });
+  };
+  BANK.forEach(t => scan(t)); CLASS.forEach(t => scan(t)); MOCKS.forEach(t => scan(t, true));
+  return {mcq, written, calc: (S.calcWrong || [])};
+}
+function mistakeCount() { const m = mistakeItems(); return m.mcq.length + m.written.length + m.calc.length; }
+function mistakes() {
+  const m = mistakeItems(), total = m.mcq.length + m.written.length + m.calc.length;
+  let h = `<div class="top"><div><h1>Mistakes notebook</h1><p class="note" style="max-width:64ch">Every question you got wrong is collected here. Answer it again: once you get it right, it leaves the notebook. ${total ? `You have ${total} to fix.` : ''}</p></div></div>`;
+  if (!total) { app.innerHTML = h + `<div class="card"><b>Your notebook is empty.</b><p class="note">Questions you get wrong in topics, quizzes, mock papers and calculations will appear here, so you can practise them until you get them right.</p><div class="row"><a class="btn" href="#practice">Try a quick quiz</a><a class="btn alt" href="#home">Choose a topic</a></div></div>`; return; }
+  if (m.mcq.length) {
+    h += `<h2 class="sec">Multiple choice (${m.mcq.length})</h2>`;
+    m.mcq.forEach(({t, q, k, pick}, n) => {
+      h += `<div class="card" data-mk="${esc(k)}" style="--c:var(--${SUBJ[t.subject]})"><span class="qn">${n + 1}</span><div class="note"><a href="#${t.mock ? 'm' : 't'}-${t.code}">${esc(t.name)}</a>. Last time you chose ${q.opts[pick] ? q.opts[pick][0] : '?'}.</div><div class="qt">${esc(q.q)}</div>${q.img ? `<img class="qimg" src="${blobUrl(q.img)}" alt="Diagram for this question">` : ''}<div class="opts">${q.opts.map(([l, o], j) => `<button class="opt" data-j="${j}"><b>${l}</b><span>${esc(o)}</span></button>`).join('')}</div><div class="fb"></div></div>`;
+    });
+  }
+  if (m.calc.length) {
+    h += `<h2 class="sec">Calculations (${m.calc.length})</h2>`;
+    h += m.calc.map((c, i) => `<div class="card" style="--c:var(--${SUBJ[c.sub]})"><div class="note">${esc(c.sub)}: ${esc(c.name)}</div><div class="qt">${esc(c.text)}</div><details><summary>Show the worked answer</summary><p>${esc(c.work)}</p></details><div class="row"><button class="btn" data-again="${i}">Practise this type with new numbers</button><button class="btn alt" data-cdel="${i}">I understand it now</button></div></div>`).join('');
+  }
+  if (m.written.length) {
+    h += `<h2 class="sec">Written answers to improve (${m.written.length})</h2><p class="note">These scored less than half marks. Open each one, read the mark scheme, and write a better answer.</p>`;
+    h += m.written.map(({t, q, k, score}) => `<div class="prow" style="margin:6px 0"><span><b>${esc(t.name)}</b>, question ${q.n} <span class="note">(${score} of ${q.marks} marks)</span></span><span class="row" style="margin:0;gap:6px"><a class="btn" href="#${t.mock ? 'm' : 't'}-${t.code}">Open it</a><button class="btn alt" data-wdone="${esc(k)}">Done</button></span></div>`).join('');
+  }
+  app.innerHTML = h;
+  app.querySelectorAll('[data-mk]').forEach(card => card.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (card.dataset.done) return; card.dataset.done = 1;
+    const item = m.mcq.find(x => x.k === card.dataset.mk), q = item.q, j = +b.dataset.j, ai = 'ABCD'.indexOf(q.ans), ok = j === ai;
+    card.querySelectorAll('.opt').forEach((x, n) => { if (n === ai) x.classList.add('ok'); else if (n === j) x.classList.add('no'); });
+    card.querySelector('.fb').innerHTML = ok ? `<p class="r">Correct. This question leaves your notebook.</p><p>${esc(q.why[ai].replace(/^Correct\.\s*/, ''))}</p>` : `<p class="w">Not yet.</p><p>${esc(q.why[j])}</p><p><b>The answer is ${q.ans}.</b> ${esc(q.why[ai].replace(/^Correct\.\s*/, ''))} It stays in your notebook so you can try again later.</p>`;
+    if (ok) { S.cleared[item.k] = true; save(); }
+  }));
+  app.querySelectorAll('[data-again]').forEach(b => b.onclick = () => { const c = m.calc[+b.dataset.again]; const ty = (CALC[c.sub] || []).find(x => x.id === c.id); PRAC = 'calc'; S.calcSub = c.sub; location.hash = '#practice'; setTimeout(() => { if (ty) calcRound(c.sub, [ty]); }, 0); });
+  app.querySelectorAll('[data-cdel]').forEach(b => b.onclick = () => { S.calcWrong.splice(+b.dataset.cdel, 1); save(); mistakes(); });
+  app.querySelectorAll('[data-wdone]').forEach(b => b.onclick = () => { S.cleared[b.dataset.wdone] = true; save(); mistakes(); });
+}
+
+// ---- practical activities guide ----
+let PRACS = [];
+function practicals() {
+  let h = `<div class="top"><div><h1>Practical activities</h1><p class="note" style="max-width:64ch">The practical activities the exam asks about. Each page has the method, the variables, the risks and what examiners look for. About 15% of the marks in your papers test practical skills.</p></div></div>`;
+  for (const name of ['Biology','Chemistry','Physics']) {
+    h += `<section class="subj"><h2><i style="background:var(--${SUBJ[name]})"></i>${name}</h2><div class="plist">` +
+      PRACS.map((p, i) => [p, i]).filter(([p]) => p.subject === name).map(([p, i]) => `<a class="prow plink" style="--c:var(--${SUBJ[name]})" href="#pr-${i}"><span><b>${esc(p.title)}</b><br><span class="note">${esc(p.aim)}</span></span></a>`).join('') + `</div></section>`;
+  }
+  app.innerHTML = h;
+}
+function practical(i) {
+  const p = PRACS[i]; if (!p) return practicals();
+  const c = `var(--${SUBJ[p.subject]})`, ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const same = PRACS.map((x, j) => [x, j]).filter(([x]) => x.subject === p.subject), pos = same.findIndex(([, j]) => j === i);
+  const prev = same[pos - 1], next = same[pos + 1];
+  app.innerHTML = `<article class="prac" style="--c:${c}"><div class="top"><div><a class="crumb" href="#practicals">← All practicals</a><h1>${esc(p.title)}</h1><p class="lead">${esc(p.aim)}</p></div></div>
+   <div class="pgrid"><section><h2 class="sec">Method</h2><ol>${p.method.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+     ${p.iv ? `<h2 class="sec">Variables</h2><table class="vars"><tr><th>Independent (you change)</th><td>${esc(p.iv)}</td></tr><tr><th>Dependent (you measure)</th><td>${esc(p.dv)}</td></tr><tr><th>Control (keep the same)</th><td>${esc(p.cv)}</td></tr></table>` : ''}
+     <h2 class="sec">Results and analysis</h2>${ul(p.analysis)}
+     <h2 class="sec">What examiners look for</h2>${ul(p.tips)}</section>
+    <aside><div class="side"><h2 class="sec" style="margin-top:0">Equipment</h2>${ul(p.kit)}<h2 class="sec">Risks and safety</h2>${ul(p.risks)}</div></aside></div>
+   <div class="row" style="justify-content:space-between;margin-top:24px">${prev ? `<a class="btn alt" href="#pr-${prev[1]}">Previous: ${esc(prev[0].title)}</a>` : '<span></span>'}${next ? `<a class="btn alt" href="#pr-${next[1]}">Next: ${esc(next[0].title)}</a>` : ''}</div></article>`;
+}
+
+// ---- how to use this site ----
+function guide() {
+  app.innerHTML = `<article class="guide"><div class="top"><div><h1>How to use this site</h1><p class="lead">A short guide to each part of the site, and a weekly routine that fits around your lessons.</p></div></div>
+  <h2 class="sec">Each part of the site</h2>
+  <dl class="glist">
+   <dt><a href="#home">Topics</a></dt><dd>Questions for every topic. Multiple choice tells you at once if you are right and why. Written answers can be marked by AI or with the mark scheme. Each topic ends with two 6-mark questions.</dd>
+   <dt><a href="#cards">Flashcards</a></dt><dd>Key facts and equations for each topic. Say the answer out loud, flip the card, and mark it honestly. Cards you know drop out until you have learnt the rest.</dd>
+   <dt><a href="#practice">Practice</a></dt><dd>Quick quizzes from any topics, the Physics equations drill, calculation practice with new numbers every time, and a guide to command words.</dd>
+   <dt><a href="#mistakes">Mistakes notebook</a></dt><dd>Every question you get wrong goes here. Answer them again until they are all gone.</dd>
+   <dt><a href="#practicals">Practical activities</a></dt><dd>Method, variables, risks and exam tips for each practical you need to know.</dd>
+   <dt><a href="#mocks">Mock papers</a></dt><dd>Twelve full 90-mark papers with a timer. Sit them in one go, like the real exam, then mark them.</dd>
+   <dt><a href="#study">Side by side</a></dt><dd>Open a real past paper and its mark scheme. The paper shows on the left and your answers go on the right, with AI marking.</dd>
+   <dt><a href="#class">Class questions</a></dt><dd>Extra questions your teacher adds for you.</dd>
+   <dt><a href="#progress">My progress</a></dt><dd>Your scores for every topic and paper. Copy your progress report and send it to your teacher each week.</dd>
+  </dl>
+  <h2 class="sec">A weekly routine</h2>
+  <table class="routine"><tr><th>When</th><th>What to do</th><th>Time</th></tr>
+   <tr><td>After each lesson</td><td>Do the topic questions for the topics you just learnt, then the flashcards for those topics.</td><td>40 min</td></tr>
+   <tr><td>Two other days</td><td>A 20-question quick quiz from all the topics so far, then clear your mistakes notebook.</td><td>30 min</td></tr>
+   <tr><td>One day</td><td>A round of calculations or the Physics equations drill, plus one practical activity page.</td><td>30 min</td></tr>
+   <tr><td>Every two weeks</td><td>One full paper with the timer: a mock paper or a real past paper on the Side by side page.</td><td>1 h 45 min</td></tr>
+   <tr><td>End of the week</td><td>Copy your progress report from My progress and send it to your teacher.</td><td>2 min</td></tr>
+  </table>
+  <h2 class="sec">Tips that make the biggest difference</h2>
+  <ul class="tips"><li>Write your answer before you look at the mark scheme. Reading answers is not the same as practising.</li><li>Little and often beats long sessions. A study streak of a few days in a row builds memory.</li><li>Your mistakes are the most useful questions. Go back to them until you get them right.</li><li>For 6-mark questions, plan first, answer every part, and use scientific words.</li><li>In calculations, write the equation, show your working, and give the unit.</li></ul>
+  </article>`;
+}
+
+// ---- progress inbox: students send their progress; only the teacher can read it ----
+let UID = null;
+function reportStats() {
+  const mAll = Object.values(S.mcq), topics = {}, mocks = {};
+  BANK.forEach(t => { const s = topicScore(t); if (s.max) topics[t.code] = Math.round(100 * s.got / s.max); });
+  MOCKS.forEach(m => { const s = mockScore(m); if (s.any) mocks[m.code] = s.total; });
+  return {streak: streak(), mcqOk: mAll.filter(x => x.ok).length, mcqAll: mAll.length,
+    cards: Object.values(S.cards || {}).reduce((a, v) => a + (v.known || []).length, 0),
+    mistakes: mistakeCount(), topics, mocks, weak: weakTopics().map(w => w.t.code)};
+}
+async function sendReport(btn, msg) {
+  const name = (S.reportName || '').trim();
+  if (!name) { msg.textContent = 'Type your name first.'; $('#rp-name').focus(); return; }
+  if (!DB || !UID) { msg.textContent = 'Sending needs you to be signed in to Claude. Use Copy report instead.'; return; }
+  btn.disabled = true; msg.textContent = 'Sending…';
+  try {
+    await DB.doc('reports/' + UID).set({name: name.slice(0, 60), sent: Date.now(), text: reportText().slice(0, 4000), stats: reportStats()});
+    S.lastSent = Date.now(); save(); msg.textContent = 'Sent. Your teacher can see it now.';
+  } catch (e) {
+    msg.textContent = e && e.code === 'invalid_argument' ? 'Your teacher needs to give you Contributor access to this site before you can send. Use Copy report for now.' : 'Could not send just now. Try again, or use Copy report.';
+  } finally { btn.disabled = false; }
+}
+let REPORTS = null, repUnsub = null;
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); if (m < 60) return m <= 1 ? 'just now' : `${m} minutes ago`; const h = Math.round(m / 60); if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`; const d = Math.round(h / 24); return `${d} day${d === 1 ? '' : 's'} ago`; };
+function students() {
+  if (!CAN_EDIT || !DB) { app.innerHTML = `<div class="top"><div><h1>Students</h1></div></div><p class="card">Only your teacher can see this page.</p>`; return; }
+  if (!repUnsub) {
+    const timer = setTimeout(() => { if (REPORTS === null && location.hash === '#students') { REPORTS = 'slow'; students(); } }, 10000);
+    repUnsub = DB.collection('reports').onSnapshot(snap => { clearTimeout(timer); REPORTS = snap.docs.map(d => Object.assign({id: d.id}, d.data())).sort((a, b) => (b.sent || 0) - (a.sent || 0)); if (location.hash === '#students') students(); }, () => { clearTimeout(timer); REPORTS = 'error'; if (location.hash === '#students') students(); });
+  }
+  let h = `<div class="top"><div><h1>Students</h1><p class="note" style="max-width:66ch">Progress your students have sent from their My progress page. Only you can see this. To send, each student needs Contributor access: set it in the Share menu.</p></div></div>`;
+  if (REPORTS === null) h += '<p class="note">Loading…</p>';
+  else if (REPORTS === 'slow') h += '<p class="card">The reports could not be reached yet. Check your connection.</p>';
+  else if (REPORTS === 'error') h += '<p class="card">The reports could not be loaded. Try again later.</p>';
+  else if (!REPORTS.length) h += '<div class="card"><b>No reports yet.</b><p class="note">When a student presses Send to my teacher on their My progress page, their latest progress appears here.</p></div>';
+  else {
+    h += `<div class="scroll"><table class="sttab"><tr><th>Student</th><th>Sent</th><th>Streak</th><th>Multiple choice</th><th>Flashcards</th><th>Mistakes to fix</th><th>Working on</th></tr>` + REPORTS.map(r => { const s = r.stats || {};
+      return `<tr><td><b>${esc(String(r.name || 'Unnamed'))}</b></td><td>${r.sent ? ago(+r.sent) : '—'}</td><td>${+s.streak || 0} day${+s.streak === 1 ? '' : 's'}</td><td>${s.mcqAll ? `${Math.round(100 * (+s.mcqOk || 0) / +s.mcqAll)}% of ${+s.mcqAll}` : '—'}</td><td>${+s.cards || 0}</td><td>${+s.mistakes || 0}</td><td>${(Array.isArray(s.weak) ? s.weak : []).map(c => esc(String(c))).join(', ') || '—'}</td></tr>`; }).join('') + `</table></div>`;
+    h += REPORTS.map(r => `<details class="card rep"><summary>${esc(String(r.name || 'Unnamed'))}: full report</summary><pre>${esc(String(r.text || ''))}</pre><div class="row"><button class="btn alt" data-rdel="${esc(r.id)}">Delete this report</button></div></details>`).join('');
+  }
+  app.innerHTML = h;
+  app.querySelectorAll('[data-rdel]').forEach(b => b.onclick = async () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; return; } b.disabled = true; try { await DB.doc('reports/' + b.dataset.rdel).delete(); } catch (e) { b.textContent = 'Could not delete'; } });
+}
+
+// ---- past papers ----
+let ppSubject = 'Biology';
+const imgs = {q:[], a:[], m:[]};
+function papers() {
+  const c = `var(--${SUBJ[ppSubject]})`;
+  let h = `<div style="--c:${c}"><div class="top"><div><h1>Past papers</h1><p class="note" style="max-width:62ch">Open a real paper, do it under timed conditions (1 h 45 min, 90 marks), then use the marker on the right for any written question: add a photo of the question and type or photograph your answer.</p></div></div>
+  <div class="tabs">${['Biology','Chemistry','Physics'].map(s=>`<button class="tab" style="--c:var(--${SUBJ[s]})" data-s="${s}" aria-pressed="${s===ppSubject}">${s}</button>`).join('')}</div>
+  <div class="pp"><div>
+    <div class="row" style="margin:0 0 12px"><a class="btn" href="${LINKS[ppSubject].papers}" target="_blank" rel="noopener">Open ${ppSubject} papers and mark schemes ↗</a><a class="btn alt" href="${LINKS[ppSubject].topics}" target="_blank" rel="noopener">Questions by topic ↗</a><a class="btn alt" href="#study">Practise a paper side by side</a></div>
+    <div class="plist">${SERIES.flatMap(se=>[3,4].map(p=>{ const done = S.papers.filter(x=>x.subject===ppSubject&&x.series===se&&x.paper===p);
+      const best = done.filter(x=>x.total!=null).map(x=>x.total);
+      return `<div class="prow"><div><b>${se} · Paper ${p}</b><div class="note">${COVER[ppSubject][p]}</div></div><div class="row" style="margin:0"><input type="number" min="0" max="90" placeholder="—" aria-label="Score out of 90 for ${se} Paper ${p}" data-ps="${se}|${p}" value="${best.length?Math.max(...best):''}"><span class="note">/ 90</span></div></div>`; })).join('')}</div>
+    <p class="note">Type your total after you mark a full paper with the official mark scheme; it goes on your progress page. Not every series has both papers online.</p>
+  </div>
+  <div class="card">
+    <h2 style="font-size:20px">Mark a written answer</h2>
+    <div class="row"><select id="p-series" aria-label="Series">${SERIES.map(s=>`<option>${s}</option>`).join('')}</select>
+    <select id="p-paper" aria-label="Paper"><option value="3">Paper 3</option><option value="4">Paper 4</option></select>
+    <input type="text" id="p-q" placeholder="Question, e.g. 17(b)" aria-label="Question number" style="width:11em"></div>
+    <label for="p-marks">Marks for this question</label><input type="number" id="p-marks" min="1" max="12" value="4">
+    <label for="p-qtext">The question (photo or typed)</label>
+    <div class="drop"><input type="file" accept="image/*" multiple id="f-q" aria-label="Photo of the question"><div class="thumbs" id="t-q"></div></div>
+    <textarea id="p-qtext" style="min-height:70px;margin-top:6px" placeholder="Or type the question here."></textarea>
+    <label for="p-ans">Your answer (typed or photo)</label>
+    <textarea id="p-ans" placeholder="Type your answer here."></textarea>
+    <div class="drop" style="margin-top:6px"><input type="file" accept="image/*" multiple id="f-a" aria-label="Photo of your handwritten answer"><div class="thumbs" id="t-a"></div></div>
+    <label for="f-m">Mark scheme page (optional, makes the marking exact)</label>
+    <div class="drop"><input type="file" accept="image/*" multiple id="f-m" aria-label="Photo of the mark scheme"><div class="thumbs" id="t-m"></div></div>
+    <div class="row"><button class="btn" id="p-go">Mark my answer</button><button class="btn alt" id="p-clear">Clear</button></div>
+    <div class="ai" id="p-out" hidden></div>
+  </div></div></div>`;
+  app.innerHTML = h;
+  app.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { ppSubject = b.dataset.s; papers(); }));
+  app.querySelectorAll('[data-ps]').forEach(inp => inp.addEventListener('change', () => {
+    const [series, p] = inp.dataset.ps.split('|'); const v = inp.value === '' ? null : Math.max(0, Math.min(90, Math.round(+inp.value)));
+    S.papers = S.papers.filter(x => !(x.subject===ppSubject && x.series===series && x.paper===+p && x.total!=null));
+    if (v != null) S.papers.push({subject:ppSubject, series, paper:+p, total:v, date:new Date().toLocaleDateString()});
+    save();
+  }));
+  for (const w of ['q','a','m']) {
+    const f = $('#f-'+w), th = $('#t-'+w);
+    const draw = () => { th.innerHTML = ''; imgs[w].forEach(b => { const im = document.createElement('img'); im.src = URL.createObjectURL(b); im.alt = ''; th.appendChild(im); }); };
+    f.addEventListener('change', async () => { imgs[w] = await Promise.all([...f.files].slice(0,4).map(shrink)); draw(); });
+    draw();
+  }
+  if (!sample || !sampleImages) app.querySelectorAll('input[type=file]').forEach(x => x.closest('.drop').insertAdjacentHTML('beforeend', !sample ? '' : '<div class="note">Photo reading is not available here; type instead.</div>'));
+  $('#p-go').addEventListener('click', paperMark);
+  $('#p-clear').addEventListener('click', () => { imgs.q=[]; imgs.a=[]; imgs.m=[]; papers(); });
+}
+
+function shrink(file) {
+  return new Promise(res => { const img = new Image(); img.onload = () => { const s = Math.min(1, 1600/Math.max(img.width, img.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.width*s); cv.height = Math.round(img.height*s);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); cv.toBlob(b => res(b || file), 'image/jpeg', 0.85); };
+    img.onerror = () => res(file); img.src = URL.createObjectURL(file); });
+}
+
+async function paperMark() {
+  const out = $('#p-out'), btn = $('#p-go'); out.hidden = false; out.style.whiteSpace = 'pre-line';
+  const qtext = $('#p-qtext').value.trim(), ans = $('#p-ans').value.trim(), marks = Math.max(1, +$('#p-marks').value || 1);
+  const useImgs = sample && sampleImages ? [...imgs.q, ...imgs.a, ...imgs.m] : [];
+  if (!sample) { out.textContent = 'AI marking needs you to be signed in to Claude. Mark this one with the official mark scheme instead.'; return; }
+  if (!qtext && !imgs.q.length) { out.textContent = 'Add a photo of the question or type it.'; return; }
+  if (!ans && !imgs.a.length) { out.textContent = 'Type your answer or add a photo of it.'; return; }
+  btn.disabled = true; out.textContent = 'Marking…';
+  const label = `${ppSubject} ${$('#p-series').value} Paper ${$('#p-paper').value}, question ${$('#p-q').value || '?'}`;
+  const prompt = `You are an experienced OCR GCSE (Gateway A, Higher) ${ppSubject} examiner. Mark one student's answer to ${label}, worth ${marks} marks.
+Images are attached in this order: ${imgs.q.length} of the question, ${imgs.a.length} of the student's handwritten answer, ${imgs.m.length} of the official mark scheme.
+${qtext ? 'QUESTION (typed):\n'+qtext : ''}
+${ans ? 'STUDENT ANSWER (typed):\n'+ans : ''}
+${imgs.m.length ? 'Mark strictly by the mark scheme in the images.' : 'No mark scheme was given: mark as an OCR examiner would, from the specification, and say the mark is an estimate.'}
+Give a mark only for each creditable point, accept clear equivalent wording, and never exceed ${marks}. For a 6-mark question use OCR's levels of response.
+Reply as JSON only: {"score": integer, "estimate": boolean, "earned": [short strings], "missing": [short strings], "tip": "one or two sentences to the student as 'you'"}`;
+  try {
+    const r = await sample.json(prompt, {modelTier:'default', images: useImgs});
+    const score = Math.max(0, Math.min(marks, Math.round(+r.score || 0)));
+    out.style.whiteSpace = 'normal';
+    out.innerHTML = `<div class="sc">${score} / ${marks}${r.estimate ? ' <span class="pill">estimate</span>' : ''}</div>` +
+      (r.earned?.length ? `<p><b>Marks you earned</b></p><ul>${r.earned.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '') +
+      (r.missing?.length ? `<p><b>What was missing</b></p><ul>${r.missing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '') +
+      (r.tip ? `<p><b>Next time:</b> ${esc(r.tip)}</p>` : '') + `<p class="note">AI marking is a guide. Check it against the official mark scheme.</p>`;
+    S.papers.push({subject:ppSubject, series:$('#p-series').value, paper:+$('#p-paper').value, q:$('#p-q').value, score, marks, date:new Date().toLocaleDateString()}); save();
+  } catch(e) {
+    out.textContent = e?.code === 'not_granted' ? 'AI marking was not allowed in this browser.' : e?.code === 'rate_limited' ? 'Too many marking requests just now. Wait a minute, then try again.' : 'Marking did not work this time. Try again with a clearer photo, or type the question.';
+  } finally { btn.disabled = false; }
+}
+
+// ---- progress ----
+function progress() {
+  let mAll = Object.values(S.mcq), mOk = mAll.filter(x=>x.ok).length;
+  const full = S.papers.filter(x=>x.total!=null);
+  let h = `<div class="top"><div><h1>My progress</h1><p class="note">Saved in this browser only. Use the same device and browser each time.</p></div></div>
+  <div class="stat"><div><b>${mAll.length ? Math.round(100*mOk/mAll.length)+'%' : '—'}</b>multiple choice correct (${mOk} of ${mAll.length})</div>
+  <div><b>${Object.values(S.sq).filter(x=>x.score!=null).length}</b>written answers marked</div>
+  <div><b>${full.length}</b>full papers scored</div>
+  <div><b>${full.length ? Math.round(full.reduce((a,x)=>a+x.total,0)/full.length/0.9)+'%' : '—'}</b>average paper score</div></div>` + dashHTML();
+  for (const name of ['Biology','Chemistry','Physics']) {
+    h += `<h2 class="sec">${name}</h2><div class="prog">` + BANK.filter(t=>t.subject===name).map(t => { const s = topicScore(t); const pct = s.max ? Math.round(100*s.got/s.max) : null;
+      return `<div class="l" style="--c:var(--${SUBJ[name]})"><a href="#t-${t.code}">${esc(t.name)}</a><div class="bar" style="margin:0"><i style="width:${pct??0}%"></i></div><span>${pct==null?'—':pct+'%'}</span></div>`; }).join('') + `</div>`;
+    const ps = full.filter(x=>x.subject===name);
+    if (ps.length) h += `<p class="note">Papers: ${ps.map(x=>`${esc(x.series)} P${x.paper} ${x.total}/90`).join(' · ')}</p>`;
+  }
+  if (MOCKS.length) h += `<h2 class="sec">Mock papers</h2><div class="prog">` + MOCKS.map(m => { const s = mockScore(m); const pct = s.any ? Math.round(100*s.total/90) : null;
+    return `<div class="l" style="--c:var(--${SUBJ[m.subject]})"><a href="#m-${m.code}">${esc(m.name)}</a><div class="bar" style="margin:0"><i style="width:${pct??0}%"></i></div><span>${s.any ? s.total+'/90' : '—'}</span></div>`; }).join('') + `</div>`;
+  h += `<p class="note" style="margin-top:20px">Percentages are of the marks you have attempted so far. Aim to get every topic above 80%, then move on to full papers.</p>`;
+  h += `<h2 class="sec">Send your progress to your teacher</h2><p class="note">Your scores are saved on this device. Press Send to my teacher so your teacher can see how you are doing${S.lastSent ? ` (last sent ${ago(S.lastSent)})` : ''}. Only your teacher can read it.</p>
+   <label for="rp-name">Your name</label><input type="text" id="rp-name" value="${esc(S.reportName || '')}" style="max-width:20em" autocomplete="name">
+   <textarea id="rp-text" readonly style="min-height:170px;margin-top:8px" aria-label="Progress report"></textarea>
+   <div class="row"><button class="btn" id="rp-send">Send to my teacher</button><button class="btn alt" id="rp-copy">Copy report</button><span class="note" id="rp-msg" role="status"></span></div>`;
+  app.innerHTML = h; wireDash();
+  const fill = () => { $('#rp-text').value = reportText(); };
+  fill();
+  $('#rp-name').oninput = e => { S.reportName = e.target.value.trim(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) {} fill(); };
+  $('#rp-send').onclick = () => sendReport($('#rp-send'), $('#rp-msg'));
+  $('#rp-copy').onclick = async () => { const ta = $('#rp-text'); try { await navigator.clipboard.writeText(ta.value); $('#rp-msg').textContent = 'Copied. Paste it into a message to your teacher.'; } catch (e) { ta.focus(); ta.select(); $('#rp-msg').textContent = 'Press Ctrl+C (or long-press and Copy) to copy the selected report.'; } };
+}
+
+// ---- routing ----
+function route() {
+  const hsh = location.hash.slice(1) || 'home';
+  clearInterval(tick);
+  for (const n of ['home','cards','practice','mocks','papers','study','class','progress','students']) { const a = $('#n-'+n); if (a) a.toggleAttribute('aria-current', hsh===n || (n==='home' && hsh.startsWith('t-') && !hsh.endsWith('c')) || (n==='class' && hsh.startsWith('t-') && hsh.endsWith('c')) || (n==='mocks' && hsh.startsWith('m-')) || (n==='cards' && hsh.startsWith('f-')) || (n==='practice' && (hsh==='mistakes' || hsh==='practicals' || hsh.startsWith('pr-')))); if (a && a.hasAttribute('aria-current')) a.setAttribute('aria-current','page'); }
+  if (!BANK.length) return;
+  if (hsh.startsWith('t-')) topic(hsh.slice(2));
+  else if (hsh.startsWith('m-')) topic(hsh.slice(2));
+  else if (hsh === 'mocks') mocks();
+  else if (hsh === 'cards') cardsHome();
+  else if (hsh === 'practice') practice();
+  else if (hsh === 'mistakes') mistakes();
+  else if (hsh === 'practicals') practicals();
+  else if (hsh.startsWith('pr-')) practical(+hsh.slice(3));
+  else if (hsh === 'guide') guide();
+  else if (hsh === 'students') students();
+  else if (hsh.startsWith('f-')) deck(hsh.slice(2));
+  else if (hsh === 'papers') papers();
+  else if (hsh === 'study') study();
+  else if (hsh === 'class') classPage();
+  else if (hsh === 'progress') progress();
+  else home();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange', route);
+
+Promise.all([fetch('bank.json').then(r => r.json()), fetch('mocks.json').then(r => r.json()).catch(() => []), fetch('cards.json').then(r => r.json()).catch(() => ({})), fetch('practicals.json').then(r => r.json()).catch(() => [])]).then(([b, m, c, p]) => { BANK = b; MOCKS = m; CARDS = c; PRACS = p; route(); })
+  .catch(() => { app.innerHTML = '<p style="padding:40px 0">The questions did not load. Refresh the page to try again.</p>'; });
+}
+
+// ---- file downloads (PDFs and the offline copy) ----
+let DL = null; (async () => { try { DL = await claude.use('downloads'); } catch (e) {} })();
+const toast = msg => { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14202b;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:99;max-width:90vw'; document.body.appendChild(t); } t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 5000); };
+document.addEventListener('click', async e => {
+  const a = e.target.closest('a[data-dl]'); if (!a) return;
+  if (!DL) return; // no save permission in this view: let the link open the file normally
+  e.preventDefault();
+  const href = a.getAttribute('href'), filename = decodeURIComponent(href.split('/').pop());
+  try {
+    const blob = await fetch(href).then(r => { if (!r.ok) throw new Error(); return r.blob(); });
+    await DL.save({filename, data: blob});
+  } catch (err) {
+    const c = err && err.code;
+    if (c === 'declined') return;
+    if (c === 'rate_limited') toast('A save box is already open. Finish that one first.');
+    else if (c === 'host_unavailable') toast('This app cannot save files. Open the site in a browser or on a computer to download it.');
+    else window.open(href, '_blank', 'noopener');
+  }
+});
+</script>
+</body>
+</html>
