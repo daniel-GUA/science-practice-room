@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Science practice room</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A revision site for GCSE separate sciences (OCR Gateway A, Higher): Biology, Chemistry and Physics. Students sit full 90-mark mock papers with a timer, answer topic questions with instant right-or-wrong feedback and an explanation for every option, get written answers marked by AI against a mark scheme, and practise real past papers with an answer box and AI feedback. Like a quiz app or online exam practice platform, with a progress page by topic.">
 <style>
 @font-face{font-family:var(--fh);font-weight:400;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:var(--fh);font-weight:600;font-display:swap;src:url(fonts/lexend-latin-600-normal.woff2) format("woff2")}
@@ -83,7 +82,6 @@ table.cw td{vertical-align:top}
 .lnk{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit}
 @media(max-width:900px){.study{grid-template-columns:1fr}.spane{position:static}.pages{height:70vh}}
 
-#n-class,#n-students,#rp-send,[data-ai],#s-markall,#s-allrow{display:none!important}
 </style>
 </head>
 <body>
@@ -256,8 +254,67 @@ input[type=date]{border:2px solid var(--line);padding:8px 10px;min-height:44px}
 
 </style>
 
-<footer><div class="wrap"><p style="margin:0 0 8px"><a href="#guide">How to use this site</a></p>The built-in topic questions and mock papers are original practice questions written in the OCR Gateway A style; they are not OCR questions. Class questions are added by your teacher. Real past papers open on Save My Exams and Physics &amp; Maths Tutor. Your answers and scores are saved in this browser only. This copy runs without Claude, so AI marking, class questions and sending progress are only on the Claude version.</div></footer>
+<footer><div class="wrap"><p style="margin:0 0 8px"><a href="#guide">How to use this site</a> · <a href="#teacher">Teacher sign-in</a></p>The built-in topic questions and mock papers are original practice questions written in the OCR Gateway A style; they are not OCR questions. Class questions are added by your teacher. Real past papers open on Save My Exams and Physics &amp; Maths Tutor. Your answers and scores are saved in this browser only, so use the same phone or computer each time.</div></footer>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+// ---- stand-alone backend: Supabase for data and pictures, Gemini (via a Supabase function) for marking ----
+const SB_URL = 'https://erqtvfdotuscjaxxzdwk.supabase.co', SB_KEY = 'sb_publishable_f-zerfCigMsEYLvlCn2DPQ__LUOX1wX';
+const sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+const SPR = (() => {
+  const refresh = {};
+  const fail = e => { const err = new Error((e && e.message) || 'error'); err.code = (e && (e.code === '42501' || e.status === 401 || e.status === 403)) ? 'invalid_argument' : 'unavailable'; return err; };
+  const qRow = d => ({topic: d.topic, type: d.type, text: d.text, img: d.img || null, opts: d.opts || null, why: d.why || null, ans: d.ans || null, marks: d.marks || null, scheme: d.scheme || null, levels: d.levels || null});
+  const loaders = {
+    classq: async () => { const {data, error} = await sb.from('spr_class_questions').select('*').order('created_at'); if (error) throw error;
+      return data.map(r => ({id: r.id, data: () => ({topic: r.topic, type: r.type, text: r.text, img: r.img || '', opts: r.opts || [], why: r.why || [], ans: r.ans, marks: r.marks, scheme: r.scheme || '', levels: r.levels || '', created: Date.parse(r.created_at)})})); },
+    reports: async () => { const {data, error} = await sb.from('spr_reports').select('*').order('sent_at', {ascending: false}); if (error) throw error;
+      return data.map(r => ({id: r.device_id, data: () => ({name: r.name, sent: Date.parse(r.sent_at), text: r.text, stats: r.stats || {}})})); },
+  };
+  const again = name => refresh[name] && refresh[name].forEach(f => f());
+  const db = {
+    collection: name => ({
+      onSnapshot(next, error) {
+        const load = async () => { try { const docs = await loaders[name](); next({docs, metadata: {fromCache: false}}); } catch (e) { if (error) error(fail(e)); } };
+        (refresh[name] = refresh[name] || []).push(load); load(); const t = setInterval(load, 60000); return () => clearInterval(t);
+      },
+      async add(d) { if (name !== 'classq') throw fail(); const {error} = await sb.from('spr_class_questions').insert(qRow(d)); if (error) throw fail(error); again(name); },
+    }),
+    doc: path => { const [name, id] = path.split('/'); return {
+      async set(d) {
+        if (name === 'classq') { const {error} = await sb.from('spr_class_questions').update(qRow(d)).eq('id', id); if (error) throw fail(error); return again(name); }
+        if (name === 'reports') { const {error} = await sb.rpc('spr_send_report', {p_device: id, p_name: d.name, p_text: d.text, p_stats: d.stats}); if (error) throw fail(error); return again(name); }
+        throw fail();
+      },
+      async delete() {
+        const q = name === 'classq' ? sb.from('spr_class_questions').delete().eq('id', id) : sb.from('spr_reports').delete().eq('device_id', id);
+        const {error} = await q; if (error) throw fail(error); again(name);
+      },
+    }; },
+  };
+  return {
+    db,
+    deviceId() { let d = null; try { d = localStorage.getItem('spr-device'); if (!d) { d = crypto.randomUUID(); localStorage.setItem('spr-device', d); } } catch (e) { d = d || crypto.randomUUID(); } return d; },
+    async session() { if (!sb) return null; const {data} = await sb.auth.getSession(); return data.session; },
+    async isTeacher() { if (!sb || !(await SPR.session())) return false; const {data, error} = await sb.rpc('spr_is_teacher'); return !error && data === true; },
+    imgUrl: p => /^https?:\/\//.test(p) ? p : `${SB_URL}/storage/v1/object/public/spr-images/${encodeURIComponent(p)}`,
+    assets: { async upload(blob, opt = {}) { const type = opt.type || blob.type || 'image/jpeg'; const path = crypto.randomUUID() + '.' + (type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+      const {error} = await sb.storage.from('spr-images').upload(path, blob, {contentType: type}); if (error) { const e = new Error(error.message); e.code = 'upload'; throw e; } return {id: path, url: SPR.imgUrl(path)}; } },
+  };
+})();
+// AI marking: same shape the page already uses (sample.json), sent to Gemini through the spr-mark function
+const SPR_AI = {
+  async json(prompt, opts = {}) {
+    const toB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
+    const images = await Promise.all((opts.images || []).slice(0, 12).map(async b => ({mime: b.type || 'image/jpeg', data: await toB64(b)})));
+    const r = await fetch(`${SB_URL}/functions/v1/spr-mark`, {method: 'POST', headers: {'Content-Type': 'application/json', apikey: SB_KEY}, body: JSON.stringify({prompt, images})});
+    const out = await r.json().catch(() => ({}));
+    if (!r.ok || !out.result) throw new Error(out.error || 'marking failed');
+    return out.result;
+  },
+};
+</script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -281,8 +338,7 @@ const save = () => { markDay(); try { localStorage.setItem(KEY, JSON.stringify(S
 
 let BANK = [], MOCKS = [];
 let tick = null;
-let sample = null, sampleImages = false;
-(async () => { try { sample = await window.claude?.use?.('sample'); if (sample?.limits) { const l = await sample.limits(); sampleImages = !!l?.images; } } catch(e) { sample = null; } })();
+let sample = sb ? SPR_AI : null, sampleImages = true;
 
 const colorOf = code => `var(--${code[0]})`;
 const elTile = (t, href, meta, pct, color) => `<a class="tile el" style="--c:${color}" href="${href}"><span class="el-code">${esc(t.code)}</span><span class="el-name">${esc(t.name.replace(/^\S+\s+/, ''))}</span><span class="el-meta">${meta}</span><span class="bar"><i style="width:${pct}%"></i></span></a>`;
@@ -411,7 +467,7 @@ async function aiMark(t, k, btn) {
   const ans = card.querySelector('textarea').value.trim();
   out.hidden = false;
   if (!ans) { out.textContent = 'Write an answer first.'; return; }
-  if (!sample) { out.textContent = 'AI marking is only available on the Claude version of this site. Open the mark scheme and mark your answer yourself, then type your mark in the box.'; return; }
+  if (!sample) { out.textContent = 'AI marking is not available right now. Open the mark scheme and mark your answer yourself, then type your mark in the box.'; return; }
   btn.disabled = true; out.textContent = 'Marking…';
   const prompt = `You are an experienced OCR GCSE (Gateway A, Higher) ${t.subject} examiner marking one student answer. Mark strictly by the mark scheme: give a mark only for each point the scheme credits, accept clear equivalent wording, and never give more than the maximum.
 
@@ -683,7 +739,7 @@ async function studyMark(i, btn) {
   const L = studyList(), x = L[i], card = btn.closest('.card'), out = card.querySelector('.ai');
   x.ans = card.querySelector('textarea').value; save(); out.hidden = false;
   const msg = t => { x.fb = t; save(); out.innerHTML = esc(t); };
-  if (!sample) return msg('AI marking needs you to be signed in to Claude. Open the mark scheme on the left and type your own mark.');
+  if (!sample) return msg('AI marking is not available right now. Open the mark scheme on the left and type your own mark.');
   if (!sampleImages) return msg('The AI marker cannot see pages in this view. Mark it with the mark scheme on the left.');
   if (!ST.docs.paper) return msg('Open the paper PDF on the left first, so the marker can see the question.');
   if (!x.ans.trim()) return msg('Write your answer first.');
@@ -732,12 +788,11 @@ function buildClass() {
 }
 (async () => {
   try {
-    DB = await window.claude?.use?.('db');
-    const user = await window.claude?.use?.('user');
-    CAN_EDIT = !!(await user?.canEdit());
-    try { UID = await user?.id(); } catch (e) { UID = null; }
+    DB = sb ? SPR.db : null;
+    CAN_EDIT = await SPR.isTeacher();
+    UID = SPR.deviceId();
     if (CAN_EDIT) { const nv = document.querySelector('nav'); if (nv && !$('#n-students')) { const a = document.createElement('a'); a.href = '#students'; a.id = 'n-students'; a.textContent = 'Students'; nv.appendChild(a); } }
-    if (CAN_EDIT) ASSETS = await window.claude.use('assets');
+    if (CAN_EDIT) ASSETS = SPR.assets;
   } catch (e) { DB = null; }
   if (!DB) { classState = 'off'; if (location.hash === '#class') route(); return; }
   const timer = setTimeout(() => { if (classState === 'loading') { classState = 'slow'; refreshClass(); } }, 10000);
@@ -752,14 +807,14 @@ function refreshClass() {
   if (h === '#class') { if ($('#ed') || $('#cl-list')) { if (CAN_EDIT && DB && !$('#ed')) classPage(); else drawClassList(); } else classPage(); }
   else if (h === '#home' || h === '' ) home();
 }
-const blobUrl = id => '/_blob/' + encodeURIComponent(id);
+const blobUrl = id => SPR.imgUrl(id);
 let EDIT = null, LAST = {topic: 'B1', type: 'mcq'}; // question being edited; last topic and type used
 function classPage() {
   const intro = CAN_EDIT
     ? 'Add your own questions here. Every student who opens this site sees them under each topic, with click-to-answer feedback for multiple choice and AI marking for written answers.'
     : 'Extra questions your teacher has added. Pick a topic to practise.';
   let h = `<div class="top"><div><h1>Class questions</h1><p class="note" style="max-width:66ch">${intro}</p></div></div>`;
-  if (classState === 'off') h += `<p class="card">Class questions need you to be signed in to Claude.</p>`;
+  if (classState === 'off') h += `<p class="card">Class questions could not be loaded. Check your internet connection.</p>`;
   if (classState === 'error') h += `<p class="card">Class questions could not be loaded just now. Try again later.</p>`;
   if (classState === 'slow') h += `<p class="note">Still loading class questions…</p>`;
   if (CAN_EDIT && DB) h += editorHTML();
@@ -801,7 +856,7 @@ function editorHTML() {
   </div>
   <label for="ed-text">Question</label><textarea id="ed-text" placeholder="Type the question. For a written question, include parts like (a), (b) and their marks in brackets.">${esc(q.text||'')}</textarea>
   <label>Diagram or picture (optional)</label>
-  <div class="row" style="gap:8px;flex-wrap:wrap">${ASSETS ? `<label class="btn alt">Choose image<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" id="ed-img" hidden></label>` : '<span class="note">Pictures can be added only by people who can edit this site.</span>'}<span id="ed-imgbox">${q.img ? `<img src="${blobUrl(q.img)}" alt="" class="thumb"><button type="button" class="lnk" id="ed-imgx">Remove</button>` : ''}</span></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap">${ASSETS ? `<label class="btn alt">Choose image<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" id="ed-img" hidden></label>` : '<span class="note">Sign in as the teacher to add pictures.</span>'}<span id="ed-imgbox">${q.img ? `<img src="${blobUrl(q.img)}" alt="" class="thumb"><button type="button" class="lnk" id="ed-imgx">Remove</button>` : ''}</span></div>
   <div id="ed-mcq" ${q.type==='mcq'?'':'hidden'}>
     <p class="note" style="margin:12px 0 4px">Options: tick the correct one. Explanations are optional but help students learn why.</p>
     ${[0,1,2,3].map(n => `<div class="optrow"><label class="note"><input type="radio" name="ed-ans" value="${'ABCD'[n]}" ${(q.ans||'A')==='ABCD'[n]?'checked':''}> ${'ABCD'[n]}</label><input type="text" data-opt="${n}" placeholder="Option ${'ABCD'[n]}" value="${esc((q.opts||[])[n]||'')}" aria-label="Option ${'ABCD'[n]}"><input type="text" data-why="${n}" placeholder="Why it is right or wrong (optional)" value="${esc((q.why||[])[n]||'')}" aria-label="Explanation for option ${'ABCD'[n]}"></div>`).join('')}
@@ -848,7 +903,7 @@ function wireEditor() {
       LAST = {topic: doc.topic, type}; EDIT = null; classPage();
       $('#ed-msg').textContent = 'Saved. Students can see it now.';
     } catch (err) {
-      msg.textContent = err && err.code === 'quota_exceeded' ? 'The question store is full. Delete some old questions first.' : err && err.code === 'invalid_argument' ? 'You cannot add questions with your access to this site.' : 'Could not save just now. Try again.';
+      msg.textContent = err && err.code === 'quota_exceeded' ? 'The question store is full. Delete some old questions first.' : err && err.code === 'invalid_argument' ? 'Only the teacher can add questions. Sign in first.' : 'Could not save just now. Try again.';
       $('#ed-save').disabled = false;
     }
   };
@@ -1336,13 +1391,13 @@ function reportStats() {
 async function sendReport(btn, msg) {
   const name = (S.reportName || '').trim();
   if (!name) { msg.textContent = 'Type your name first.'; $('#rp-name').focus(); return; }
-  if (!DB || !UID) { msg.textContent = 'Sending needs you to be signed in to Claude. Use Copy report instead.'; return; }
+  if (!DB || !UID) { msg.textContent = 'Sending needs an internet connection. Use Copy report instead.'; return; }
   btn.disabled = true; msg.textContent = 'Sending…';
   try {
     await DB.doc('reports/' + UID).set({name: name.slice(0, 60), sent: Date.now(), text: reportText().slice(0, 4000), stats: reportStats()});
     S.lastSent = Date.now(); save(); msg.textContent = 'Sent. Your teacher can see it now.';
   } catch (e) {
-    msg.textContent = e && e.code === 'invalid_argument' ? 'Your teacher needs to give you Contributor access to this site before you can send. Use Copy report for now.' : 'Could not send just now. Try again, or use Copy report.';
+    msg.textContent = e && e.code === 'invalid_argument' ? 'Your report could not be sent. Use Copy report for now.' : 'Could not send just now. Try again, or use Copy report.';
   } finally { btn.disabled = false; }
 }
 let REPORTS = null, repUnsub = null;
@@ -1365,6 +1420,31 @@ function students() {
   }
   app.innerHTML = h;
   app.querySelectorAll('[data-rdel]').forEach(b => b.onclick = async () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; return; } b.disabled = true; try { await DB.doc('reports/' + b.dataset.rdel).delete(); } catch (e) { b.textContent = 'Could not delete'; } });
+}
+
+// ---- teacher sign-in (stand-alone version) ----
+async function teacherPage() {
+  const ses = await SPR.session(), isT = ses ? await SPR.isTeacher() : false;
+  let h = `<div class="top"><div><h1>Teacher sign-in</h1><p class="note" style="max-width:62ch">Sign in to add class questions and see the progress your students send. Students do not need to sign in.</p></div></div>`;
+  if (!sb) h += '<p class="card">Sign-in could not load. Check your internet connection.</p>';
+  else if (ses) h += `<div class="card"><p>Signed in as <b>${esc(ses.user.email || '')}</b>.</p><p class="note">${isT ? 'You are set up as the teacher: Class questions and Students are open to you.' : 'This account is not set up as the teacher yet. Ask whoever runs the site to add your email to the teacher list.'}</p><div class="row">${isT ? '<a class="btn" href="#class">Class questions</a><a class="btn alt" href="#students">Students</a>' : ''}<button class="btn alt" id="t-out">Sign out</button></div></div>`;
+  else h += `<form class="card" id="t-form" style="max-width:30em"><label for="t-email">Email</label><input type="text" id="t-email" autocomplete="email" inputmode="email" style="width:100%">
+    <label for="t-pass">Password</label><input type="password" id="t-pass" autocomplete="current-password" style="width:100%;border:2px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;background:var(--surface)">
+    <div class="row"><button class="btn" type="submit">Sign in</button><button class="btn alt" type="button" id="t-new">Create teacher account</button></div><p class="note" id="t-msg" role="status"></p></form>`;
+  app.innerHTML = h;
+  const out = $('#t-out'); if (out) out.onclick = async () => { await sb.auth.signOut(); location.hash = '#home'; location.reload(); };
+  const f = $('#t-form'); if (!f) return;
+  const msg = t => { $('#t-msg').textContent = t; };
+  f.onsubmit = async e => { e.preventDefault(); msg('Signing in…');
+    const {error} = await sb.auth.signInWithPassword({email: $('#t-email').value.trim(), password: $('#t-pass').value});
+    if (error) return msg(/confirm/i.test(error.message) ? 'Confirm your email first: open the link Supabase sent you, then sign in.' : 'Email or password not recognised.');
+    location.hash = '#teacher'; location.reload(); };
+  $('#t-new').onclick = async () => { const email = $('#t-email').value.trim(), password = $('#t-pass').value;
+    if (!email || password.length < 8) return msg('Type your email and a password of at least 8 characters, then press Create teacher account.');
+    msg('Creating your account…');
+    const {data, error} = await sb.auth.signUp({email, password, options: {emailRedirectTo: location.origin + location.pathname + '#teacher'}});
+    if (error) return msg(error.message);
+    if (data.session) { location.hash = '#teacher'; location.reload(); } else msg('Account created. Open the confirmation email, click the link, then come back and sign in.'); };
 }
 
 // ---- past papers ----
@@ -1428,7 +1508,7 @@ async function paperMark() {
   const out = $('#p-out'), btn = $('#p-go'); out.hidden = false; out.style.whiteSpace = 'pre-line';
   const qtext = $('#p-qtext').value.trim(), ans = $('#p-ans').value.trim(), marks = Math.max(1, +$('#p-marks').value || 1);
   const useImgs = sample && sampleImages ? [...imgs.q, ...imgs.a, ...imgs.m] : [];
-  if (!sample) { out.textContent = 'AI marking needs you to be signed in to Claude. Mark this one with the official mark scheme instead.'; return; }
+  if (!sample) { out.textContent = 'AI marking is not available right now. Mark this one with the official mark scheme instead.'; return; }
   if (!qtext && !imgs.q.length) { out.textContent = 'Add a photo of the question or type it.'; return; }
   if (!ans && !imgs.a.length) { out.textContent = 'Type your answer or add a photo of it.'; return; }
   btn.disabled = true; out.textContent = 'Marking…';
@@ -1500,6 +1580,7 @@ function route() {
   else if (hsh.startsWith('pr-')) practical(+hsh.slice(3));
   else if (hsh === 'guide') guide();
   else if (hsh === 'students') students();
+  else if (hsh === 'teacher') teacherPage();
   else if (hsh.startsWith('f-')) deck(hsh.slice(2));
   else if (hsh === 'papers') papers();
   else if (hsh === 'study') study();
@@ -1515,7 +1596,7 @@ Promise.all([fetch('bank.json').then(r => r.json()), fetch('mocks.json').then(r 
 }
 
 // ---- file downloads (PDFs and the offline copy) ----
-let DL = null; (async () => { try { DL = await claude.use('downloads'); } catch (e) {} })();
+let DL = null;
 const toast = msg => { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14202b;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:99;max-width:90vw'; document.body.appendChild(t); } t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 5000); };
 document.addEventListener('click', async e => {
   const a = e.target.closest('a[data-dl]'); if (!a) return;
