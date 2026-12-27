@@ -6,9 +6,9 @@
 <title>Science practice room</title>
 <meta name="robots" content="noindex">
 <style>
-@font-face{font-family:var(--fh);font-weight:400;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:var(--fh);font-weight:600;font-display:swap;src:url(fonts/lexend-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:var(--fh);font-weight:700;font-display:swap;src:url(fonts/lexend-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:600;font-display:swap;src:url(fonts/lexend-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:700;font-display:swap;src:url(fonts/lexend-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
@@ -288,6 +288,19 @@ input[type=date]{border:2px solid var(--line);padding:8px 10px;min-height:44px}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.bento{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:26px;padding:28px 0 18px}.hero .demo{display:block}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.tool.wide{grid-column:auto}.band{padding:20px 16px}}
+</style>
+
+<style>
+/* ---- inner page headers ---- */
+.top.pagehead{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:18px;padding:34px 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.top.pagehead>div:nth-child(2){min-width:0}
+.top.pagehead h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0}
+.top.pagehead .note{font-size:16.5px;margin-top:10px}
+.ph-ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 28%,var(--line))}
+.ph-ico .ico{width:34px;height:34px;color:var(--c)}
+.tabs .tab{display:inline-flex;align-items:center;gap:8px}
+.tabs .tab .ico{width:19px;height:19px;color:currentColor}
+@media(max-width:600px){.top.pagehead{grid-template-columns:auto 1fr;gap:14px;padding:22px 0 16px}.top.pagehead>:nth-child(3){grid-column:1/-1}.ph-ico{width:48px;height:48px;border-radius:12px}.ph-ico .ico{width:26px;height:26px}}
 </style>
 
 <footer><div class="wrap"><p style="margin:0 0 8px"><a href="#guide">How to use this site</a> · <a href="#teacher">Teacher sign-in</a></p>The built-in topic questions and mock papers are original practice questions written in the OCR Gateway A style; they are not OCR questions. Class questions are added by your teacher. Real past papers open on Save My Exams and Physics &amp; Maths Tutor. Your answers and scores are saved in this browser only, so use the same phone or computer each time.</div></footer>
@@ -1664,6 +1677,28 @@ function route() {
   else home();
   window.scrollTo(0,0);
 }
+
+// ---- page headers: an icon tile beside each page title ----
+Object.assign(ICON, {
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  book: '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M18 14.5a6 6 0 0 1 3 5.5"/>',
+});
+const PAGE_ICON = {'Practice':['spark','var(--P)'],'Flashcards':['cards','var(--B)'],'Mock papers':['paper','var(--C)'],'My progress':['chart','var(--B)'],
+  'Mistakes notebook':['fix','var(--no)'],'Practical activities':['flask','var(--B)'],'Past papers':['paper','var(--P)'],'Past paper side by side':['split','var(--P)'],
+  'Class questions':['people','var(--C)'],'How to use this site':['book','var(--P)'],'Students':['people','var(--C)']};
+function decorateTops() {
+  app.querySelectorAll('.top h1:not([data-ico])').forEach(h => {
+    h.dataset.ico = 1; const m = PAGE_ICON[h.textContent.trim()]; if (!m) return;
+    const t = h.closest('.top'); t.classList.add('pagehead'); t.style.setProperty('--c', m[1]);
+    const i = document.createElement('span'); i.className = 'ph-ico'; i.innerHTML = icon(m[0]); t.prepend(i);
+  });
+  app.querySelectorAll('.tabs .tab:not([data-ico])').forEach(b => {
+    b.dataset.ico = 1; const k = {quiz:'quiz',eq:'calc',calc:'calc',cw:'book'}[b.dataset.p] || (b.classList.contains('plinkt') ? 'flask' : b.classList.contains('mlink') ? 'fix' : null);
+    if (k && ICON[k]) b.insertAdjacentHTML('afterbegin', icon(k));
+  });
+}
+new MutationObserver(decorateTops).observe(app, {childList: true, subtree: true});
 addEventListener('hashchange', route);
 
 Promise.all([fetch('bank.json').then(r => r.json()), fetch('mocks.json').then(r => r.json()).catch(() => []), fetch('cards.json').then(r => r.json()).catch(() => ({})), fetch('practicals.json').then(r => r.json()).catch(() => [])]).then(([b, m, c, p]) => { BANK = b; MOCKS = m; CARDS = c; PRACS = p; route(); })
