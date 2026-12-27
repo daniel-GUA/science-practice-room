@@ -322,6 +322,14 @@ input[type=date]{border:2px solid var(--line);padding:8px 10px;min-height:44px}
 <style>@media(max-width:600px){.top.pagehead.subjhead{display:grid}.top.subjhead .ph-ico{margin-bottom:0}}</style>
 <style>.top.pagehead{grid-template-columns:auto minmax(0,1fr)}.top.pagehead>div:nth-child(3){grid-column:2;justify-self:start;align-self:start;margin-top:4px}.top.pagehead h1{max-width:22ch}@media(max-width:600px){.top.pagehead.subjhead>div:nth-child(3){grid-column:1/-1}}</style>
 <style>input[type=file]{max-width:100%}</style>
+<style>
+/* accessibility: contrast fixes */
+.card[data-k]>.qn,.card[data-sq]>.qn{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.tab[aria-pressed=true]{color:light-dark(#fff,#0f1418)}
+.closer p{color:var(--ink)}
+#pages>.note{color:#3d4852}
+</style>
+
 <footer><div class="wrap"><p style="margin:0 0 8px"><a href="#guide">How to use this site</a> · <a href="#teacher">Teacher sign-in</a></p>The built-in topic questions and mock papers are original practice questions written in the OCR Gateway A style; they are not OCR questions. Class questions are added by your teacher. Real past papers open on Save My Exams and Physics &amp; Maths Tutor. Your answers and scores are saved in this browser only, so use the same phone or computer each time.</div></footer>
 
 
@@ -477,8 +485,9 @@ function home() {
   const jt = app.querySelector('[data-jump=topics]'); if (jt) jt.onclick = e => { e.preventDefault(); $('#topics').scrollIntoView({behavior: 'smooth'}); };
 }
 
+let TBLN = 0;
 function tableHTML(rows) {
-  return `<div class="scroll"><table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+  TBLN = (TBLN || 0) + 1; return `<div class="scroll" tabindex="0" role="region" aria-label="Table ${TBLN}: ${esc(rows[0].join(', '))}"><table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
 }
 
 function topic(code) {
@@ -505,7 +514,7 @@ function topic(code) {
       (q.tables||[]).map(tableHTML).join('') +
       `<label for="a-${k}">Your answer</label><textarea id="a-${k}" data-draft="${k}" placeholder="Write your answer as you would in the exam.">${esc(d)}</textarea>
       <div class="row"><button class="btn" data-mark="${k}">Mark with AI</button><button class="btn alt" data-show="${k}">Show mark scheme</button>
-      <span class="note">My mark: <input type="number" min="0" max="${q.marks}" step="1" id="s-${k}" data-self="${k}" value="${S.sq[k]?.score ?? ''}"> / ${q.marks}</span></div>
+      <span class="note"><label for="s-${k}">My mark:</label> <input type="number" min="0" max="${q.marks}" step="1" id="s-${k}" data-self="${k}" aria-label="My mark for question ${q.n}, out of ${q.marks}" value="${S.sq[k]?.score ?? ''}"> / ${q.marks}</span></div>
       <div class="ai" hidden></div><div class="ms" hidden></div></div>`;
   });
   h += `<p class="note" style="margin:24px 0">${esc(t.total.replace(/she is/g,'you are').replace(/she lost/g,'you lost'))}</p></div>`;
@@ -912,7 +921,8 @@ function buildClass() {
 function refreshClass() {
   const h = location.hash;
   if (h === '#class') { if ($('#ed') || $('#cl-list')) { if (CAN_EDIT && DB && !$('#ed')) classPage(); else drawClassList(); } else classPage(); }
-  else if (h === '#home' || h === '' ) home();
+  // only once the built-in questions have loaded, and not on the new-visitor landing page (it would swap the sample question)
+  else if ((h === '#home' || h === '') && BANK.length && !$('.demo')) home();
 }
 const blobUrl = id => SPR.imgUrl(id);
 let EDIT = null, LAST = {topic: 'B1', type: 'mcq'}; // question being edited; last topic and type used
@@ -1120,7 +1130,7 @@ function eqCalcQ(e) {
 let PRAC = 'quiz';
 function practice() {
   app.innerHTML = `<div class="top"><div><h1>Practice</h1><p class="note" style="max-width:62ch">Short, quick practice: a mixed quiz from any topics, the Physics equations you must learn, calculation practice with new numbers every time, and what each exam command word wants.</p></div></div>
-  <div class="tabs" role="tablist">${[['quiz','Quick quiz'],['eq','Physics equations'],['calc','Calculations'],['cw','Command words']].map(([k,l]) => `<button class="tab" data-p="${k}" aria-pressed="${PRAC===k}">${l}</button>`).join('')}<a class="tab plinkt" href="#practicals">Practical activities</a><a class="tab mlink" href="#mistakes">Mistakes notebook${mistakeCount() ? ` (${mistakeCount()})` : ''}</a></div><div id="pr"></div>`;
+  <div class="tabs" role="group" aria-label="Type of practice">${[['quiz','Quick quiz'],['eq','Physics equations'],['calc','Calculations'],['cw','Command words']].map(([k,l]) => `<button class="tab" data-p="${k}" aria-pressed="${PRAC===k}">${l}</button>`).join('')}<a class="tab plinkt" href="#practicals">Practical activities</a><a class="tab mlink" href="#mistakes">Mistakes notebook${mistakeCount() ? ` (${mistakeCount()})` : ''}</a></div><div id="pr"></div>`;
   app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { PRAC = b.dataset.p; practice(); });
   ({quiz: quizSetup, eq: eqSetup, calc: calcSetup, cw: commandWords})[PRAC]();
 }
@@ -1177,7 +1187,7 @@ function eqSetup() {
   $('#pr').innerHTML = `<div class="card"><h2 style="font-size:20px;margin:0 0 6px">Physics equations drill</h2>
    <p class="note">OCR expects you to recall these ${EQS.length} equations and use them. Each round mixes "which equation?" questions with calculations using random numbers. So far: ${st.right} of ${st.done} correct.</p>
    <div class="row"><button class="btn" id="eq-go">Start a round of 10</button><button class="btn alt" id="eq-list">Show all equations</button></div><div id="eq-all"></div></div>`;
-  $('#eq-list').onclick = () => { $('#eq-all').innerHTML = `<div class="scroll"><table><tr><th>Equation in words</th><th>Symbols</th><th>Units</th></tr>${EQS.map(e => `<tr><td>${esc(e.eq)}</td><td>${esc(e.sym)}</td><td>${esc(Object.values(e.v).map(([n,u]) => `${n}: ${u}`).join('; '))}</td></tr>`).join('')}</table></div>`; };
+  $('#eq-list').onclick = () => { $('#eq-all').innerHTML = `<div class="scroll" tabindex="0" role="region" aria-label="Physics equations table"><table><tr><th>Equation in words</th><th>Symbols</th><th>Units</th></tr>${EQS.map(e => `<tr><td>${esc(e.eq)}</td><td>${esc(e.sym)}</td><td>${esc(Object.values(e.v).map(([n,u]) => `${n}: ${u}`).join('; '))}</td></tr>`).join('')}</table></div>`; };
   $('#eq-go').onclick = () => eqRound();
 }
 function eqRound() {
@@ -1238,7 +1248,7 @@ const CW = [
 ];
 function commandWords() {
   $('#pr').innerHTML = `<p class="note" style="max-width:66ch">The command word tells you what kind of answer gets the marks. Read it first, underline it, and check the number of marks: roughly one mark for each clear point.</p>
-   <div class="scroll"><table class="cw"><tr><th>Command word</th><th>What to do</th><th>Example</th></tr>${CW.map(([w, d, e]) => `<tr><td><b>${esc(w)}</b></td><td>${esc(d)}</td><td>${esc(e)}</td></tr>`).join('')}</table></div>
+   <div class="scroll" tabindex="0" role="region" aria-label="Command words table"><table class="cw"><tr><th>Command word</th><th>What to do</th><th>Example</th></tr>${CW.map(([w, d, e]) => `<tr><td><b>${esc(w)}</b></td><td>${esc(d)}</td><td>${esc(e)}</td></tr>`).join('')}</table></div>
    <h2 class="sec">Tips for 6-mark questions</h2><ul class="tips"><li>Plan first: jot the key points before you write.</li><li>Answer every part of the question; many 6-markers have two parts.</li><li>Write in a logical order with linking words (first, then, because, so, therefore).</li><li>Use the correct scientific words, e.g. "osmosis", "resultant force", "electrostatic attraction".</li><li>For a plan, include variables, measurements, repeats and safety.</li><li>For an evaluation, finish with a conclusion and a reason.</li></ul>`;
 }
 
@@ -1521,7 +1531,7 @@ function students() {
   else if (REPORTS === 'error') h += '<p class="card">The reports could not be loaded. Try again later.</p>';
   else if (!REPORTS.length) h += '<div class="card"><b>No reports yet.</b><p class="note">When a student presses Send to my teacher on their My progress page, their latest progress appears here.</p></div>';
   else {
-    h += `<div class="scroll"><table class="sttab"><tr><th>Student</th><th>Sent</th><th>Streak</th><th>Multiple choice</th><th>Flashcards</th><th>Mistakes to fix</th><th>Working on</th></tr>` + REPORTS.map(r => { const s = r.stats || {};
+    h += `<div class="scroll" tabindex="0" role="region" aria-label="Student reports table"><table class="sttab"><tr><th>Student</th><th>Sent</th><th>Streak</th><th>Multiple choice</th><th>Flashcards</th><th>Mistakes to fix</th><th>Working on</th></tr>` + REPORTS.map(r => { const s = r.stats || {};
       return `<tr><td><b>${esc(String(r.name || 'Unnamed'))}</b></td><td>${r.sent ? ago(+r.sent) : '—'}</td><td>${+s.streak || 0} day${+s.streak === 1 ? '' : 's'}</td><td>${s.mcqAll ? `${Math.round(100 * (+s.mcqOk || 0) / +s.mcqAll)}% of ${+s.mcqAll}` : '—'}</td><td>${+s.cards || 0}</td><td>${+s.mistakes || 0}</td><td>${(Array.isArray(s.weak) ? s.weak : []).map(c => esc(String(c))).join(', ') || '—'}</td></tr>`; }).join('') + `</table></div>`;
     h += REPORTS.map(r => `<details class="card rep"><summary>${esc(String(r.name || 'Unnamed'))}: full report</summary><pre>${esc(String(r.text || ''))}</pre><div class="row"><button class="btn alt" data-rdel="${esc(r.id)}">Delete this report</button></div></details>`).join('');
   }
