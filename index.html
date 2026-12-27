@@ -254,6 +254,42 @@ input[type=date]{border:2px solid var(--line);padding:8px 10px;min-height:44px}
 
 </style>
 
+<style>
+/* ---- home page: landing for new students, dashboard first for returning ones ---- */
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;padding:56px 0 40px}
+.hero h1{font-size:clamp(36px,5.4vw,62px);line-height:1.02;max-width:14ch}
+.hero-copy>p{font-size:18.5px;max-width:52ch;margin:18px 0 0;color:var(--mut)}
+.hero-cta{margin-top:26px}
+.btn.big{min-height:52px;padding:14px 22px;font-size:16.5px;border-radius:10px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;color:var(--mut);font-size:15px}
+.hero-facts b{font-family:var(--fh);color:var(--ink);font-size:19px;margin-right:4px}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 0 var(--line),0 24px 48px -28px color-mix(in srgb,var(--ink) 35%,transparent);border-top:6px solid var(--c)}
+.demo-tag{margin:0 0 8px;font-family:var(--fh);font-weight:600;font-size:14px;color:var(--c)}
+.demo .qt{font-weight:700;font-size:18px}
+.hero-back{display:block;padding:34px 0 6px}.hero-back h1{font-size:clamp(30px,4vw,44px);max-width:none}.hero-back p{color:var(--mut);margin:8px 0 0}
+.band{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 26px;margin:6px 0 30px}
+.band-h{font-family:var(--fh);font-size:24px;margin:0 0 16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:st}
+.steps li{counter-increment:st}
+.steps a{display:flex;flex-direction:column;gap:6px;height:100%;text-decoration:none;padding:16px;border-radius:12px;background:var(--bg);position:relative}
+.steps a::after{content:counter(st);position:absolute;top:12px;right:14px;font-family:var(--fh);font-weight:700;font-size:28px;color:var(--line)}
+.steps a:hover{outline:2px solid var(--line)}
+.steps b{font-family:var(--fh);font-size:17px}.steps span{color:var(--mut);font-size:15px}
+.ico{width:30px;height:30px;color:var(--c,var(--ink))}
+.steps .ico{color:var(--ink)}
+.tools{margin:0 0 26px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tool{display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:150px}
+.tool.wide{grid-column:span 2;background:color-mix(in srgb,var(--c) 8%,var(--surface));border-color:color-mix(in srgb,var(--c) 25%,var(--line))}
+.tool:hover{border-color:var(--c)}
+.tool b{font-family:var(--fh);font-size:18px;margin-top:auto}.tool span{color:var(--mut);font-size:15px;max-width:40ch}
+.closer{text-align:center;padding:48px 20px;margin:10px 0 0;border-radius:16px;background:color-mix(in srgb,var(--acc) 22%,var(--surface));border:1px solid color-mix(in srgb,var(--acc) 50%,var(--line))}
+.closer h2{font-family:var(--fh);font-size:clamp(26px,3.4vw,36px)}.closer p{color:var(--mut);margin:10px auto 22px;max-width:46ch}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.bento{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:26px;padding:28px 0 18px}.hero .demo{display:block}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.tool.wide{grid-column:auto}.band{padding:20px 16px}}
+</style>
+
 <footer><div class="wrap"><p style="margin:0 0 8px"><a href="#guide">How to use this site</a> · <a href="#teacher">Teacher sign-in</a></p>The built-in topic questions and mock papers are original practice questions written in the OCR Gateway A style; they are not OCR questions. Class questions are added by your teacher. Real past papers open on Save My Exams and Physics &amp; Maths Tutor. Your answers and scores are saved in this browser only, so use the same phone or computer each time.</div></footer>
 
 
@@ -351,15 +387,46 @@ const topicScore = t => {
 };
 
 // ---- views ----
+const ICON = {
+  quiz: '<path d="M9.1 9a3 3 0 1 1 4.2 2.7c-.8.4-1.3 1.1-1.3 2v.3"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="4"/>',
+  cards: '<rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/>',
+  calc: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
+  paper: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+  split: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16M6 8h3M6 11h3M15 8h3M15 11h3M15 14h3"/>',
+  flask: '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+  fix: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 11l2 2 4-4M9 17h6"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+};
+const icon = k => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 function home() {
-  const ex = BANK.find(t=>t.code==="B1").mcq[0];
-  let h = `<section class="hero"><div><h1>Practise every topic, then the real papers.</h1>
-  <p>Pick a topic and answer its questions. Multiple choice tells you at once whether you are right and why each option is right or wrong. Written answers can be marked by AI against the mark scheme, or you can mark them yourself.</p>
-  <p class="note">${BANK.reduce((a,t)=>a+t.mcq.length+t.sq.length,0)} questions across ${BANK.length} topics, plus ${MOCKS.length} full mock papers and ${Object.values(CARDS).reduce((a,c)=>a+c.length,0)} flashcards. New here? Read <a href="#guide">how to use this site</a>.</p></div>
-  <div class="board" aria-hidden="true"><div class="q">${esc(ex.q)}</div>
-  ${ex.opts.map(([l,o])=>`<div class="o ${l===ex.ans?'ok':''}"><b>${l}</b> ${esc(o)}</div>`).join('')}
-  <div class="why">${esc(ex.why["ABCD".indexOf(ex.ans)])}</div></div></section>` + dashHTML();
-  h += `<section class="subj"><h2><i style="background:var(--acc)"></i>Full mock papers</h2><p class="note" style="margin-top:-4px">Twelve complete 90-mark papers in two sets (Paper 3 and Paper 4 for each subject), with a 1 h 45 min timer. <a href="#mocks">Go to mock papers</a></p></section>`;
+  const qs = BANK.reduce((a,t)=>a+t.mcq.length+t.sq.length,0), nCards = Object.values(CARDS).reduce((a,c)=>a+c.length,0);
+  const returning = (S.days || []).length > 0 || Object.keys(S.mcq).length > 0;
+  const demoPool = BANK.flatMap(t => t.mcq.slice(0, 3).map(q => ({t, q}))), demo = demoPool[Math.floor(Math.random() * demoPool.length)];
+  let h = '';
+  if (returning) {
+    h += `<section class="hero hero-back"><div><h1>Welcome back${S.reportName ? ', ' + esc(S.reportName.split(' ')[0]) : ''}.</h1><p>Pick up where you left off, or start something from the list below.</p></div></section>` + dashHTML();
+  } else {
+    h += `<section class="hero"><div class="hero-copy"><h1>Revise smarter for GCSE Biology, Chemistry and Physics.</h1>
+      <p>Topic questions that tell you why each answer is right or wrong, flashcards that come back before you forget, and full mock papers with marking. Built for OCR Gateway Science, Higher tier.</p>
+      <div class="row hero-cta"><a class="btn big" href="#practice">Try a quick quiz</a><a class="btn alt big" href="#guide">How it works</a></div>
+      <p class="hero-facts"><span><b>${qs}</b> topic questions</span><span><b>${MOCKS.length}</b> mock papers</span><span><b>${nCards}</b> flashcards</span></p></div>
+      <div class="demo" style="--c:var(--${SUBJ[demo.t.subject]})"><p class="demo-tag">Try one: ${esc(demo.t.name)}</p><div class="qt">${esc(demo.q.q)}</div>
+       <div class="opts">${demo.q.opts.map(([l,o],j) => `<button class="opt" data-dj="${j}"><b>${l}</b><span>${esc(o)}</span></button>`).join('')}</div><div class="fb" id="demo-fb" aria-live="polite"></div></div></section>`;
+    h += `<section class="band"><h2 class="band-h">How to use it each week</h2><ol class="steps">
+      <li><a href="#cards">${icon('cards')}<b>Learn the facts</b><span>Flashcards for each topic you have just been taught.</span></a></li>
+      <li><a href="#home" data-jump="topics">${icon('quiz')}<b>Practise the topic</b><span>Answer its questions and get instant feedback.</span></a></li>
+      <li><a href="#mocks">${icon('paper')}<b>Sit a full paper</b><span>Every two weeks, a timed mock or real past paper.</span></a></li>
+      <li><a href="#mistakes">${icon('fix')}<b>Fix your mistakes</b><span>Wrong answers wait in one place until you get them right.</span></a></li></ol></section>`;
+  }
+  h += `<section class="tools"><h2 class="band-h">${returning ? 'Your revision tools' : 'Everything in one place'}</h2><div class="bento">
+    <a class="tool wide" href="#mocks" style="--c:var(--C)">${icon('paper')}<b>Mock papers</b><span>${MOCKS.length} full 90-mark papers with a timer, printable PDFs and mark schemes.</span></a>
+    <a class="tool" href="#cards" style="--c:var(--B)">${icon('cards')}<b>Flashcards</b><span>Spaced review: cards come back just before you forget them.</span></a>
+    <a class="tool" href="#practice" style="--c:var(--P)">${icon('calc')}<b>Calculations</b><span>New numbers every time, with full working.</span></a>
+    <a class="tool" href="#study" style="--c:var(--P)">${icon('split')}<b>Past papers side by side</b><span>The real paper on the left, your answers on the right.</span></a>
+    <a class="tool" href="#practicals" style="--c:var(--B)">${icon('flask')}<b>Practical activities</b><span>Method, variables and risks for 24 practicals.</span></a>
+    <a class="tool wide" href="#mistakes" style="--c:var(--no)">${icon('fix')}<b>Mistakes notebook</b><span>${returning && mistakeCount() ? `${mistakeCount()} question${mistakeCount() === 1 ? '' : 's'} waiting for you to put right.` : 'Every wrong answer is saved here until you get it right.'}</span></a>
+  </div></section>`;
+  h += `<div id="topics"></div>`;
   for (const name of ['Biology','Chemistry','Physics']) {
     const c = `var(--${SUBJ[name]})`;
     h += `<section class="subj"><h2><i style="background:${c}"></i>${name}</h2><div class="grid">` +
@@ -367,7 +434,15 @@ function home() {
         return elTile(t, '#t-'+t.code, `${t.mcq.length + t.sq.length} questions${s.max ? `, ${s.got} of ${s.max} marks so far` : ''}`, pct, c); }).join('') +
       `</div></section>`;
   }
+  if (!returning) h += `<section class="closer"><h2>Start with ten questions.</h2><p>A quick mixed quiz shows you where you are. It takes about five minutes.</p><a class="btn big" href="#practice">Start the quiz</a></section>`;
   app.innerHTML = h; wireDash();
+  app.querySelectorAll('[data-dj]').forEach(b => b.onclick = () => {
+    const box = b.closest('.demo'); if (box.dataset.done) return; box.dataset.done = 1;
+    const j = +b.dataset.dj, ai = 'ABCD'.indexOf(demo.q.ans);
+    box.querySelectorAll('.opt').forEach((x, n) => { if (n === ai) x.classList.add('ok'); else if (n === j) x.classList.add('no'); });
+    $('#demo-fb').innerHTML = (j === ai ? `<p class="r">Correct.</p><p>${esc(demo.q.why[ai].replace(/^Correct\.\s*/, ''))}</p>` : `<p class="w">Not quite.</p><p>${esc(demo.q.why[j])}</p><p><b>The answer is ${demo.q.ans}.</b> ${esc(demo.q.why[ai].replace(/^Correct\.\s*/, ''))}</p>`) + `<p><a href="#t-${demo.t.code}">More ${esc(demo.t.name)} questions</a></p>`;
+  });
+  const jt = app.querySelector('[data-jump=topics]'); if (jt) jt.onclick = e => { e.preventDefault(); $('#topics').scrollIntoView({behavior: 'smooth'}); };
 }
 
 function tableHTML(rows) {
