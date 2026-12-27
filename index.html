@@ -303,6 +303,22 @@ input[type=date]{border:2px solid var(--line);padding:8px 10px;min-height:44px}
 @media(max-width:600px){.top.pagehead{grid-template-columns:auto 1fr;gap:14px;padding:22px 0 16px}.top.pagehead>:nth-child(3){grid-column:1/-1}.ph-ico{width:48px;height:48px;border-radius:12px}.ph-ico .ico{width:26px;height:26px}}
 </style>
 
+<style>
+.ph-el b{font-family:var(--fh);font-weight:700;font-size:28px;color:var(--c);letter-spacing:-.01em}
+.top.subjhead{border-bottom:3px solid color-mix(in srgb,var(--c) 45%,var(--line))}
+.top.pagehead>div:has(.btn){align-self:end}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}
+.tabs .tab{flex-shrink:0;white-space:nowrap}
+.tabs .plinkt{margin-left:auto}
+@media(max-width:600px){.ph-el b{font-size:21px}}
+</style>
+
+<style>
+@media(max-width:600px){.top.pagehead{display:block}.top.pagehead .ph-ico{margin-bottom:12px}.top.pagehead>div:nth-child(3){margin-top:14px}
+.tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}}
+</style>
+
+<style>@media(max-width:600px){.top.pagehead.subjhead{display:grid}.top.subjhead .ph-ico{margin-bottom:0}}</style>
 <footer><div class="wrap"><p style="margin:0 0 8px"><a href="#guide">How to use this site</a> · <a href="#teacher">Teacher sign-in</a></p>The built-in topic questions and mock papers are original practice questions written in the OCR Gateway A style; they are not OCR questions. Class questions are added by your teacher. Real past papers open on Save My Exams and Physics &amp; Maths Tutor. Your answers and scores are saved in this browser only, so use the same phone or computer each time.</div></footer>
 
 
@@ -1689,7 +1705,15 @@ const PAGE_ICON = {'Practice':['spark','var(--P)'],'Flashcards':['cards','var(--
   'Class questions':['people','var(--C)'],'How to use this site':['book','var(--P)'],'Students':['people','var(--C)']};
 function decorateTops() {
   app.querySelectorAll('.top h1:not([data-ico])').forEach(h => {
-    h.dataset.ico = 1; const m = PAGE_ICON[h.textContent.trim()]; if (!m) return;
+    h.dataset.ico = 1; const txt = h.textContent.trim(); const m = PAGE_ICON[txt];
+    if (!m) { // a topic, its flashcards, or a mock paper: show the element tile in the subject colour
+      const tc = BANK.find(x => txt.startsWith(x.code + ' ')), sub = tc ? tc.subject : ['Biology','Chemistry','Physics'].find(n => txt.startsWith(n + ' mock'));
+      if (!sub) return; const t = h.closest('.top'); t.classList.add('pagehead', 'subjhead'); t.style.setProperty('--c', `var(--${SUBJ[sub]})`);
+      const i = document.createElement('span'); i.className = 'ph-ico ph-el';
+      i.innerHTML = tc ? `<b>${tc.code}</b>` : icon('paper'); t.prepend(i);
+      if (tc) h.innerHTML = esc(txt.slice(tc.code.length + 1));
+      const back = t.previousElementSibling; return;
+    }
     const t = h.closest('.top'); t.classList.add('pagehead'); t.style.setProperty('--c', m[1]);
     const i = document.createElement('span'); i.className = 'ph-ico'; i.innerHTML = icon(m[0]); t.prepend(i);
   });
