@@ -567,6 +567,7 @@ function topic(code) {
   t.sq.forEach(q => {
     const k = q.key || code+'-q'+q.n;
     const d = S.drafts[k] || '';
+    if (q.hard && !t.sq.slice(0, t.sq.indexOf(q)).some(x => x.hard)) h += `<h2 class="sec">Section C: grade 7–9 challenge</h2><p class="note">Higher-tier questions at the standard of the hardest parts of the real papers: multi-step calculations, unfamiliar contexts, data to analyse and 6-mark answers. Show every step of your working.</p>`;
     if (q.six && !t.sq.slice(0, t.sq.indexOf(q)).some(x => x.six)) h += `<h2 class="sec">6-mark practice</h2><p class="note">Extended answers marked with AQA-style levels of response. Plan first: aim for a clear, logical answer that covers the whole question.</p>`;
     h += `<div class="card" data-sq="${k}"><span class="qn">${q.n}</span> <span class="pill">${q.marks} mark${q.marks>1?'s':''}</span><div class="qt">${esc(q.text)}</div>${q.img ? `<img class="qimg" src="${blobUrl(q.img)}" alt="Diagram for question ${q.n}">` : ''}` +
       (q.tables||[]).map(tableHTML).join('') +
