@@ -2,7 +2,7 @@
 
 A revision site for AQA GCSE Biology (8461), Chemistry (8462) and Physics (8463), triple science, Higher tier. It lives in the `aqa/` folder, so the OCR site at the top of this repository stays as it is.
 
-Topic questions with instant feedback (25 topics, 297 questions), flashcards with spaced review, calculation practice, the Physics equations drill, guides to all 28 AQA required practicals, a mistakes notebook, a past-paper page with score logging, class questions added by the teacher, and a progress page that students can send to their teacher.
+Topic questions with instant feedback (25 topics, 297 questions), flashcards with spaced review, calculation practice, the Physics equations drill, guides to all 28 AQA required practicals, six original 100-mark mock papers (Biology, Chemistry and Physics, Papers 1 and 2) with a timer, printable PDFs and mark schemes, a mistakes notebook, a past-paper page with score logging, class questions added by the teacher, and a progress page that students can send to their teacher.
 
 All questions, flashcards and guides are original practice material written in the AQA style. They are not AQA questions. Real past papers are linked from AQA's website, not copied.
 
@@ -22,5 +22,6 @@ Students' own scores are saved in their browser (localStorage, under `aqa-` keys
 ## Files
 
 - `index.html`: the whole site
-- `bank.json`, `cards.json`, `practicals.json`, `mocks.json`: questions and content (mock papers to come)
+- `bank.json`, `cards.json`, `practicals.json`, `mocks.json`: questions and content
+- `pdf/`: printable mock papers and the mark-scheme booklet
 - `supabase/`: the database setup and the marking function, for reference

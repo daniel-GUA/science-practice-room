@@ -516,7 +516,7 @@ function home() {
       <li><a href="#mistakes">${icon('fix')}<b>Fix your mistakes</b><span>Wrong answers wait in one place until you get them right.</span></a></li></ol></section>`;
   }
   h += `<section class="tools"><h2 class="band-h">${returning ? 'Your revision tools' : 'Everything in one place'}</h2><div class="bento">
-    <a class="tool wide" href="#mocks" style="--c:var(--C)">${icon('paper')}<b>Mock papers</b><span>${MOCKS.length ? `${MOCKS.length} full 100-mark papers with a timer, printable PDFs and mark schemes.` : 'Original AQA-style mocks are on the way. Real AQA papers are on the Past papers page.'}</span></a>
+    <a class="tool wide" href="#mocks" style="--c:var(--C)">${icon('paper')}<b>Mock papers</b><span>${MOCKS.length ? `${MOCKS.length} full 100-mark papers with a timer, printable PDFs and mark schemes.` : 'Six full 100-mark AQA-style papers with a timer, printable PDFs and mark schemes.'}</span></a>
     <a class="tool" href="#cards" style="--c:var(--B)">${icon('cards')}<b>Flashcards</b><span>Spaced review: cards come back just before you forget them.</span></a>
     <a class="tool" href="#practice" style="--c:var(--P)">${icon('calc')}<b>Calculations</b><span>New numbers every time, with full working.</span></a>
     <a class="tool" href="#study" style="--c:var(--P)">${icon('split')}<b>Past papers side by side</b><span>The real paper on the left, your answers on the right.</span></a>
@@ -683,12 +683,12 @@ function mocks() {
   let h = `<div class="top"><div><h1>Mock papers</h1><p class="note" style="max-width:64ch">${MOCKS.length ? 'Complete original papers in the AQA Higher format: 100 marks in 1 h 45 min, including 6-mark questions. Sit one in one go, then mark it with AI or with the mark scheme. These are original practice papers, not real AQA papers.' : 'Original mock papers in the AQA format are being written and will appear here. Until then, use the real AQA papers on the <a href="#papers">Past papers</a> page: they are free on AQA\'s website.'}</p></div></div>`;
   if (!MOCKS.length) { app.innerHTML = h; return; }
   const card = m => { const sc = mockScore(m);
-    return `<div class="mock" style="--c:var(--${SUBJ[m.subject]})"><a href="#m-${m.code}" style="text-decoration:none;color:inherit"><b>${esc(m.name)}</b><span class="note">${esc(m.covers)}</span><div class="note" style="margin-top:8px">${sc.any ? `Score so far: ${sc.total} / 90` : 'Not started'}</div></a><div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn" href="#m-${m.code}">Sit it online</a><a class="btn alt" href="${pdfOf(m)}" target="_blank" rel="noopener" download>Printable PDF ↓</a></div></div>`; };
+    return `<div class="mock" style="--c:var(--${SUBJ[m.subject]})"><a href="#m-${m.code}" style="text-decoration:none;color:inherit"><b>${esc(m.name)}</b><span class="note">${esc(m.covers)}</span><div class="note" style="margin-top:8px">${sc.any ? `Score so far: ${sc.total} / 100` : 'Not started'}</div></a><div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="btn" href="#m-${m.code}">Sit it online</a><a class="btn alt" href="${pdfOf(m)}" target="_blank" rel="noopener" download>Printable PDF ↓</a></div></div>`; };
   const grid = ms => `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${ms.map(card).join('')}</div>`;
   h += `<h2 class="sec">Set A</h2>` + grid(MOCKS.filter(m => !m.code.endsWith('B')));
   if (MOCKS.some(m => m.code.endsWith('B'))) h += `<h2 class="sec">Set B</h2><p class="note">A second set with new questions. Try it after Set A, or use it as a final mock.</p>` + grid(MOCKS.filter(m => m.code.endsWith('B')));
-  h += `<div class="top" style="margin-top:28px"><div><h2 style="font-family:var(--fh);margin:0 0 6px">Print or use offline</h2><p class="note" style="max-width:64ch">Print a paper for a timed sit at a desk, then mark it with the mark schemes. The offline copy is the whole site in one file: it works without internet, except AI marking and the links to real papers.</p></div></div>
-  <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn" href="${fileUrl('Mock papers mark schemes.pdf')}" target="_blank" rel="noopener" download>Mark schemes for all twelve papers (PDF) ↓</a><a class="btn alt" href="${fileUrl('Science practice room (offline).html')}" download>Offline copy of this site ↓</a></div>`;
+  h += `<div class="top" style="margin-top:28px"><div><h2 style="font-family:var(--fh);margin:0 0 6px">Print a paper</h2><p class="note" style="max-width:64ch">Print a paper for a timed sit at a desk, then mark it with the mark schemes.</p></div></div>
+  <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn" href="${fileUrl('Mock papers mark schemes.pdf')}" target="_blank" rel="noopener" download>Mark schemes for all six papers (PDF) ↓</a></div>`;
   app.innerHTML = h;
 }
 function mockScore(t) {
@@ -699,7 +699,7 @@ function mockScore(t) {
 }
 function mockSum(t) {
   const el = $('#msum'); if (!el) return; const s = mockScore(t);
-  el.textContent = `Section A: ${s.checked ? s.a + ' / 15' : 'not checked'} · Section B: ${s.b} / 75 (${s.done} of ${t.sq.length} questions marked) · Total: ${s.total} / 90`;
+  el.textContent = `Section A: ${s.checked ? s.a + ' / ' + t.mcq.length : 'not checked'} · Section B: ${s.b} / ${t.sq.reduce((a,q)=>a+q.marks,0)} (${s.done} of ${t.sq.length} questions marked) · Total: ${s.total} / 100`;
 }
 const fmt = sec => { sec = Math.max(0, Math.round(sec)); const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), x = sec%60; return `${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`; };
 function setupTimer(code) {
@@ -1352,7 +1352,7 @@ function reportText() {
     const ts = BANK.filter(t => t.subject === name).map(t => { const s = topicScore(t); return s.max ? `${t.code} ${Math.round(100 * s.got / s.max)}%` : null; }).filter(Boolean);
     lines.push(`${name}: ${ts.length ? ts.join(', ') : 'no topics started'}`);
   }
-  const ms = MOCKS.map(m => { const s = mockScore(m); return s.any ? `${m.name} ${s.total}/90` : null; }).filter(Boolean);
+  const ms = MOCKS.map(m => { const s = mockScore(m); return s.any ? `${m.name} ${s.total}/100` : null; }).filter(Boolean);
   if (ms.length) lines.push('Mock papers: ' + ms.join('; '));
   const ps = S.papers.filter(x => x.total != null);
   if (ps.length) lines.push('Past papers: ' + ps.map(x => `${x.subject} ${x.series} P${x.paper} ${x.total}/100`).join('; '));
@@ -1536,7 +1536,7 @@ function guide() {
    <dt><a href="#practice">Practice</a></dt><dd>Quick quizzes from any topics, the Physics equations drill, calculation practice with new numbers every time, and a guide to command words.</dd>
    <dt><a href="#mistakes">Mistakes notebook</a></dt><dd>Every question you get wrong goes here. Answer them again until they are all gone.</dd>
    <dt><a href="#practicals">Required practicals</a></dt><dd>Method, variables, risks and exam tips for each practical you need to know.</dd>
-   <dt><a href="#mocks">Mock papers</a></dt><dd>Full 100-mark AQA-style papers with a timer (on the way). Until then, sit real AQA papers from the Past papers page.</dd>
+   <dt><a href="#mocks">Mock papers</a></dt><dd>Six full 100-mark AQA-style papers with a timer. Sit them in one go, like the real exam, then mark them.</dd>
    <dt><a href="#study">Side by side</a></dt><dd>Open a real past paper and its mark scheme. The paper shows on the left and your answers go on the right, with AI marking.</dd>
    <dt><a href="#class">Class questions</a></dt><dd>Extra questions your teacher adds for you.</dd>
    <dt><a href="#progress">My progress</a></dt><dd>Your scores for every topic and paper. Copy your progress report and send it to your teacher each week.</dd>
@@ -1727,8 +1727,8 @@ function progress() {
     const ps = full.filter(x=>x.subject===name);
     if (ps.length) h += `<p class="note">Papers: ${ps.map(x=>`${esc(x.series)} P${x.paper} ${x.total}/100`).join(' · ')}</p>`;
   }
-  if (MOCKS.length) h += `<h2 class="sec">Mock papers</h2><div class="prog">` + MOCKS.map(m => { const s = mockScore(m); const pct = s.any ? Math.round(100*s.total/90) : null;
-    return `<div class="l" style="--c:var(--${SUBJ[m.subject]})"><a href="#m-${m.code}">${esc(m.name)}</a><div class="bar" style="margin:0"><i style="width:${pct??0}%"></i></div><span>${s.any ? s.total+'/90' : '—'}</span></div>`; }).join('') + `</div>`;
+  if (MOCKS.length) h += `<h2 class="sec">Mock papers</h2><div class="prog">` + MOCKS.map(m => { const s = mockScore(m); const pct = s.any ? Math.round(s.total) : null;
+    return `<div class="l" style="--c:var(--${SUBJ[m.subject]})"><a href="#m-${m.code}">${esc(m.name)}</a><div class="bar" style="margin:0"><i style="width:${pct??0}%"></i></div><span>${s.any ? s.total+'/100' : '—'}</span></div>`; }).join('') + `</div>`;
   h += `<p class="note" style="margin-top:20px">Percentages are of the marks you have attempted so far. Aim to get every topic above 80%, then move on to full papers.</p>`;
   h += `<h2 class="sec">Send your progress to your teacher</h2><p class="note">Your scores are saved on this device. Press Send to my teacher so your teacher can see how you are doing${S.lastSent ? ` (last sent ${ago(S.lastSent)})` : ''}. Only your teacher can read it.</p>
    <label for="rp-name">Your name</label><input type="text" id="rp-name" value="${esc(S.reportName || '')}" style="max-width:20em" autocomplete="name">
