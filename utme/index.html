@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UTME and WAEC study room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5d4b'/%3E%3Cpath d='M9 17l5 5 10-12' stroke='%23fff' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(../fonts/lexend-latin-400-normal.woff2)}
+@font-face{font-family:Lexend;font-weight:600;font-display:swap;src:url(../fonts/lexend-latin-600-normal.woff2)}
+@font-face{font-family:Lexend;font-weight:700;font-display:swap;src:url(../fonts/lexend-latin-700-normal.woff2)}
+:root{--bg:#f5f7f4;--card:#fff;--ink:#17251f;--mute:#55645c;--line:#d9e0da;--acc:#0b5d4b;--on:#fff;--soft:#e2f0ea;--ok:#0f6b3c;--okb:#dff3e6;--bad:#a92b1a;--badb:#fbe6e2;--gold:#8a5a00;--goldb:#fdf0d2}
+@media(prefers-color-scheme:dark){:root{--bg:#101714;--card:#19231e;--ink:#e9f0ec;--mute:#a6b5ad;--line:#34433b;--acc:#6fd0b3;--on:#0b1a15;--soft:#20352d;--ok:#7edba4;--okb:#18382a;--bad:#ff9f8f;--badb:#402019;--gold:#f3c96b;--goldb:#3a2d10}}
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.55 Lexend,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main,.bar>div{max-width:860px;margin:0 auto;padding:0 16px}
+main{padding-top:20px;padding-bottom:90px}
+.bar{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar>div{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:700;margin-right:auto}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav a{padding:9px 11px;border-radius:8px;text-decoration:none;color:var(--mute);white-space:nowrap}
+nav a[aria-current]{background:var(--soft);color:var(--acc);font-weight:600}
+h1{font-size:1.55rem;line-height:1.25;margin:4px 0 6px}h2{font-size:1.12rem;margin:0 0 10px}h3{font-size:1rem;margin:18px 0 6px}
+a{color:var(--acc)}p{margin:0 0 12px}.mute{color:var(--mute)}.small{font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.link{border:0;background:none;padding:6px;color:var(--acc);text-decoration:underline;font-weight:400}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:600;margin:0 0 12px}
+input,select,textarea{font:inherit;display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--mute);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:120px}
+.two{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stat b{display:block;font-size:1.5rem;line-height:1.2}
+.meter{height:14px;border-radius:9px;background:var(--soft);overflow:hidden;margin:6px 0 10px}.meter i{display:block;height:100%;background:var(--acc)}
+.list{list-style:none;margin:0;padding:0}.list li{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}.list li:first-child{border-top:0}
+.topic{width:100%;text-align:left;font-weight:400;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:11px 2px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.topic b{display:block;font-weight:600}
+.pill{font-size:.82rem;padding:3px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.pill.g{background:var(--okb);color:var(--ok)}.pill.r{background:var(--badb);color:var(--bad)}.pill.y{background:var(--goldb);color:var(--gold)}
+.q{font-size:1.1rem;margin-bottom:14px;overflow-wrap:anywhere}
+.opt{display:flex;width:100%;gap:12px;text-align:left;font-weight:400;margin:0 0 10px;align-items:center}.opt b{min-width:1.2em}.opt:disabled{opacity:.8}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.opt.ok{background:var(--okb);border-color:var(--ok);opacity:1}.opt.no{background:var(--badb);border-color:var(--bad);opacity:1}
+.steps{background:var(--soft);border-radius:10px;padding:12px 14px 12px 34px;margin:0 0 14px}.steps li{margin:4px 0}
+.mx{display:inline-grid;grid-template-columns:auto auto;gap:0 12px;border-left:2px solid;border-right:2px solid;border-radius:6px;padding:2px 8px;vertical-align:middle;text-align:center}.mx i{font-style:normal}
+.msg{padding:10px 14px;border-radius:10px;background:var(--goldb);color:var(--gold);margin-bottom:14px}.msg.bad{background:var(--badb);color:var(--bad)}.msg.good{background:var(--okb);color:var(--ok)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal div{border-radius:8px;border:1px solid var(--line);padding:5px 2px;text-align:center;font-size:.78rem;min-height:46px}.cal .d1{background:var(--soft)}.cal .d2{background:var(--acc);color:var(--on)}.cal .none{opacity:.55}
+table{border-collapse:collapse;width:100%;font-size:.93rem}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
+.code{font:700 1.5rem/1.3 ui-monospace,monospace;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}.grid button{padding:4px;min-height:44px}.grid .a{background:var(--soft)}.grid .c{outline:3px solid var(--acc)}
+.rec{background:var(--bad);border-color:var(--bad);color:var(--card)}
+@media print{.bar,button{display:none}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar"></header>
+<main id="app" tabindex="-1"><p>Loading…</p></main>
+<div id="live" aria-live="polite" style="position:absolute;left:-9999px"></div>
+<script src="engine.js"></script><script src="bank-maths.js"></script><script src="bank-physics.js"></script><script src="bank-chemistry.js"></script><script src="topics.js"></script>
+<script>
+'use strict';
+const URL_ = 'https://fhhzhrrnaaeesilxxrum.supabase.co', KEY = 'sb_publishable_vOVjHhFkmt3_9pshYV7wFA_Dp_xbFYp';
+const EXAM = '2027-03-15', $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('utme-' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('utme-' + k, JSON.stringify(v)); } catch {} }, del: k => { try { localStorage.removeItem('utme-' + k); } catch {} } };
+const T = {}; TOPICS.forEach(s => s.sections.forEach(c => c.topics.forEach(t => T[t.id] = { ...t, subject: s.subject })));
+const SUBJ = [...TOPICS.map(s => s.subject), 'Use of English', 'Other'];
+let me = null, code = store.get('code', ''), run = null, tick = null, notice = '';
+const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+const hm = m => (m >= 60 ? Math.floor(m / 60) + ' h ' : '') + (m % 60 || m < 60 ? m % 60 + ' min' : '');
+const dnum = d => Math.round(Date.parse(d + 'T00:00:00Z') / 864e5), dstr = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const nice = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0, cls = p => p >= 70 ? 'g' : p >= 50 ? 'y' : 'r';
+const lagosToday = () => new Date(Date.now() + 36e5).toISOString().slice(0, 10);
+
+async function api(path, body, token, method) {
+  let r;
+  try { r = await fetch(URL_ + path, { method: method || (body ? 'POST' : 'GET'), headers: { apikey: KEY, ...(token ? { Authorization: 'Bearer ' + token } : {}), 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); }
+  catch { throw new Error('offline'); }
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
+  if (!r.ok) { const e = new Error((j && (j.message || j.msg || j.error_description)) || 'error ' + r.status); e.status = r.status; throw e; }
+  return j;
+}
+const rpc = (f, b) => api('/rest/v1/rpc/' + f, { p_code: code, ...b });
+const why = e => ({ offline: 'No internet connection. Check your data and try again.', bad_code: 'That code is not right. Check it with your teacher.', too_many_minutes: 'That is more than 20 hours for one day. Check the minutes.', bad_day: 'You can only log today or yesterday.', too_many: 'You have reached the limit for today.' }[e.message] || 'Something went wrong. Please try again.');
+
+/* scores are saved on the phone first, then sent, so a bad network never loses them */
+async function flush() {
+  let q = store.get('queue', []);
+  while (q.length) {
+    if (q[0].code !== code) { const i = q.findIndex(x => x.code === code); if (i < 0) break; q.unshift(q.splice(i, 1)[0]); }
+    try { await api('/rest/v1/rpc/utme_add_attempt', { p_code: q[0].code, ...q[0].a }); }
+    catch (e) { if (e.message === 'offline' || e.status >= 500 || e.message === 'too_many') break; }
+    q = q.slice(1); store.set('queue', q);
+  }
+  return q.filter(x => x.code === code).length;
+}
+async function load() {
+  await flush(); me = await rpc('utme_me', {}); store.set('me', me);
+  mergeQueue();
+}
+function mergeQueue() { store.get('queue', []).filter(x => x.code === code).forEach(({ a }) => { if (!me.attempts.some(z => z.id === a.p_id)) me.attempts.push({ id: a.p_id, day: a.p_day, kind: a.p_kind, topic: a.p_topic, score: a.p_score, total: a.p_total, seconds: a.p_seconds, detail: a.p_detail }); }); }
+
+/* ---------- pages ---------- */
+const PAGES = [['today', 'Today'], ['practice', 'Practice'], ['mistakes', 'My mistakes'], ['progress', 'Progress']];
+function bar(on) {
+  $('#bar').innerHTML = '<div><span class="brand">UTME and WAEC study room</span>' + (me && on !== 'teacher' ? '<nav aria-label="Main">' + PAGES.map(p => `<a href="#${p[0]}"${p[0] === on ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('') + '</nav>' : '') + '</div>';
+}
+const show = (h, on) => { bar(on); app.innerHTML = (notice ? `<div class="msg" role="status">${esc(notice)}</div>` : '') + h; notice = ''; };
+const on = (sel, ev, f) => document.querySelectorAll(sel).forEach(x => x.addEventListener(ev, f));
+
+function login(err) {
+  show(`<div class="card"><h1>Sign in to study</h1><p>Type the 12-character code your teacher gave you. You only need to do this once on each phone.</p>${err ? `<div class="msg bad" role="alert">${esc(err)}</div>` : ''}
+  <form id="f"><label>Your code<input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required></label><button class="pri">Sign in</button></form></div>
+  <p class="small"><a href="#teacher">Teacher sign-in</a></p>`, '');
+  $('#f').onsubmit = async e => { e.preventDefault(); const b = e.submitter || $('#f button'); b.disabled = true; code = $('#c').value.trim(); try { await load(); store.set('code', code); location.hash = '#today'; route(); } catch (x) { code = ''; login(why(x)); } };
+}
+function streak(days, today) { const s = new Set(days); let n = dnum(today), k = 0; if (!s.has(today)) n--; while (s.has(dstr(n))) { k++; n--; } return k; }
+const mins = (logs, d) => logs.filter(l => l.day === d).reduce((a, l) => a + l.minutes, 0);
+const topicOpts = s => { const S = TOPICS.find(x => x.subject === s); return S ? S.sections.map(c => `<optgroup label="${esc(c.name)}">` + c.topics.map(t => `<option>${esc(t.name)}</option>`).join('') + '</optgroup>').join('') : ''; };
+
+function today() {
+  const d = me.today, m = mins(me.logs, d), left = dnum(EXAM) - dnum(d), logs = me.logs.filter(l => l.day === d), rf = me.reflections.filter(r => r.day === d), at = me.attempts.filter(a => a.day === d), qs = at.reduce((a, x) => a + x.total, 0);
+  show(`<h1>Hello, ${esc(me.name)}</h1><p class="mute">${nice(d)}. You are signed in for today.</p>
+  <div class="stats"><div class="stat"><b>${left > 0 ? left : 0}</b>days to UTME (15 March)</div><div class="stat"><b>${streak(me.days, d)}</b>days in a row</div><div class="stat"><b>${qs}</b>questions today</div></div>
+  <section class="card"><h2>Reading today: ${hm(m)} of ${hm(me.goal)}</h2><div class="meter" role="progressbar" aria-label="Reading today" aria-valuemin="0" aria-valuemax="${me.goal}" aria-valuenow="${Math.min(m, me.goal)}"><i style="width:${Math.min(100, m / me.goal * 100)}%"></i></div>
+  ${logs.length ? '<ul class="list">' + logs.map(l => `<li><span><b>${esc(l.subject)}</b>${l.topic ? ': ' + esc(l.topic) : ''}<br><span class="mute small">${hm(l.minutes)}${l.activity ? ', ' + esc(l.activity.toLowerCase()) : ''}</span></span><button class="link del" data-id="${l.id}" aria-label="Remove ${esc(l.subject)} ${esc(l.topic)}">Remove</button></li>`).join('') + '</ul>' : '<p class="mute">Nothing logged yet. Add each session when you finish it.</p>'}</section>
+  <section class="card"><h2>Add what you read</h2><form id="lf"><div class="two"><label>Subject<select id="ls">${SUBJ.map(s => `<option>${s}</option>`).join('')}</select></label><label id="ltw">Topic<select id="lt">${topicOpts(SUBJ[0])}</select></label>
+  <label>How long, in minutes<input id="lm" type="number" inputmode="numeric" min="1" max="600" required></label><label>What you did<select id="la"><option>Read my notes</option><option>Solved questions</option><option>Watched a video</option><option>Past paper</option><option>In class</option></select></label>
+  <label>Day<select id="ld"><option value="${d}">Today</option><option value="${dstr(dnum(d) - 1)}">Yesterday</option></select></label></div><div id="le" role="alert"></div><button class="pri">Add to my log</button></form></section>
+  <section class="card"><h2>One-minute reflection</h2><p>What did you read? What did you practise? What is still hard?</p>
+  <div class="row" style="margin-bottom:12px"><button id="rec" type="button">Speak for 1 minute</button><span id="rt" class="mute"></span></div>
+  <form id="rf"><label>Your words<textarea id="rb" maxlength="3000" required placeholder="Tap Speak, or type here."></textarea></label><p class="small mute">Your browser turns your speech into text. The recording is not saved here, only the words. Check them before you save.</p><div id="re" role="alert"></div><button class="pri">Save reflection</button></form>
+  ${rf.map(r => `<p style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px;white-space:pre-wrap">${esc(r.body)}</p>`).join('')}</section>`, 'today');
+  $('#ls').onchange = () => { const o = topicOpts($('#ls').value); $('#ltw').innerHTML = 'Topic' + (o ? `<select id="lt">${o}</select>` : '<input id="lt" maxlength="120">'); };
+  $('#lf').onsubmit = async e => { e.preventDefault(); const b = $('#lf button'); b.disabled = true; try { await rpc('utme_add_log', { p_day: $('#ld').value, p_subject: $('#ls').value, p_topic: $('#lt').value, p_minutes: Math.round(+$('#lm').value), p_activity: $('#la').value }); await load(); notice = 'Added to your log.'; today(); } catch (x) { b.disabled = false; $('#le').innerHTML = `<div class="msg bad">${esc(why(x))}</div>`; } };
+  on('.del', 'click', async e => { e.target.disabled = true; try { await rpc('utme_del_log', { p_id: e.target.dataset.id }); await load(); today(); } catch (x) { notice = why(x); today(); } });
+  let via = 'typed'; voice(() => via = 'voice');
+  $('#rf').onsubmit = async e => { e.preventDefault(); const b = $('#rf button'); b.disabled = true; if (stopRec) stopRec(); try { await rpc('utme_add_reflection', { p_body: $('#rb').value, p_via: via }); await load(); notice = 'Reflection saved. Your teacher can read it.'; today(); } catch (x) { b.disabled = false; $('#re').innerHTML = `<div class="msg bad">${esc(why(x))}</div>`; } };
+}
+let stopRec = null;
+function voice(used) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = $('#rec'), out = $('#rt'), box = $('#rb');
+  if (!SR) { btn.hidden = true; out.textContent = 'To speak instead of typing, tap the box below and use the microphone on your phone keyboard.'; return; }
+  btn.onclick = () => {
+    if (stopRec) return stopRec();
+    let live = true, left = 60, base = box.value ? box.value.trim() + ' ' : '', fin = '', r;
+    const clock = setInterval(() => { left--; out.textContent = 'Listening… ' + left + ' s left'; if (left <= 0) stopRec(); }, 1000);
+    const start = () => {
+      r = new SR(); r.lang = 'en-NG'; r.continuous = true; r.interimResults = true; const before = fin;
+      r.onresult = e => { let f = '', t = ''; for (const x of e.results) (x.isFinal ? f += x[0].transcript + ' ' : t += x[0].transcript); fin = before + f; box.value = (base + fin + t).slice(0, 3000); used(); };
+      r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { stopRec(); out.textContent = 'The microphone is blocked. Allow it in your browser, or type instead.'; } else if (e.error === 'network' || e.error === 'language-not-supported' || e.error === 'audio-capture') { stopRec(); out.textContent = 'Speech did not work here. Use the microphone on your phone keyboard, or type.'; } };
+      r.onend = () => { if (live) { try { start(); } catch { stopRec(); } } };
+      r.start();
+    };
+    stopRec = () => { live = false; clearInterval(clock); try { r.stop(); } catch {} stopRec = null; if (btn.isConnected) { btn.textContent = 'Speak for 1 minute'; btn.classList.remove('rec'); out.textContent = box.value ? 'Check the words, then save.' : ''; } };
+    btn.textContent = 'Stop'; btn.classList.add('rec'); out.textContent = 'Listening… 60 s left';
+    try { start(); } catch { stopRec(); }
+  };
+}
+
+/* per-topic totals from every saved question id */
+function topicStats(att) { const o = {}; att.forEach(a => { const d = a.detail || {}; [['r', 1], ['w', 0]].forEach(([k, v]) => (d[k] || []).forEach(id => { const t = id.split(':')[0]; o[t] = o[t] || { n: 0, r: 0 }; o[t].n++; o[t].r += v; })); }); return o; }
+function mistakes(att) { const m = new Map(); att.forEach(a => { const d = a.detail || {}; (d.r || []).forEach(i => m.delete(i)); (d.w || []).forEach(i => { m.delete(i); m.set(i, 1); }); }); return [...m.keys()].filter(i => { try { return !!UTME.byId(i).q; } catch { return false; } }).reverse(); }
+
+function practice() {
+  const st = topicStats(me.attempts), cur = store.get('subj', 'Mathematics'), S = TOPICS.find(s => s.subject === cur) || TOPICS[0];
+  show(`<h1>Practice</h1><p class="mute">Pick a topic. Every answer comes with the working, so read it even when you are right.</p>
+  <div class="row" style="margin-bottom:16px" role="group" aria-label="Subject">${TOPICS.map(s => `<button class="sj ${s === S ? 'pri' : ''}" aria-pressed="${s === S}" data-s="${s.subject}">${s.subject}</button>`).join('')}</div>
+  <div class="row" style="margin-bottom:16px"><label style="margin:0">Questions in each set<select id="n">${[10, 20, 40].map(n => `<option${n === store.get('n', 10) ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
+  <section class="card"><h2>${S.subject} mock test</h2><p>40 questions from all UTME topics in 30 minutes. You see the answers at the end.</p><button id="mock" class="pri">Start ${S.subject} mock</button></section>
+  ${S.sections.map(c => `<section class="card"><h2>${esc(c.name)}</h2>${c.topics.map(t => { const x = st[t.id], p = x && pct(x.r, x.n); return `<button class="topic" data-t="${t.id}"><span><b>${esc(t.name)}</b><span class="small mute">${esc(t.exam)}</span></span>${x ? `<span class="pill ${cls(p)}">${p}% of ${x.n}</span>` : '<span class="pill">New</span>'}</button>`; }).join('')}</section>`).join('')}`, 'practice');
+  on('.sj', 'click', e => { store.set('subj', e.target.dataset.s); practice(); });
+  $('#n').onchange = () => store.set('n', +$('#n').value);
+  on('.topic', 'click', e => { const t = e.currentTarget.dataset.t; begin('topic', t, UTME.set(t, store.get('n', 10), Date.now() % 1e9)); });
+  $('#mock').onclick = () => {
+    const ts = S.sections.flatMap(c => c.topics).filter(t => t.exam !== 'WAEC only'), R = UTME.rng(Date.now() % 1e9), pick = R.sh(ts), qs = [], seen = new Set();
+    for (let i = 0, g = 0; qs.length < 40 && g < 400; i++, g++) { const q = UTME.set(pick[i % pick.length].id, 1, R.i(1, 1e9))[0]; if (q && !seen.has(q.q)) { seen.add(q.q); qs.push(q); } }
+    begin('mock', S.subject, qs, 1800);
+  };
+}
+function begin(kind, topic, qs, limit) { run = { kind, topic, qs, i: 0, ans: Array(qs.length).fill(-1), t0: Date.now(), limit: limit || 0 }; if (location.hash === '#quiz') quiz(); else location.hash = '#quiz'; }
+const letters = 'ABCD';
+function quiz() {
+  if (!run) { location.hash = '#practice'; return; }
+  clearInterval(tick);
+  const q = run.qs[run.i], a = run.ans[run.i], mock = run.kind === 'mock', done = !mock && a >= 0, last = run.i === run.qs.length - 1, title = run.kind === 'topic' ? T[run.topic].name : run.kind === 'mock' ? run.topic + ' mock' : 'My mistakes';
+  show(`<div class="row" style="justify-content:space-between"><p class="mute" style="margin:0"><b>${esc(title)}</b><br>Question ${run.i + 1} of ${run.qs.length}</p><b id="clock"></b></div>
+  <div class="card" style="margin-top:12px">${mock || run.kind === 'mistakes' ? `<p class="small mute">${esc(T[q.topic].name)}</p>` : ''}<h1 class="q" id="qh" tabindex="-1" style="font-weight:600">${q.q}</h1>
+  <div role="group" aria-labelledby="qh">${q.opts.map((o, k) => `<button class="opt ${done ? (k === q.correct ? 'ok' : k === a ? 'no' : '') : ''}" data-k="${k}" ${done ? 'disabled' : ''} ${mock ? `aria-pressed="${k === a}"` : ''}><b>${letters[k]}</b><span>${o}</span></button>`).join('')}</div>
+  ${done ? `<div class="msg ${a === q.correct ? 'good' : 'bad'}" role="status">${a === q.correct ? 'Correct.' : 'Not quite. The answer is ' + letters[q.correct] + '.'}</div><h2>Working</h2><ol class="steps">${q.steps.map(s => `<li>${s}</li>`).join('')}</ol>` : ''}
+  <div class="row">${mock && run.i ? '<button id="prev">Back</button>' : ''}${done || mock ? (last ? `<button class="pri" id="end">${mock ? 'Finish and mark' : 'See my score'}</button>` : '<button class="pri" id="next">Next question</button>') : ''}<button class="link" id="quit">${mock ? 'Leave without a score' : 'Stop here'}</button></div><div id="ask"></div></div>
+  ${mock ? `<div class="card"><h2>All questions</h2><div class="grid">${run.qs.map((_, k) => `<button class="${run.ans[k] >= 0 ? 'a' : ''} ${k === run.i ? 'c' : ''}" data-g="${k}" aria-label="Question ${k + 1}${run.ans[k] >= 0 ? ', answered' : ', not answered'}">${k + 1}</button>`).join('')}</div></div>` : ''}`, 'practice');
+  if (run.limit) { const c = () => { const s = run.limit - Math.floor((Date.now() - run.t0) / 1000); if (s <= 0) { clearInterval(tick); return finish(); } const el = $('#clock'); if (el) el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }; c(); if (run) tick = setInterval(c, 1000); }
+  const go = k => { run.i = k; quiz(); $('#qh') && $('#qh').focus({ preventScroll: true }); scrollTo(0, 0); };
+  on('.opt', 'click', e => { run.ans[run.i] = +e.currentTarget.dataset.k; quiz(); const f = $('#next') || $('#end'); if (f) f.focus({ preventScroll: mock }); });
+  on('[data-g]', 'click', e => go(+e.target.dataset.g));
+  if ($('#prev')) $('#prev').onclick = () => go(run.i - 1);
+  if ($('#next')) $('#next').onclick = () => go(run.i + 1);
+  if ($('#end')) $('#end').onclick = () => { const n = run.ans.filter(x => x < 0).length; if (mock && n && !$('#sure')) { $('#ask').innerHTML = `<div class="msg" role="alert" style="margin-top:12px">You have ${n} unanswered. <button id="sure">Finish anyway</button></div>`; $('#sure').onclick = finish; } else finish(); };
+  $('#quit').onclick = () => { if (!mock && run.ans.some(x => x >= 0)) finish(); else { run = null; clearInterval(tick); location.hash = '#practice'; } };
+}
+async function finish() {
+  clearInterval(tick); const r = run; run = null;
+  const used = r.qs.map((q, i) => ({ q, a: r.ans[i] })).filter(x => r.kind === 'mock' || x.a >= 0), ok = used.filter(x => x.a === x.q.correct), no = used.filter(x => x.a !== x.q.correct), p = pct(ok.length, used.length);
+  const a = { p_id: uuid(), p_day: lagosToday(), p_kind: r.kind, p_topic: r.topic, p_score: ok.length, p_total: used.length, p_seconds: Math.min(r.limit || 86400, Math.round((Date.now() - r.t0) / 1000)), p_detail: { r: ok.map(x => x.q.id), w: no.map(x => x.q.id) } };
+  store.set('queue', [...store.get('queue', []), { code, a }]); mergeQueue();
+  history.replaceState(null, '', '#result');
+  show(`<h1>${ok.length} out of ${used.length} (${p}%)</h1><p>${p >= 70 ? 'Strong work. Try a longer set or the next topic.' : p >= 50 ? 'Getting there. Study the working below, then try another set.' : 'Go back to your notes on this topic, then try again. The working below shows each step.'}</p><p id="sv" class="mute" role="status">Saving your score…</p>
+  <div class="row" style="margin-bottom:16px">${r.kind === 'topic' ? '<button class="pri" id="again">Another set on this topic</button>' : ''}<a class="btn" href="#practice">All topics</a>${no.length ? '<a class="btn" href="#mistakes">My mistakes</a>' : ''}</div>
+  ${no.length ? '<h2>Questions to look at again</h2>' + no.map(x => `<div class="card"><p class="small mute">${esc(T[x.q.topic].name)}</p><p><b>${x.q.q}</b></p><p>Your answer: ${x.a < 0 ? 'none' : x.q.opts[x.a]}<br>Right answer: <b>${x.q.opts[x.q.correct]}</b></p><ol class="steps">${x.q.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`).join('') : ''}`, 'practice');
+  scrollTo(0, 0); app.focus({ preventScroll: true });
+  if ($('#again')) $('#again').onclick = () => begin('topic', r.topic, UTME.set(r.topic, store.get('n', 10), Date.now() % 1e9));
+  const left = await flush(); if ($('#sv')) $('#sv').textContent = left ? 'No network. Your score is safe on this phone and will be sent next time you open the site.' : 'Score saved. Your teacher can see it.';
+}
+function mistakesPage() {
+  const m = mistakes(me.attempts);
+  show(`<h1>My mistakes</h1>${m.length ? `<p>You have ${m.length} question${m.length > 1 ? 's' : ''} to get right. Each one leaves this list when you answer it correctly.</p><p><button class="pri" id="go">Practise ${Math.min(m.length, 20)} now</button></p>` : '<p>No mistakes waiting. Questions you get wrong will appear here.</p><a class="btn" href="#practice">Practise a topic</a>'}
+  ${m.length ? '<section class="card"><h2>By topic</h2><ul class="list">' + Object.entries(m.reduce((o, i) => { const t = i.split(':')[0]; o[t] = (o[t] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<li><span>${esc(T[t].subject)}: ${esc(T[t].name)}</span><span class="pill r">${n}</span></li>`).join('') + '</ul></section>' : ''}`, 'mistakes');
+  if ($('#go')) $('#go').onclick = () => begin('mistakes', '', m.slice(0, 20).map(UTME.byId));
+}
+/* used by the student's Progress page and the teacher's page */
+function report(d) {
+  const t = dnum(d.today), start = t - 27, ds = new Set(d.days), st = topicStats(d.attempts), q = d.attempts.reduce((a, x) => a + x.total, 0), r = d.attempts.reduce((a, x) => a + x.score, 0);
+  const wk = [...Array(7)].map((_, i) => dstr(t - i)), wm = wk.reduce((a, x) => a + mins(d.logs, x), 0), off = (new Date(start * 864e5).getUTCDay() + 6) % 7;
+  const rows = Object.entries(st).filter(([k]) => T[k]).map(([k, x]) => ({ k, ...x, p: pct(x.r, x.n) })).sort((a, b) => a.p - b.p);
+  const mocks = d.attempts.filter(a => a.kind === 'mock').slice(-10).reverse();
+  return `<div class="stats"><div class="stat"><b>${streak(d.days, d.today)}</b>days in a row</div><div class="stat"><b>${wk.filter(x => ds.has(x)).length} of 7</b>days signed in this week</div><div class="stat"><b>${hm(Math.round(wm / 7))}</b>read per day this week</div><div class="stat"><b>${q}</b>questions, ${pct(r, q)}% right</div></div>
+  <section class="card"><h2>Last 4 weeks</h2><p class="small mute">Each box shows the reading logged that day. A filled box means the ${hm(d.goal)} goal was met. A dash means no sign-in.</p><div class="cal">${'<span></span>'.repeat(off)}${[...Array(28)].map((_, i) => { const x = dstr(start + i), m = mins(d.logs, x); return `<div class="${m >= d.goal ? 'd2' : ds.has(x) ? 'd1' : 'none'}">${+x.slice(8)}/${+x.slice(5, 7)}<br><b>${m ? (m / 60).toFixed(1) + 'h' : ds.has(x) ? '0h' : '–'}</b></div>`; }).join('')}</div></section>
+  <section class="card"><h2>Scores by topic, weakest first</h2>${rows.length ? '<div class="scroll"><table><thead><tr><th scope="col">Topic</th><th scope="col">Questions</th><th scope="col">Right</th></tr></thead><tbody>' + rows.map(x => `<tr><td>${esc(T[x.k].name)}<br><span class="small mute">${T[x.k].subject}</span></td><td>${x.n}</td><td><span class="pill ${cls(x.p)}">${x.p}%</span></td></tr>`).join('') + '</tbody></table></div>' : '<p class="mute">No practice yet.</p>'}</section>
+  ${mocks.length ? '<section class="card"><h2>Mock tests</h2><ul class="list">' + mocks.map(a => `<li><span>${esc(a.topic)}<br><span class="small mute">${nice(a.day)}, ${Math.max(1, Math.round(a.seconds / 60))} min</span></span><b>${a.score}/${a.total}</b></li>`).join('') + '</ul></section>' : ''}`;
+}
+function progress() { show(`<h1>Progress</h1>${report(me)}<button class="link" id="out">Sign out of this phone</button>`, 'progress'); $('#out').onclick = () => { store.del('code'); store.del('me'); code = ''; me = null; location.hash = ''; login(); }; }
+
+/* ---------- teacher ---------- */
+let tok = store.get('tok', null);
+async function tapi(path, body, method) {
+  if (tok && tok.exp < Date.now() + 60000) { try { keep(await api('/auth/v1/token?grant_type=refresh_token', { refresh_token: tok.r })); } catch (e) { if (e.message !== 'offline') { tok = null; store.del('tok'); } throw e; } }
+  return api(path, body, tok && tok.a, method);
+}
+const keep = j => { tok = { a: j.access_token, r: j.refresh_token, exp: Date.now() + j.expires_in * 1000 }; store.set('tok', tok); };
+function tlogin(err) {
+  show(`<div class="card"><h1>Teacher sign-in</h1><p>Use the same email and password as your AQA teacher page.</p>${err ? `<div class="msg bad" role="alert">${esc(err)}</div>` : ''}<form id="tf"><label>Email<input id="em" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button class="pri">Sign in</button></form></div><p class="small"><a href="#today">Student sign-in</a></p>`, 'teacher');
+  $('#tf').onsubmit = async e => { e.preventDefault(); $('#tf button').disabled = true; try { keep(await api('/auth/v1/token?grant_type=password', { email: $('#em').value.trim(), password: $('#pw').value })); teacher(); } catch (x) { tlogin(x.message === 'offline' ? why(x) : 'Email or password is not right.'); } };
+}
+const all = async (t, id, o) => { let out = [], n = 0, p; do { p = await tapi(`/rest/v1/${t}?student_id=eq.${id}&order=${o}&limit=1000&offset=${n}`); out = out.concat(p); n += 1000; } while (p.length === 1000); return out; };
+async function teacher(sid) {
+  if (!tok) return tlogin();
+  show('<p>Loading…</p>', 'teacher');
+  try {
+    if (!await tapi('/rest/v1/rpc/aqa_is_teacher', {})) { tok = null; store.del('tok'); return tlogin('This account is not on the teacher list.'); }
+    if (sid) return await student(sid);
+    const td = lagosToday(), L = await tapi('/rest/v1/utme_students?select=id,name,active,goal_minutes&order=name'), D = await tapi(`/rest/v1/utme_days?day=eq.${td}&select=student_id`), M = await tapi(`/rest/v1/utme_logs?day=eq.${td}&select=student_id,minutes`);
+    show(`<h1>Your students</h1><section class="card">${L.length ? L.map(s => { const inn = D.some(d => d.student_id === s.id); return `<button class="topic" data-s="${s.id}"><span><b>${esc(s.name)}</b><span class="small mute">${hm(M.filter(m => m.student_id === s.id).reduce((a, m) => a + m.minutes, 0))} read today</span></span><span class="pill ${inn ? 'g' : 'r'}">${!s.active ? 'Paused' : inn ? 'Signed in today' : 'Not in today'}</span></button>`; }).join('') : '<p>No students yet. Add one below.</p>'}</section>
+    <section class="card"><h2>Add a student</h2><form id="af"><label>Student's name<input id="an" maxlength="60" required></label><button class="pri">Add and get a code</button></form><div id="ao" role="status"></div></section><button class="link" id="to">Sign out</button>`, 'teacher');
+    on('[data-s]', 'click', e => { location.hash = '#teacher/' + e.currentTarget.dataset.s; });
+    $('#af').onsubmit = async e => { e.preventDefault(); const n = $('#an').value.trim(); if (!n) return; $('#af button').disabled = true; try { codeBox($('#ao'), n, await tapi('/rest/v1/rpc/utme_new_code', { p_name: n })); $('#an').value = ''; } catch (x) { $('#ao').innerHTML = `<div class="msg bad">${esc(why(x))}</div>`; } $('#af button').disabled = false; };
+    $('#to').onclick = () => { tok = null; store.del('tok'); tlogin(); };
+  } catch (x) { if (!tok || x.status === 401) { tok = null; store.del('tok'); return tlogin('Please sign in again.'); } show(`<div class="msg bad">${esc(why(x))}</div><button id="rt2">Try again</button>`, 'teacher'); $('#rt2').onclick = () => teacher(sid); }
+}
+function codeBox(el, name, c) {
+  const link = location.origin + location.pathname, m = `Hi ${name}, this is your UTME and WAEC study site: ${link}\nYour code: ${c}\nSign in every day, log what you read, practise, and leave a one-minute reflection.`;
+  el.innerHTML = `<div class="msg good" style="margin-top:14px"><p>Code for ${esc(name)}:</p><p class="code">${esc(c)}</p><p>Copy it now. It is not shown again, but you can always make a new one.</p><button id="cp">Copy message for WhatsApp</button></div>`;
+  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(m); $('#cp').textContent = 'Copied'; } catch { $('#cp').insertAdjacentHTML('afterend', `<textarea readonly>${esc(m)}</textarea>`); } };
+}
+async function student(id) {
+  const [s] = await tapi(`/rest/v1/utme_students?id=eq.${encodeURIComponent(id)}&select=id,name,active,goal_minutes`);
+  if (!s) { location.hash = '#teacher'; return; }
+  const [days, logs, refl, att] = await Promise.all([all('utme_days', id, 'day'), all('utme_logs', id, 'created_at'), all('utme_reflections', id, 'created_at.desc'), all('utme_attempts', id, 'created_at')]);
+  show(`<p><a href="#teacher">All students</a></p><h1>${esc(s.name)}</h1>${days.length ? `<p class="mute">Last signed in ${nice(days[days.length - 1].day)}.</p>` : '<p class="mute">Has not signed in yet.</p>'}
+  ${report({ today: lagosToday(), goal: s.goal_minutes, days: days.map(d => d.day), logs, attempts: att })}
+  <section class="card"><h2>Reflections</h2>${refl.length ? refl.slice(0, 30).map(r => `<h3>${nice(r.day)} <span class="pill">${r.via === 'voice' ? 'Spoken' : 'Typed'}</span></h3><p style="white-space:pre-wrap">${esc(r.body)}</p>`).join('') : '<p class="mute">None yet.</p>'}</section>
+  <section class="card"><h2>Reading log</h2>${logs.length ? '<div class="scroll"><table><thead><tr><th scope="col">Day</th><th scope="col">What</th><th scope="col">Time</th></tr></thead><tbody>' + logs.slice(-60).reverse().map(l => `<tr><td>${nice(l.day)}</td><td>${esc(l.subject)}${l.topic ? ': ' + esc(l.topic) : ''}<br><span class="small mute">${esc(l.activity)}</span></td><td>${hm(l.minutes)}</td></tr>`).join('') + '</tbody></table></div>' : '<p class="mute">None yet.</p>'}</section>
+  <section class="card"><h2>Settings</h2><div class="row"><button id="nc">Make a new code</button><button id="pa">${s.active ? 'Pause access' : 'Give access again'}</button></div><p class="small mute" style="margin-top:8px">A new code stops the old one from working.</p><div id="so" role="status"></div></section>`, 'teacher');
+  $('#nc').onclick = async () => { try { codeBox($('#so'), s.name, await tapi('/rest/v1/rpc/utme_new_code', { p_name: s.name, p_student: id })); } catch (x) { $('#so').textContent = why(x); } };
+  $('#pa').onclick = async () => { try { await tapi('/rest/v1/utme_students?id=eq.' + id, { active: !s.active }, 'PATCH'); teacher(id); } catch (x) { $('#so').textContent = why(x); } };
+}
+
+/* ---------- routing ---------- */
+function route() {
+  if (stopRec) stopRec(); clearInterval(tick);
+  const h = location.hash.slice(1), [p, x] = h.split('/');
+  if (p === 'teacher') return teacher(x);
+  if (!code || !me) return code ? boot() : login();
+  if (p !== 'quiz' && run && run.kind !== 'mock') run = null;
+  ({ practice, quiz, mistakes: mistakesPage, progress })[p] ? ({ practice, quiz, mistakes: mistakesPage, progress })[p]() : today();
+  if (p !== 'quiz') scrollTo(0, 0);
+}
+async function boot() {
+  try { await load(); } catch (e) {
+    if (e.message === 'bad_code') { store.del('code'); code = ''; me = null; return login('Your code no longer works. Ask your teacher for a new one.'); }
+    me = store.get('me', null); if (!me) { show(`<div class="msg bad">${esc(why(e))}</div><button id="ry">Try again</button>`, ''); $('#ry').onclick = boot; return; }
+    me.today = lagosToday(); mergeQueue(); notice = 'You are offline. You can still practise, and your scores will be sent later.';
+  }
+  route();
+}
+addEventListener('hashchange', route);
+addEventListener('online', () => { if (code) flush(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && code && me && me.today !== lagosToday() && !run && !location.hash.startsWith('#teacher')) boot(); });
+route();
+</script>
+</body>
+</html>
