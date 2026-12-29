@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTME Science Mock: Maths, Physics, Chemistry</title>
+<meta name="claude:search" content="A timed 60-question mock test in mathematics, physics and chemistry for UTME and WAEC preparation. A student answers multiple-choice and fill-in-the-gap questions against a 45-minute countdown, and the page marks itself and shows scores by subject with a full answer review. Like a CBT exam practice page.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2230;--mute:#667085;--line:#e3e6ec;--acc:#1f5eff;--ok:#12805c;--bad:#c4321c;--warn:#b26b00}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+h1{font-size:1.4rem;margin:0 0 6px}
+h2{font-size:1.1rem;margin:0 0 10px}
+.mute{color:var(--mute);font-size:.92rem}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#fff;padding:9px 14px}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text]{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:320px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.2rem;padding:6px 12px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.timer.low{color:#fff;background:var(--bad);border-color:var(--bad)}
+.tabs{display:flex;gap:6px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qnum{font-weight:700;color:var(--acc)}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:#eef2ff;color:#3046b0;margin-left:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer}
+.opt:hover{border-color:#b9c3d6}
+.opt.sel{border-color:var(--acc);background:#f0f4ff}
+.opt b{min-width:20px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.palette{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.palette button{padding:6px 0;font-size:.85rem}
+.palette button.ans{background:#dfe9ff;border-color:#9bb5ff}
+.palette button.cur{outline:2px solid var(--ink)}
+.palette button.ok{background:#d9f2e7;border-color:var(--ok)}
+.palette button.bad{background:#fbe0db;border-color:var(--bad)}
+.sub{font-size:.8rem;color:var(--mute);margin:10px 0 4px}
+.hide{display:none!important}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.big{font-size:2rem;font-weight:800}
+.rv{border-left:4px solid var(--line);padding:8px 12px;margin:10px 0;background:#fafbfc;border-radius:6px}
+.rv.ok{border-color:var(--ok)}.rv.bad{border-color:var(--bad)}
+.good{color:var(--ok);font-weight:600}.wrong{color:var(--bad);font-weight:600}
+@media(max-width:600px){.palette{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- START -->
+<div id="start" class="card">
+  <h1>UTME Science Mock Test</h1>
+  <p class="mute">Mathematics · Physics · Chemistry: 60 questions · 45 minutes · hard level</p>
+  <ul>
+    <li>Each subject has 20 questions: <b>15 multiple choice</b> and <b>5 fill-in-the-gap</b>.</li>
+    <li>For fill-in-the-gap, type <b>numbers only</b> (no units). Decimals like <code>0.25</code> are fine.</li>
+    <li>Use the number grid to jump between questions. You can change answers until you submit.</li>
+    <li>The test submits itself when time runs out.</li>
+    <li>Take g = 10 m/s² unless told otherwise.</li>
+  </ul>
+  <p><label>Student name<br><input id="name" type="text" placeholder="Enter your full name"></label></p>
+  <button class="primary" id="go">Start test</button>
+</div>
+
+<!-- TEST -->
+<div id="test" class="hide">
+  <div class="top">
+    <div class="tabs" id="tabs"></div>
+    <div class="timer" id="timer">45:00</div>
+    <button class="danger" id="submitBtn">Submit</button>
+  </div>
+  <div class="card" id="qcard"></div>
+  <div class="card">
+    <div class="mute" id="progress"></div>
+    <div id="palette"></div>
+  </div>
+</div>
+
+<div id="cfm" class="hide" style="position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20"><div class="card" style="max-width:360px"><p id="cfmMsg"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button id="cfmNo">Keep going</button><button class="danger" id="cfmYes">Submit</button></div></div></div>
+<!-- RESULT -->
+<div id="result" class="hide"></div>
+
+</div>
+<script>
+// Data: [subject, type, question, correctAnswer, wrong options...]. MCQ options get shuffled. Fill answers are numeric.
+const RAW = [
+// ===== MATHEMATICS =====
+["Mathematics","mcq","If log₂(x − 1) + log₂(x + 1) = 3, find x.","3","−3","±3","9"],
+["Mathematics","mcq","The sum to infinity of a geometric progression is three times its first term. Find the common ratio.","2/3","1/3","3/4","1/2"],
+["Mathematics","mcq","Find the remainder when x³ − 2x² + 4x − 5 is divided by (x − 2).","3","−3","13","5"],
+["Mathematics","mcq","Differentiate y = x²e^(2x) with respect to x.","2xe^(2x)(1 + x)","2xe^(2x)","4xe^(2x)","x e^(2x)(2 + x)"],
+["Mathematics","mcq","Evaluate ∫ sin x cos x dx from x = 0 to x = π/2.","1/2","1","0","1/4"],
+["Mathematics","mcq","If α and β are the roots of 2x² − 5x + 1 = 0, find α² + β².","21/4","23/4","25/4","17/4"],
+["Mathematics","mcq","In how many ways can the letters of the word STATISTICS be arranged?","50400","25200","100800","75600"],
+["Mathematics","mcq","Two fair dice are thrown. What is the probability that the sum of the scores is a prime number?","5/12","1/3","7/18","1/2"],
+["Mathematics","mcq","Find the inverse of the matrix A = [[2, 3], [1, 4]].","(1/5)[[4, −3], [−1, 2]]","(1/5)[[4, 3], [1, 2]]","(1/11)[[4, −3], [−1, 2]]","(1/5)[[2, −1], [−3, 4]]"],
+["Mathematics","mcq","Find the equation of the line through (2, −1) that is perpendicular to 3x − 4y + 7 = 0.","4x + 3y − 5 = 0","4x + 3y + 5 = 0","3x − 4y − 10 = 0","4x − 3y − 11 = 0"],
+["Mathematics","mcq","If sin θ = 5/13 and θ is obtuse, find tan θ.","−5/12","5/12","−12/5","−12/13"],
+["Mathematics","mcq","Solve 9ˣ − 4(3ˣ) + 3 = 0.","x = 0 or x = 1","x = 1 or x = 3","x = 0 or x = 3","x = −1 or x = 1"],
+["Mathematics","mcq","Find the local maximum value of f(x) = 2x³ − 9x² + 12x + 1.","6","5","1","7"],
+["Mathematics","mcq","If 132 in base n equals 42 in base ten, find n.","5","6","7","8"],
+["Mathematics","mcq","Find the variance of the numbers 2, 4, 6, 8, 10.","8","10","2√2","4"],
+["Mathematics","fill","Find the sum of the first 20 terms of the arithmetic progression 3, 7, 11, …","820"],
+["Mathematics","fill","Find the positive value of k for which x² + kx + 16 = 0 has equal roots.","8"],
+["Mathematics","fill","Evaluate the limit of (x² − 4)/(x − 2) as x approaches 2.","4"],
+["Mathematics","fill","Evaluate ⁸C₃.","56"],
+["Mathematics","fill","If f(x) = 3x − 2 and g(x) = x², find f(g(2)).","10"],
+// ===== PHYSICS =====
+["Physics","mcq","A ball is projected at 40 m/s at 30° to the horizontal. Find its maximum height. (g = 10 m/s²)","20 m","40 m","80 m","10 m"],
+["Physics","mcq","A 2 kg body moves in a circle of radius 0.5 m at a constant speed of 4 m/s. Find the centripetal force on it.","64 N","16 N","32 N","8 N"],
+["Physics","mcq","Resistors of 2 Ω, 3 Ω and 6 Ω are connected in parallel, and this combination is in series with a 4 Ω resistor across a 12 V supply of negligible internal resistance. Find the current from the supply.","2.4 A","1.2 A","0.8 A","3.0 A"],
+["Physics","mcq","A wire's length is doubled and its radius is halved. By what factor does its resistance change?","8 times","4 times","2 times","16 times"],
+["Physics","mcq","80 g of a radioactive substance decays to 5 g in 24 days. What is its half-life?","6 days","8 days","4 days","3 days"],
+["Physics","mcq","Light of photon energy 3.5 eV falls on a metal with work function 2.0 eV. What is the stopping potential?","1.5 V","5.5 V","2.0 V","3.5 V"],
+["Physics","mcq","An object is placed 30 cm from a converging lens of focal length 20 cm. Find the magnification.","2","0.5","3","1.5"],
+["Physics","mcq","The length of a simple pendulum is increased to four times its original value. Its period becomes:","twice the original","four times the original","half the original","sixteen times the original"],
+["Physics","mcq","300 cm³ of a gas at 27 °C is heated at constant pressure to 127 °C. Find the new volume.","400 cm³","1411 cm³","225 cm³","350 cm³"],
+["Physics","mcq","A 2000 W heater raises the temperature of 2 kg of water by 50 K. Assuming no heat loss, how long does this take? (c = 4200 J/kg K)","210 s","420 s","105 s","84 s"],
+["Physics","mcq","An ideal transformer has 200 primary turns and 1000 secondary turns. If the primary current is 5 A, what is the secondary current?","1 A","25 A","5 A","0.2 A"],
+["Physics","mcq","Capacitors of 2 μF and 3 μF are connected in series across a 10 V supply. Find the charge on each capacitor.","12 μC","50 μC","20 μC","30 μC"],
+["Physics","mcq","A block slides down a rough plane inclined at 30° to the horizontal. The coefficient of kinetic friction is 0.2. Find its acceleration. (g = 10 m/s²)","3.3 m/s²","5.0 m/s²","6.7 m/s²","1.7 m/s²"],
+["Physics","mcq","A pipe closed at one end is 0.85 m long. If the speed of sound is 340 m/s, find its fundamental frequency.","100 Hz","200 Hz","50 Hz","400 Hz"],
+["Physics","mcq","A 3 kg trolley moving at 4 m/s collides with a stationary 1 kg trolley and they stick together. Find the kinetic energy lost.","6 J","18 J","24 J","12 J"],
+["Physics","fill","A car accelerates uniformly from rest to 30 m/s in 10 s. Find the distance covered in metres.","150"],
+["Physics","fill","A wave of frequency 50 Hz travels at 340 m/s. Find its wavelength in metres.","6.8"],
+["Physics","fill","A 1.5 kW appliance is used for 4 hours. How many kWh of energy does it use?","6"],
+["Physics","fill","Two 6 Ω resistors are connected in parallel. Find the equivalent resistance in ohms.","3"],
+["Physics","fill","Find the weight, in newtons, of a 5 kg mass on the Moon, where g = 1.6 m/s².","8"],
+// ===== CHEMISTRY =====
+["Chemistry","mcq","How many moles of oxygen atoms are there in 49 g of H₂SO₄? (H = 1, S = 32, O = 16)","2.0 mol","0.5 mol","4.0 mol","1.0 mol"],
+["Chemistry","mcq","What is the electronic configuration of Fe²⁺? (Fe, Z = 26)","[Ar] 3d⁶","[Ar] 3d⁴ 4s²","[Ar] 3d⁵ 4s¹","[Ar] 3d⁶ 4s²"],
+["Chemistry","mcq","What is the shape of the ammonia (NH₃) molecule?","Trigonal pyramidal","Trigonal planar","Tetrahedral","Bent (V-shaped)"],
+["Chemistry","mcq","What is the pH of 0.001 mol/dm³ NaOH solution?","11","3","10","12"],
+["Chemistry","mcq","A current of 2 A is passed through CuSO₄ solution for 965 s. Find the mass of copper deposited. (Cu = 64, F = 96500 C/mol)","0.64 g","1.28 g","0.32 g","6.4 g"],
+["Chemistry","mcq","For N₂ + 3H₂ ⇌ 2NH₃ (ΔH negative), what happens to the equilibrium when temperature is increased?","Shifts left; yield of NH₃ decreases","Shifts right; yield of NH₃ increases","No change, because ΔH is negative","Shifts right; rate decreases"],
+["Chemistry","mcq","What is the oxidation number of chromium in K₂Cr₂O₇?","+6","+7","+3","+12"],
+["Chemistry","mcq","25 g of CaCO₃ is completely decomposed by heat. What volume of CO₂ is produced at s.t.p.? (Ca = 40, C = 12, O = 16; molar volume = 22.4 dm³)","5.6 dm³","11.2 dm³","2.8 dm³","22.4 dm³"],
+["Chemistry","mcq","What is the IUPAC name of CH₃CH(CH₃)CH₂CH₂OH?","3-methylbutan-1-ol","2-methylbutan-4-ol","3-methylbutan-4-ol","pentan-1-ol"],
+["Chemistry","mcq","How many structural isomers of C₄H₁₀O are alcohols?","4","3","7","2"],
+["Chemistry","mcq","A catalyst increases the rate of a reaction by:","providing a pathway of lower activation energy","increasing the enthalpy change of the reaction","shifting the equilibrium to the right","increasing the energy of the reactant particles"],
+["Chemistry","mcq","Under the same conditions, how many times faster does hydrogen diffuse than oxygen? (H = 1, O = 16)","4","16","1/4","2"],
+["Chemistry","mcq","Which of these oxides is amphoteric?","ZnO","CaO","SO₂","Na₂O"],
+["Chemistry","mcq","4 g of hydrogen reacts with 16 g of oxygen to form water. Find the mass of water formed. (H = 1, O = 16)","18 g","36 g","20 g","9 g"],
+["Chemistry","mcq","Standard enthalpies of combustion: C = −394, H₂ = −286, CH₄ = −890 kJ/mol. Find the standard enthalpy of formation of CH₄.","−76 kJ/mol","+76 kJ/mol","−210 kJ/mol","−1856 kJ/mol"],
+["Chemistry","fill","How many moles are in 11 g of CO₂? (C = 12, O = 16)","0.25"],
+["Chemistry","fill","An element has electronic configuration 1s² 2s² 2p⁶ 3s² 3p⁴. What is its atomic number?","16"],
+["Chemistry","fill","4 g of NaOH is dissolved in water to make 500 cm³ of solution. Find the concentration in mol/dm³. (Na = 23, O = 16, H = 1)","0.2"],
+["Chemistry","fill","Find the pH of 0.01 mol/dm³ HCl.","2"],
+["Chemistry","fill","How many neutrons are in the nucleus of ³⁷₁₇Cl?","20"]
+];
+
+// Seeded shuffle so option order is the same every time the page loads
+let seed = 20261229;
+function rnd(){ seed = (seed*1103515245 + 12345) % 2147483648; return seed/2147483648; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+const Q = RAW.map((r,i)=>{
+  const q = {id:i, subject:r[0], type:r[1], text:r[2], answer:r[3]};
+  if(q.type==="mcq") q.options = shuffle(r.slice(3));
+  return q;
+});
+const SUBJECTS = ["Mathematics","Physics","Chemistry"];
+const LETTERS = "ABCD";
+const DURATION = 45*60;
+let answers = {}, cur = 0, left = DURATION, tick = null, done = false, studentName = "", startedAt = null;
+
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+$("go").onclick = () => {
+  studentName = $("name").value.trim() || "Student";
+  startedAt = new Date();
+  $("start").classList.add("hide"); $("test").classList.remove("hide");
+  render(); tick = setInterval(()=>{ left--; drawTimer(); if(left<=0) finish(true); },1000); drawTimer();
+};
+$("submitBtn").onclick = () => {
+  const n = Object.keys(answers).filter(k=>String(answers[k]).trim()!=="").length;
+  $("cfmMsg").textContent = `You have answered ${n} of 60. Submit now?`; $("cfm").classList.remove("hide");
+};
+
+function drawTimer(){
+  const m = Math.floor(Math.max(left,0)/60), s = Math.max(left,0)%60;
+  $("timer").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  $("timer").classList.toggle("low", left<=300);
+}
+
+function render(){
+  const q = Q[cur];
+  $("tabs").innerHTML = SUBJECTS.map(s=>`<button class="${q.subject===s?'on':''}" data-s="${s}">${s}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur = Q.findIndex(x=>x.subject===b.dataset.s); render();});
+  let body = `<div><span class="qnum">Question ${cur+1} of 60</span><span class="tag">${q.subject}</span><span class="tag">${q.type==="mcq"?"Multiple choice":"Fill in the gap"}</span></div>
+  <p style="font-size:1.05rem;margin:12px 0">${esc(q.text)}</p>`;
+  if(q.type==="mcq"){
+    body += q.options.map((o,i)=>`<div class="opt ${answers[cur]===o?'sel':''}" data-o="${esc(o)}"><b>${LETTERS[i]}.</b><span>${esc(o)}</span></div>`).join("");
+  } else {
+    body += `<input type="text" id="fill" inputmode="decimal" autocomplete="off" placeholder="Type a number only" value="${esc(answers[cur]||"")}">`;
+  }
+  body += `<div class="nav"><button id="prev" ${cur===0?'disabled':''}>← Previous</button><button class="primary" id="next">${cur===59?'Finish':'Next →'}</button></div>`;
+  $("qcard").innerHTML = body;
+  $("qcard").querySelectorAll(".opt").forEach(el=>el.onclick=()=>{answers[cur]=el.dataset.o.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"'); render();});
+  const f = $("fill"); if(f){ f.oninput = ()=>{answers[cur]=f.value; drawPalette();}; f.focus(); }
+  $("prev").onclick = ()=>{cur--; render();};
+  $("next").onclick = ()=>{ if(cur===59) $("submitBtn").click(); else {cur++; render();} };
+  drawPalette();
+}
+
+function isAnswered(i){ return answers[i]!==undefined && String(answers[i]).trim()!==""; }
+function drawPalette(){
+  const n = Q.filter((_,i)=>isAnswered(i)).length;
+  $("progress").textContent = `Answered: ${n} / 60`;
+  $("palette").innerHTML = SUBJECTS.map(s=>{
+    const items = Q.filter(q=>q.subject===s).map(q=>`<button data-i="${q.id}" class="${isAnswered(q.id)?'ans':''} ${q.id===cur?'cur':''}">${q.id+1}</button>`).join("");
+    return `<div class="sub">${s}</div><div class="palette">${items}</div>`;
+  }).join("");
+  $("palette").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i; render();});
+}
+
+function norm(v){ return String(v||"").trim().replace(/,/g,"").replace(/\s+/g,""); }
+function correct(q,i){
+  const a = answers[i]; if(a===undefined || String(a).trim()==="") return false;
+  if(q.type==="mcq") return a===q.answer;
+  const x = parseFloat(norm(a)), y = parseFloat(q.answer);
+  if(isNaN(x)) return false;
+  return Math.abs(x-y) <= 1e-9 + Math.abs(y)*0.001;
+}
+
+function finish(auto){
+  if(done) return; done = true; clearInterval(tick);
+  const used = DURATION - Math.max(left,0);
+  const per = {}; SUBJECTS.forEach(s=>per[s]={c:0,t:0,mcq:0,fill:0});
+  const marks = Q.map((q,i)=>{const ok=correct(q,i); per[q.subject].t++; if(ok){per[q.subject].c++; per[q.subject][q.type]++;} return ok;});
+  const total = marks.filter(Boolean).length;
+  const pct = Math.round(total/60*100);
+  const mm = Math.floor(used/60), ss = used%60;
+  window._report = {per,marks,total,pct,used:`${mm}m ${ss}s`,auto};
+
+  let h = `<div class="card"><h1>Results: ${esc(studentName)}</h1>
+  <p class="mute">${auto?"Time ran out, so the test submitted itself. ":""}Time used: ${mm}m ${ss}s · ${new Date().toLocaleString()}</p>
+  <div class="big">${total} / 60 <span class="mute" style="font-size:1rem">(${pct}%)</span></div>
+  <table style="margin-top:12px"><tr><th>Subject</th><th>Score</th><th>MCQ (out of 15)</th><th>Fill-in (out of 5)</th><th>%</th></tr>
+  ${SUBJECTS.map(s=>`<tr><td>${s}</td><td><b>${per[s].c} / 20</b></td><td>${per[s].mcq}</td><td>${per[s].fill}</td><td>${Math.round(per[s].c/20*100)}%</td></tr>`).join("")}
+  </table>
+  <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="dl">Copy results (text)</button><button id="dlcsv">Copy results (spreadsheet rows)</button><span id="copied" class="good"></span></p></div>
+  <div class="card"><h2>Review of answers</h2>`;
+  Q.forEach((q,i)=>{
+    const ok = marks[i], given = isAnswered(i) ? answers[i] : "(no answer)";
+    h += `<div class="rv ${ok?'ok':'bad'}"><div><span class="qnum">Q${i+1}</span><span class="tag">${q.subject}</span> ${ok?'<span class="good">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>'}</div>
+    <div style="margin:6px 0">${esc(q.text)}</div>
+    <div class="mute">Her answer: <b>${esc(given)}</b>${ok?"":` · Correct answer: <b class="good">${esc(q.answer)}</b>`}</div></div>`;
+  });
+  h += `</div><div class="card"><button onclick="location.reload()">Restart the test</button></div>`;
+  $("test").classList.add("hide"); $("result").classList.remove("hide"); $("result").innerHTML = h;
+  window.scrollTo(0,0);
+  $("dl").onclick = downloadTxt; $("dlcsv").onclick = downloadCsv;
+}
+
+function save(name, text, type){
+  navigator.clipboard.writeText(text).then(()=>{$("copied").textContent="Copied. Paste it into WhatsApp, Notes or Excel.";},()=>{
+    const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="width:100%;height:200px;margin-top:8px";$("copied").textContent="Select all and copy the box below:";$("copied").after(ta);ta.select();});
+}
+function fname(ext){ return `Mock_Result_${studentName.replace(/[^A-Za-z0-9]+/g,"_")}.${ext}`; }
+function downloadTxt(){
+  const r = window._report;
+  let t = `UTME SCIENCE MOCK TEST: RESULT\nStudent: ${studentName}\nDate: ${new Date().toLocaleString()}\nTime used: ${r.used}${r.auto?" (auto-submitted)":""}\n\nTOTAL: ${r.total}/60 (${r.pct}%)\n`;
+  SUBJECTS.forEach(s=>{ t += `${s}: ${r.per[s].c}/20  (MCQ ${r.per[s].mcq}/15, Fill-in ${r.per[s].fill}/5)\n`; });
+  t += `\nQUESTION-BY-QUESTION\n`;
+  Q.forEach((q,i)=>{ t += `Q${i+1} [${q.subject}] ${r.marks[i]?"CORRECT":"WRONG"} | Her answer: ${isAnswered(i)?answers[i]:"(none)"} | Correct: ${q.answer}\n`; });
+  save(fname("txt"), t, "text/plain");
+}
+function downloadCsv(){
+  const r = window._report, c = v => String(v).replace(/\s+/g," ");
+  let t = "Question\tSubject\tType\tQuestion text\tHer answer\tCorrect answer\tResult\n";
+  Q.forEach((q,i)=>{ t += [i+1,q.subject,q.type==="mcq"?"MCQ":"Fill-in",c(q.text),c(isAnswered(i)?answers[i]:""),c(q.answer),r.marks[i]?"Correct":"Wrong"].join("\t")+"\n"; });
+  t += `\nTotal\t\t\t\t\t\t${r.total}/60\n`;
+  save(fname("csv"), t, "text/csv");
+}
+$("cfmNo").onclick=()=>$("cfm").classList.add("hide");
+$("cfmYes").onclick=()=>{$("cfm").classList.add("hide");finish(false);};
+window.addEventListener("beforeunload", e=>{ if(!done && startedAt){ e.preventDefault(); e.returnValue=""; } });
+</script>
+</body>
+</html>
