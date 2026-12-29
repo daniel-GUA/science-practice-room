@@ -61,7 +61,7 @@ table{border-collapse:collapse;width:100%;font-size:.93rem}td,th{text-align:left
 <header class="bar" id="bar"></header>
 <main id="app" tabindex="-1"><p>Loading…</p></main>
 <div id="live" aria-live="polite" style="position:absolute;left:-9999px"></div>
-<script src="engine.js"></script><script src="bank-maths.js"></script><script src="bank-physics.js"></script><script src="bank-chemistry.js"></script><script src="topics.js"></script>
+<script src="engine.js"></script><script src="bank-maths.js"></script><script src="bank-physics.js"></script><script src="bank-chemistry.js"></script><script src="bank-theory.js"></script><script src="topics.js"></script>
 <script>
 'use strict';
 const URL_ = 'https://fhhzhrrnaaeesilxxrum.supabase.co', KEY = 'sb_publishable_vOVjHhFkmt3_9pshYV7wFA_Dp_xbFYp';
@@ -118,7 +118,7 @@ function login(err) {
   show(`<div class="card"><h1>Sign in to study</h1><p>Type the 12-character code your teacher gave you. You only need to do this once on each phone.</p>${err ? `<div class="msg bad" role="alert">${esc(err)}</div>` : ''}
   <form id="f"><label>Your code<input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required></label><button class="pri">Sign in</button></form></div>
   <p class="small"><a href="#teacher">Teacher sign-in</a></p>`, '');
-  $('#f').onsubmit = async e => { e.preventDefault(); const b = e.submitter || $('#f button'); b.disabled = true; code = $('#c').value.trim(); try { await load(); store.set('code', code); location.hash = '#today'; route(); } catch (x) { code = ''; login(why(x)); } };
+  $('#f').onsubmit = async e => { e.preventDefault(); const b = e.submitter || $('#f button'); b.disabled = true; code = $('#c').value.trim(); try { await load(); store.set('code', code); if (!location.hash.startsWith('#topic/')) location.hash = '#today'; route(); } catch (x) { code = ''; login(why(x)); } };
 }
 function streak(days, today) { const s = new Set(days); let n = dnum(today), k = 0; if (!s.has(today)) n--; while (s.has(dstr(n))) { k++; n--; } return k; }
 const mins = (logs, d) => logs.filter(l => l.day === d).reduce((a, l) => a + l.minutes, 0);
@@ -287,6 +287,7 @@ function route() {
   const h = location.hash.slice(1), [p, x] = h.split('/');
   if (p === 'teacher') return teacher(x);
   if (!code || !me) return code ? boot() : login();
+  if (p === 'topic' && T[x]) { store.set('subj', T[x].subject); history.replaceState(null, '', '#practice'); return begin('topic', x, UTME.set(x, store.get('n', 10), Date.now() % 1e9)); }
   if (p !== 'quiz' && run && run.kind !== 'mock') run = null;
   ({ practice, quiz, mistakes: mistakesPage, progress })[p] ? ({ practice, quiz, mistakes: mistakesPage, progress })[p]() : today();
   if (p !== 'quiz') scrollTo(0, 0);

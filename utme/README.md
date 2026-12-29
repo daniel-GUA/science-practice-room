@@ -3,7 +3,7 @@
 Students sign in with a code, log their reading, leave a short reflection and practise by topic. Teachers open `#teacher`.
 
 - `engine.js` builds each question from a template and a seed, so an id such as `M1:0:123` always gives the same question.
-- `bank-maths.js`, `bank-physics.js`, `bank-chemistry.js` hold the templates, facts and worked steps. All questions are original, written in the UTME style. They are not copies of past papers.
+- `bank-maths.js`, `bank-physics.js`, `bank-chemistry.js` and `bank-theory.js` hold the templates, facts and worked steps. All questions are original, written in the UTME style. They are not copies of past papers.
 - `topics.js` lists the 117 topics (M1 to M40, P1 to P42, C1 to C35).
 - `supabase/001_utme_study_tracker.sql` creates the tables and functions. It needs `aqa_is_teacher()` from `aqa/supabase`.
 - Only a hash of each student code is stored. Students reach their own data only through functions that check the code.
