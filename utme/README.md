@@ -8,3 +8,4 @@ Students sign in with a code, log their reading, leave a short reflection and pr
 - `supabase/001_utme_study_tracker.sql` creates the tables and functions. It needs `aqa_is_teacher()` from `aqa/supabase`.
 - Only a hash of each student code is stored. Students reach their own data only through functions that check the code.
 - Speech is turned into text by the browser. The site does not store audio.
+- The past papers page only links to myschool.ng by subject and year. Do not copy its questions: its terms forbid that. The student types in their own score (kind `paper`, added in `supabase/002_past_papers.sql`).

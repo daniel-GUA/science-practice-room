@@ -174,6 +174,7 @@ function practice() {
   <div class="row" style="margin-bottom:16px" role="group" aria-label="Subject">${TOPICS.map(s => `<button class="sj ${s === S ? 'pri' : ''}" aria-pressed="${s === S}" data-s="${s.subject}">${s.subject}</button>`).join('')}</div>
   <div class="row" style="margin-bottom:16px"><label style="margin:0">Questions in each set<select id="n">${[10, 20, 40].map(n => `<option${n === store.get('n', 10) ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
   <section class="card"><h2>${S.subject} mock test</h2><p>40 questions from all UTME topics in 30 minutes. You see the answers at the end.</p><button id="mock" class="pri">Start ${S.subject} mock</button></section>
+  <section class="card"><h2>Real UTME past papers</h2><p>Answer a real paper from any year, then enter your score here.</p><a class="btn" href="#papers">Choose a past paper</a></section>
   ${S.sections.map(c => `<section class="card"><h2>${esc(c.name)}</h2>${c.topics.map(t => { const x = st[t.id], p = x && pct(x.r, x.n); return `<button class="topic" data-t="${t.id}"><span><b>${esc(t.name)}</b><span class="small mute">${esc(t.exam)}</span></span>${x ? `<span class="pill ${cls(p)}">${p}% of ${x.n}</span>` : '<span class="pill">New</span>'}</button>`; }).join('')}</section>`).join('')}`, 'practice');
   on('.sj', 'click', e => { store.set('subj', e.target.dataset.s); practice(); });
   $('#n').onchange = () => store.set('n', +$('#n').value);
@@ -218,6 +219,27 @@ async function finish() {
   if ($('#again')) $('#again').onclick = () => begin('topic', r.topic, UTME.set(r.topic, store.get('n', 10), Date.now() % 1e9));
   const left = await flush(); if ($('#sv')) $('#sv').textContent = left ? 'No network. Your score is safe on this phone and will be sent next time you open the site.' : 'Score saved. Your teacher can see it.';
 }
+/* real papers stay on myschool.ng: we only link to them and keep the score the student types in */
+const YEARS = [...Array(26)].map((_, i) => 2025 - i);
+function papers(pick) {
+  const cur = store.get('subj', 'Mathematics'), S = (TOPICS.find(s => s.subject === cur) || TOPICS[0]).subject, link = y => `https://myschool.ng/classroom/${S.toLowerCase()}?exam_type=jamb&exam_year=${y}`;
+  const last = {}; me.attempts.filter(a => a.kind === 'paper').forEach(a => last[a.topic] = a);
+  show(`<p><a href="#practice">Back to practice</a></p><h1>Real UTME past papers</h1><p>The papers open on myschool.ng, which is not our website. Write your answers on paper first. Then open each question there to check the answer, come back and tap Enter score.</p>
+  <div class="row" style="margin-bottom:16px" role="group" aria-label="Subject">${TOPICS.map(s => `<button class="sj ${s.subject === S ? 'pri' : ''}" aria-pressed="${s.subject === S}" data-s="${s.subject}">${s.subject}</button>`).join('')}</div>
+  <section class="card"><h2>${S} papers</h2><ul class="list">${YEARS.map(y => { const a = last[S + ' ' + y], p = a && pct(a.score, a.total); return `<li><span><a href="${link(y)}" target="_blank" rel="noopener noreferrer">${S} ${y}<span class="small"> (opens myschool.ng)</span></a>${a ? `<br><span class="pill ${cls(p)}">${a.score}/${a.total}</span>` : ''}</span><button class="es" data-y="${y}" aria-label="Enter score for ${S} ${y}">Enter score</button></li>`; }).join('')}</ul></section>
+  <section class="card"><h2>Enter your ${S} score</h2><form id="pf"><div class="two"><label>Year<select id="py">${YEARS.map(y => `<option${y === pick ? ' selected' : ''}>${y}</option>`).join('')}</select></label><label>Questions you answered<input id="pt" type="number" inputmode="numeric" min="1" max="200" value="40" required></label><label>How many you got right<input id="ps" type="number" inputmode="numeric" min="0" max="200" required></label><label>Minutes it took<input id="pm" type="number" inputmode="numeric" min="1" max="600" required></label></div><div id="pe" role="alert"></div><button class="pri">Save my score</button></form></section>`, 'practice');
+  on('.sj', 'click', e => { store.set('subj', e.target.dataset.s); papers(); });
+  on('.es', 'click', e => { $('#py').value = e.target.dataset.y; $('#ps').focus(); });
+  $('#pf').onsubmit = async e => {
+    e.preventDefault(); const y = +$('#py').value, n = Math.round(+$('#pt').value), k = Math.round(+$('#ps').value);
+    if (k > n) { $('#pe').innerHTML = '<div class="msg bad">Your score cannot be more than the questions you answered.</div>'; return; }
+    $('#pf button').disabled = true;
+    const id = uuid(), a = { p_id: id, p_day: lagosToday(), p_kind: 'paper', p_topic: S + ' ' + y, p_score: k, p_total: n, p_seconds: Math.round(+$('#pm').value * 60), p_detail: {} };
+    store.set('queue', [...store.get('queue', []), { code, a }]); mergeQueue();
+    const left = await flush(); notice = left ? 'No network. Your score is safe on this phone and will be sent later.' : `${S} ${y} saved: ${k} out of ${n} (${pct(k, n)}%). Your teacher can see it.`;
+    if (location.hash === '#papers') { papers(y); scrollTo(0, 0); }
+  };
+}
 function mistakesPage() {
   const m = mistakes(me.attempts);
   show(`<h1>My mistakes</h1>${m.length ? `<p>You have ${m.length} question${m.length > 1 ? 's' : ''} to get right. Each one leaves this list when you answer it correctly.</p><p><button class="pri" id="go">Practise ${Math.min(m.length, 20)} now</button></p>` : '<p>No mistakes waiting. Questions you get wrong will appear here.</p><a class="btn" href="#practice">Practise a topic</a>'}
@@ -229,11 +251,12 @@ function report(d) {
   const t = dnum(d.today), start = t - 27, ds = new Set(d.days), st = topicStats(d.attempts), q = d.attempts.reduce((a, x) => a + x.total, 0), r = d.attempts.reduce((a, x) => a + x.score, 0);
   const wk = [...Array(7)].map((_, i) => dstr(t - i)), wm = wk.reduce((a, x) => a + mins(d.logs, x), 0), off = (new Date(start * 864e5).getUTCDay() + 6) % 7;
   const rows = Object.entries(st).filter(([k]) => T[k]).map(([k, x]) => ({ k, ...x, p: pct(x.r, x.n) })).sort((a, b) => a.p - b.p);
-  const mocks = d.attempts.filter(a => a.kind === 'mock').slice(-10).reverse();
+  const mocks = d.attempts.filter(a => a.kind === 'mock').slice(-10).reverse(), paps = d.attempts.filter(a => a.kind === 'paper').slice(-30).reverse();
   return `<div class="stats"><div class="stat"><b>${streak(d.days, d.today)}</b>days in a row</div><div class="stat"><b>${wk.filter(x => ds.has(x)).length} of 7</b>days signed in this week</div><div class="stat"><b>${hm(Math.round(wm / 7))}</b>read per day this week</div><div class="stat"><b>${q}</b>questions, ${pct(r, q)}% right</div></div>
   <section class="card"><h2>Last 4 weeks</h2><p class="small mute">Each box shows the reading logged that day. A filled box means the ${hm(d.goal)} goal was met. A dash means no sign-in.</p><div class="cal">${'<span></span>'.repeat(off)}${[...Array(28)].map((_, i) => { const x = dstr(start + i), m = mins(d.logs, x); return `<div class="${m >= d.goal ? 'd2' : ds.has(x) ? 'd1' : 'none'}">${+x.slice(8)}/${+x.slice(5, 7)}<br><b>${m ? (m / 60).toFixed(1) + 'h' : ds.has(x) ? '0h' : '–'}</b></div>`; }).join('')}</div></section>
   <section class="card"><h2>Scores by topic, weakest first</h2>${rows.length ? '<div class="scroll"><table><thead><tr><th scope="col">Topic</th><th scope="col">Questions</th><th scope="col">Right</th></tr></thead><tbody>' + rows.map(x => `<tr><td>${esc(T[x.k].name)}<br><span class="small mute">${T[x.k].subject}</span></td><td>${x.n}</td><td><span class="pill ${cls(x.p)}">${x.p}%</span></td></tr>`).join('') + '</tbody></table></div>' : '<p class="mute">No practice yet.</p>'}</section>
-  ${mocks.length ? '<section class="card"><h2>Mock tests</h2><ul class="list">' + mocks.map(a => `<li><span>${esc(a.topic)}<br><span class="small mute">${nice(a.day)}, ${Math.max(1, Math.round(a.seconds / 60))} min</span></span><b>${a.score}/${a.total}</b></li>`).join('') + '</ul></section>' : ''}`;
+  ${mocks.length ? '<section class="card"><h2>Mock tests</h2><ul class="list">' + mocks.map(a => `<li><span>${esc(a.topic)}<br><span class="small mute">${nice(a.day)}, ${Math.max(1, Math.round(a.seconds / 60))} min</span></span><b>${a.score}/${a.total}</b></li>`).join('') + '</ul></section>' : ''}
+  ${paps.length ? '<section class="card"><h2>Real past papers</h2><p class="small mute">The student marks these and types in the score.</p><ul class="list">' + paps.map(a => `<li><span>${esc(a.topic)}<br><span class="small mute">${nice(a.day)}, ${Math.max(1, Math.round(a.seconds / 60))} min</span></span><b>${a.score}/${a.total} (${pct(a.score, a.total)}%)</b></li>`).join('') + '</ul></section>' : ''}`;
 }
 function progress() { show(`<h1>Progress</h1>${report(me)}<button class="link" id="out">Sign out of this phone</button>`, 'progress'); $('#out').onclick = () => { store.del('code'); store.del('me'); code = ''; me = null; location.hash = ''; login(); }; }
 
@@ -289,7 +312,7 @@ function route() {
   if (!code || !me) return code ? boot() : login();
   if (p === 'topic' && T[x]) { store.set('subj', T[x].subject); history.replaceState(null, '', '#practice'); return begin('topic', x, UTME.set(x, store.get('n', 10), Date.now() % 1e9)); }
   if (p !== 'quiz' && run && run.kind !== 'mock') run = null;
-  ({ practice, quiz, mistakes: mistakesPage, progress })[p] ? ({ practice, quiz, mistakes: mistakesPage, progress })[p]() : today();
+  ({ practice, papers, quiz, mistakes: mistakesPage, progress })[p] ? ({ practice, papers, quiz, mistakes: mistakesPage, progress })[p]() : today();
   if (p !== 'quiz') scrollTo(0, 0);
 }
 async function boot() {
