@@ -97,8 +97,8 @@ nav a{text-decoration:none;padding:8px 9px;border-radius:8px;font-weight:700;fon
 nav a[aria-current=page]{background:var(--card)}
 </style>
 <header><div class="wrap">
-  <a class="brand" href="#home"><span class="dots"><i style="background:var(--B)"></i><i style="background:var(--C)"></i><i style="background:var(--P)"></i></span>Science practice room</a>
-  <nav><a href="#home" id="n-home">Topics</a><a href="#cards" id="n-cards">Flashcards</a><a href="#practice" id="n-practice">Practice</a><a href="#mocks" id="n-mocks">Mock papers</a><a href="#papers" id="n-papers">Past papers</a><a href="#study" id="n-study">Side by side</a><a href="#class" id="n-class">Class questions</a><a href="#progress" id="n-progress">My progress</a></nav>
+  <a class="brand" href="#home"><span class="dots"><i style="background:var(--B)"></i><i style="background:var(--C)"></i><i style="background:var(--P)"></i></span>Science practice room<span class="tag">OCR</span></a>
+  <nav><a href="#home" id="n-home">Topics</a><a href="#plan" id="n-plan">Class plan</a><a href="#cards" id="n-cards">Flashcards</a><a href="#practice" id="n-practice">Practice</a><a href="#mocks" id="n-mocks">Mock papers</a><a href="#papers" id="n-papers">Past papers</a><a href="#class" id="n-class">Class questions</a><a href="#progress" id="n-progress">My progress</a></nav><a href="#signin" id="n-me">Sign in</a>
 </div></header>
 
 <main id="app" class="wrap"><p style="padding:40px 0">Loading the questions…</p></main>
@@ -330,13 +330,98 @@ input[type=date]{border:2px solid var(--line);padding:8px 10px;min-height:44px}
 #pages>.note{color:#3d4852}
 </style>
 
-<footer><div class="wrap"><p style="margin:0 0 8px"><a href="#guide">How to use this site</a> · <a href="#teacher">Teacher sign-in</a></p>The built-in topic questions and mock papers are original practice questions written in the OCR Gateway A style; they are not OCR questions. Class questions are added by your teacher. Real past papers open on Save My Exams and Physics &amp; Maths Tutor. Your answers and scores are saved in this browser only, so use the same phone or computer each time.</div></footer>
+<style>
+/* ---- design refresh (Lapa Ninja inspiration: Mimo's colour-block hero with the product in it, Marble's big type, Craft's bento) ---- */
+:root{--night:#0f2232;--nB:#5fd39b;--nC:#c9a6f2;--nP:#86c8ff}
+.brand{flex-shrink:0}.brand .tag{white-space:nowrap;font-family:var(--fh);font-size:11.5px;font-weight:700;letter-spacing:.02em;margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--ink);color:var(--bg);vertical-align:2px}
+.hero-band{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);background:var(--night);color:#fff;position:relative;margin-bottom:34px}
+.hero-band .wave{display:block;width:calc(100% + 2*(50vw - 50%));height:56px;margin-inline:calc(50% - 50vw);margin-top:-1px;fill:var(--bg);transform:translateY(1px)}
+.hero-band .hero{padding:64px 0 28px}
+.hero-band .hero-back{padding:44px 0 8px}
+.hero-band h1{color:#fff;font-size:clamp(40px,6.4vw,76px);line-height:.98;letter-spacing:-.03em;max-width:12ch}
+.hero-band .hero-back h1{font-size:clamp(32px,4.6vw,54px);max-width:none}
+.hero-band .kicker{margin:0 0 14px;font-family:var(--fh);font-weight:600;font-size:15px;color:var(--nB)}
+.hero-band .hero-copy>p:not(.kicker):not(.hero-facts),.hero-band .hero-back p:not(.kicker){color:#c7d3dd}
+.hero-band .hero-facts{color:#c7d3dd}.hero-band .hero-facts b{color:#fff}
+.hero-band .btn.big{background:#fff;color:var(--night);border-color:#fff}
+.hero-band .btn.alt.big{background:transparent;color:#fff;border-color:#ffffff66}
+.hero-band .btn.alt.big:hover{border-color:#fff}
+.hero-band .btn:focus-visible,.el-chip:focus-visible{outline:3px solid var(--nP);outline-offset:3px}
+.el-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.el-chip{--k:var(--nB);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-width:150px;padding:10px 14px 10px 10px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff26;color:#fff;text-decoration:none}
+.el-chip:nth-child(2){--k:var(--nC)}.el-chip:nth-child(3){--k:var(--nP)}
+.el-chip b{grid-row:span 2;width:44px;height:44px;display:grid;place-items:center;border-radius:9px;background:var(--k);color:var(--night);font-family:var(--fh);font-size:24px}
+.el-chip span{font-family:var(--fh);font-weight:600;font-size:15.5px}.el-chip small{color:#c7d3dd;font-size:13px}
+.el-chip:hover{background:#ffffff1f}
+.hero-band .demo{color:var(--ink);border-top:0;border-radius:18px;transform:rotate(-1.2deg);box-shadow:0 30px 60px -20px #000a,0 0 0 8px #ffffff10}
+.hero-band .demo .demo-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.hero-band .demo .fb a{color:var(--c)}
+@media(prefers-reduced-motion:reduce){.hero-band .demo{transform:none}}
+@media(max-width:760px){.hero-band .hero{padding:34px 0 14px}.hero-band .demo{transform:none}.el-chip{min-width:0;flex:1 1 140px}}
+/* weekly steps: big numerals in the three subject colours */
+.band{border:0;background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.steps a{background:var(--bg);border:1px solid var(--line)}
+.steps a::after{font-size:44px;top:6px;opacity:.9}
+.steps li:nth-child(1) a::after{color:color-mix(in srgb,var(--B) 35%,transparent)}
+.steps li:nth-child(2) a::after{color:color-mix(in srgb,var(--C) 35%,transparent)}
+.steps li:nth-child(3) a::after{color:color-mix(in srgb,var(--P) 35%,transparent)}
+.steps li:nth-child(4) a::after{color:color-mix(in srgb,var(--no,#b3261e) 35%,transparent)}
+/* bento: colour-filled tool cards */
+.bento{gap:14px}
+.tool{border:0;border-radius:20px;padding:22px;min-height:168px;background:color-mix(in srgb,var(--c) 10%,var(--surface));transition:transform .15s ease}
+.tool .ico{width:44px;height:44px;padding:9px;border-radius:12px;background:var(--c);color:light-dark(#fff,#0f1418)}
+.tool b{font-size:20px}.tool span{color:var(--ink);opacity:.8}
+.tool.wide{background:var(--c);border:0}
+.tool.wide b,.tool.wide span{color:light-dark(#fff,#0f1418);opacity:1}
+.tool.wide .ico{background:light-dark(#ffffff2e,#0f14182e);color:light-dark(#fff,#0f1418)}
+.tool:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.tool{transition:none}.tool:hover{transform:none}}
+/* topic cells: element tiles with a filled symbol */
+.tile.el{border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .15s ease}
+.tile.el .el-code{display:inline-grid;place-items:center;align-self:flex-start;min-width:56px;height:56px;padding:0 8px;border-radius:12px;background:var(--c);color:light-dark(#fff,#0f1418);font-size:26px;margin-top:0}
+.tile.el:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--c)}
+@media(prefers-reduced-motion:reduce){.tile.el{transition:none}.tile.el:hover{transform:none}}
+.subj h2{font-size:26px}
+.closer{background:var(--night);border:0;color:#fff}.closer h2{color:#fff}.closer p{color:#c7d3dd}
+.closer .btn{background:#fff;color:var(--night);border-color:#fff}
+</style>
+<style>
+/* sign-in, class plan, reports */
+#n-me{flex:none;text-decoration:none;font-family:var(--fh);font-weight:600;font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin-left:8px;background:var(--surface);color:var(--ink)}#n-me[aria-current=page]{border-color:var(--ink)}
+@media(max-width:1240px){header .wrap{flex-wrap:wrap;padding-top:8px;gap:2px}header .brand{margin-right:auto}header nav{order:3;width:100%;margin:0 -10px}}
+@media(max-width:900px){header nav{margin:0 -18px}}
+@media(max-width:1240px){.timer{top:92px}}
+@media(max-width:380px){header .brand .tag{display:none}}
+@media(max-width:480px){header .brand{font-size:16px;gap:7px;margin-right:auto}.brand .tag{margin-left:0;font-size:10.5px;padding:2px 6px}.dots{gap:3px}.dots i{width:8px;height:8px}#n-me{font-size:14px;padding:6px 11px;margin-left:4px}}
+input[type=password]{width:100%;border:2px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;background:var(--surface)}
+.signin{display:flex;gap:16px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:18px;padding:22px 24px}
+.signin h2{font-size:21px}.signin p{margin:6px 0 0;max-width:58ch}
+.code{font-family:var(--fh);font-size:30px;font-weight:700;letter-spacing:.06em;margin:4px 0}
+.wk{padding:0;overflow:hidden}.wk>summary{list-style:none;display:flex;gap:14px;align-items:center;padding:16px 18px;font-size:16px}.wk>summary::-webkit-details-marker{display:none}
+.wk .num{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--card);font-family:var(--fh);font-weight:700;font-size:18px}
+.wk.now{border:2px solid var(--ok)}.wk.now .num{background:var(--ok);color:light-dark(#fff,#0f1418)}
+.wk summary b{display:block;font-family:var(--fh);font-size:17px}.wk summary small{display:block;color:var(--mut);font-size:14.5px;font-weight:400}
+.wk .body{padding:0 18px 20px}.wk h3{font-size:16px;margin:18px 0 10px}.wk .st{margin-left:auto;flex:none}
+.pill.g{background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);font-weight:700}.pill.y{background:color-mix(in srgb,var(--acc) 32%,var(--surface));color:var(--ink);font-weight:700}.pill.r{background:color-mix(in srgb,var(--no) 13%,var(--surface));color:var(--no);font-weight:700}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}.todo li{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:var(--bg)}
+.strow{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 10px;font:inherit;color:inherit}
+.strow:hover{border-color:var(--ink)}.strow b{font-family:var(--fh);font-size:18px;display:block}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px}.cal div{border-radius:8px;padding:6px 2px;text-align:center;font-size:12.5px;background:var(--card);color:var(--mut)}.cal b{display:block;font-family:var(--fh);font-size:15px;color:var(--ink)}
+.cal .on{background:color-mix(in srgb,var(--ok) 22%,var(--surface));color:var(--ink)}
+.rep-note{white-space:pre-wrap;border-left:4px solid var(--ok);padding:4px 0 4px 12px;margin:10px 0}
+@media(max-width:600px){.code{font-size:24px}.wk .st{margin-left:60px}.wk>summary{flex-wrap:wrap}.wk>summary>span:nth-child(2){flex:1 1 60%}}
+</style>
+
+<footer><div class="wrap"><p style="margin:0 0 8px"><a href="#guide">How to use this site</a> · <a href="#teacher">Teacher sign-in</a></p>The built-in topic questions and mock papers are original practice questions written in the OCR Gateway A style; they are not OCR questions. Class questions are added by your teacher. Real past papers open on Save My Exams and Physics &amp; Maths Tutor. Sign in with your code to keep your scores on every phone or computer you use.</div></footer>
 
 
+<script src="plan.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 // ---- stand-alone backend: Supabase for data and pictures, Gemini (via a Supabase function) for marking ----
-const SB_URL = 'https://erqtvfdotuscjaxxzdwk.supabase.co', SB_KEY = 'sb_publishable_f-zerfCigMsEYLvlCn2DPQ__LUOX1wX';
+const SB_URL = 'https://fhhzhrrnaaeesilxxrum.supabase.co', SB_KEY = 'sb_publishable_vOVjHhFkmt3_9pshYV7wFA_Dp_xbFYp';
+// AI marking: the first address that has a Gemini key answers
+const MARKERS = [['https://erqtvfdotuscjaxxzdwk.supabase.co/functions/v1/spr-mark', 'sb_publishable_f-zerfCigMsEYLvlCn2DPQ__LUOX1wX'], [SB_URL + '/functions/v1/aqa-mark', SB_KEY]];
 const sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
 const SPR = (() => {
   const refresh = {};
@@ -345,8 +430,6 @@ const SPR = (() => {
   const loaders = {
     classq: async () => { const {data, error} = await sb.from('spr_class_questions').select('*').order('created_at'); if (error) throw error;
       return data.map(r => ({id: r.id, data: () => ({topic: r.topic, type: r.type, text: r.text, img: r.img || '', opts: r.opts || [], why: r.why || [], ans: r.ans, marks: r.marks, scheme: r.scheme || '', levels: r.levels || '', created: Date.parse(r.created_at)})})); },
-    reports: async () => { const {data, error} = await sb.from('spr_reports').select('*').order('sent_at', {ascending: false}); if (error) throw error;
-      return data.map(r => ({id: r.device_id, data: () => ({name: r.name, sent: Date.parse(r.sent_at), text: r.text, stats: r.stats || {}})})); },
   };
   const again = name => refresh[name] && refresh[name].forEach(f => f());
   const db = {
@@ -360,34 +443,35 @@ const SPR = (() => {
     doc: path => { const [name, id] = path.split('/'); return {
       async set(d) {
         if (name === 'classq') { const {error} = await sb.from('spr_class_questions').update(qRow(d)).eq('id', id); if (error) throw fail(error); return again(name); }
-        if (name === 'reports') { const {error} = await sb.rpc('spr_send_report', {p_device: id, p_name: d.name, p_text: d.text, p_stats: d.stats}); if (error) throw fail(error); return again(name); }
         throw fail();
       },
       async delete() {
-        const q = name === 'classq' ? sb.from('spr_class_questions').delete().eq('id', id) : sb.from('spr_reports').delete().eq('device_id', id);
-        const {error} = await q; if (error) throw fail(error); again(name);
+        const {error} = await sb.from('spr_class_questions').delete().eq('id', id); if (error) throw fail(error); again(name);
       },
     }; },
   };
   return {
     db,
-    deviceId() { let d = null; try { d = localStorage.getItem('spr-device'); if (!d) { d = crypto.randomUUID(); localStorage.setItem('spr-device', d); } } catch (e) { d = d || crypto.randomUUID(); } return d; },
     async session() { if (!sb) return null; const {data} = await sb.auth.getSession(); return data.session; },
-    async isTeacher() { if (!sb || !(await SPR.session())) return false; const {data, error} = await sb.rpc('spr_is_teacher'); return !error && data === true; },
+    async isTeacher() { if (!sb || !(await SPR.session())) return false; const {data, error} = await sb.rpc('aqa_is_teacher'); return !error && data === true; },
     imgUrl: p => /^https?:\/\//.test(p) ? p : `${SB_URL}/storage/v1/object/public/spr-images/${encodeURIComponent(p)}`,
     assets: { async upload(blob, opt = {}) { const type = opt.type || blob.type || 'image/jpeg'; const path = crypto.randomUUID() + '.' + (type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
       const {error} = await sb.storage.from('spr-images').upload(path, blob, {contentType: type}); if (error) { const e = new Error(error.message); e.code = 'upload'; throw e; } return {id: path, url: SPR.imgUrl(path)}; } },
   };
 })();
-// AI marking: same shape the page already uses (sample.json), sent to Gemini through the spr-mark function
+// AI marking: same shape the page already uses (sample.json), sent to Gemini through a Supabase function
 const SPR_AI = {
   async json(prompt, opts = {}) {
     const toB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
     const images = await Promise.all((opts.images || []).slice(0, 12).map(async b => ({mime: b.type || 'image/jpeg', data: await toB64(b)})));
-    const r = await fetch(`${SB_URL}/functions/v1/spr-mark`, {method: 'POST', headers: {'Content-Type': 'application/json', apikey: SB_KEY}, body: JSON.stringify({prompt, images})});
-    const out = await r.json().catch(() => ({}));
-    if (!r.ok || !out.result) throw new Error(out.error || 'marking failed');
-    return out.result;
+    let why = 'marking failed';
+    for (const [url, key] of MARKERS) {
+      try {
+        const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json', apikey: key}, body: JSON.stringify({prompt, images})}), out = await r.json().catch(() => ({}));
+        if (r.ok && out.result) return out.result; why = out.error || why;
+      } catch (e) {}
+    }
+    throw new Error(why);
   },
 };
 </script>
@@ -410,7 +494,105 @@ const KEY = 'spr-v1';
 let S = {mcq:{}, sq:{}, drafts:{}, papers:[], checked:{}, timers:{}};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
 S.checked = S.checked || {}; S.timers = S.timers || {};
-const save = () => { markDay(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const save = () => { markDay(); keep(); touched(); };
+// what was done each day, for the class plan and the teacher's page: q questions, r right, w written answers marked, c flashcards
+const did = (k, ok) => { S.log = S.log || {}; const d = today(), x = S.log[d] = S.log[d] || {q: 0, r: 0, w: 0, c: 0}; x[k]++; if (k === 'q' && ok) x.r++; };
+
+// ---- student account: sign in with a code; work is saved to it a few seconds after each answer ----
+let CODE = null, SY = {}, SENT = [], syncT = null, syncing = null, syncMsg = '';
+try { CODE = localStorage.getItem('spr-code'); SY = JSON.parse(localStorage.getItem('spr-sync')) || {}; SENT = JSON.parse(localStorage.getItem('spr-sent')) || []; } catch (e) {}
+const keepSy = () => { try { localStorage.setItem('spr-sync', JSON.stringify(SY)); localStorage.setItem('spr-sent', JSON.stringify(SENT)); } catch (e) {} };
+const rpc = async (f, a) => { if (!sb) throw new Error('offline'); const {data, error} = await sb.rpc(f, a); if (error) throw new Error(/bad_code|conflict|too_big|not_teacher/.exec(error.message || '')?.[0] || 'offline'); return data; };
+const touched = () => { if (!CODE) return; SY.dirty = true; keepSy(); clearTimeout(syncT); syncT = setTimeout(push, 3000); };
+const setS = x => { S = Object.assign({mcq:{}, sq:{}, drafts:{}, papers:[], checked:{}, timers:{}}, x); keep(); };
+// two devices were used without a connection: keep the answers from both, and this device's where they differ
+function mergeWork(a, b) {
+  const o = {...a, ...b}, both = k => ({...(a[k] || {}), ...(b[k] || {})});
+  for (const k of ['mcq','sq','drafts','checked','timers','cleared','calc']) if (a[k] || b[k]) o[k] = both(k);
+  o.days = [...new Set([...(a.days || []), ...(b.days || [])])].sort().slice(-400);
+  o.papers = [...new Map([...(a.papers || []), ...(b.papers || [])].map(x => [JSON.stringify(x), x])).values()];
+  o.study = both('study'); for (const k in a.study || {}) if ((b.study?.[k] || []).length < a.study[k].length) o.study[k] = a.study[k];
+  o.log = both('log'); for (const d in a.log || {}) if (b.log?.[d]) o.log[d] = Object.fromEntries(['q','r','w','c'].map(k => [k, Math.max(a.log[d][k] || 0, b.log[d][k] || 0)]));
+  o.cards = both('cards'); for (const c in a.cards || {}) if (b.cards?.[c]) o.cards[c] = {known: [...new Set([...(a.cards[c].known || []), ...(b.cards[c].known || [])])], srs: {...a.cards[c].srs, ...b.cards[c].srs}};
+  return o;
+}
+// open the account: true if the work shown on this device changed
+async function pull() {
+  let r; try { r = await rpc('spr_me', {p_code: CODE}); } catch (e) {
+    if (e.message === 'bad_code') { syncMsg = 'Your code has stopped working. Ask your teacher for a new one. Your work is still on this device.'; CODE = null; try { localStorage.removeItem('spr-code'); } catch (x) {} drawMe(); if (['#progress', '#signin'].includes(location.hash)) route(); }
+    return false;
+  }
+  const first = SY.id !== r.id, mine = first ? Object.keys(S.mcq).length + Object.keys(S.sq).length + (S.days || []).length + S.papers.length > 0 : SY.dirty, server = r.rev > 0;
+  let changed = false;
+  if (first || r.rev !== SY.rev) {
+    if (mine && server) setS(mergeWork(r.state, S)); else if (server) setS(r.state);
+    changed = server || first;
+  }
+  if (S.reportName !== r.name) { S.reportName = r.name; keep(); changed = true; }
+  SY = {id: r.id, rev: r.rev, dirty: !!mine}; SENT = r.reports; keepSy(); drawMe();
+  if (SY.dirty) push(); sendWaiting();
+  if (changed && !document.querySelector('#app textarea:focus, #app input:focus, #app .card[data-done], #qz-next, #fc')) { const y = scrollY; route(); scrollTo(0, y); }
+  return changed;
+}
+async function push() {
+  clearTimeout(syncT); if (!CODE || !SY.id || !BANK.length) return !SY.dirty; if (syncing) { await syncing; if (!SY.dirty) return true; }
+  let ok = false;
+  syncing = (async () => {
+    for (let n = 0; n < 3 && SY.dirty; n++) {
+      SY.dirty = false;
+      try { SY.rev = await rpc('spr_save', {p_code: CODE, p_rev: SY.rev, p_state: S, p_stats: reportStats()}); ok = true; keepSy(); if (!SY.dirty) break; }
+      catch (e) {
+        SY.dirty = true; keepSy();
+        if (e.message !== 'conflict') { if (e.message === 'too_big') S.drafts = {}; break; }
+        try { const r = await rpc('spr_me', {p_code: CODE}); setS(mergeWork(r.state, S)); SY.rev = r.rev; keepSy(); } catch (x) { break; }
+      }
+    }
+  })();
+  await syncing; syncing = null; return ok && !SY.dirty;
+}
+addEventListener('online', () => { if (CODE) pull(); });
+document.addEventListener('visibilitychange', () => { if (CODE && document.visibilityState === 'hidden' && SY.dirty) push(); });
+function drawMe() { const a = $('#n-me'); if (a) { a.textContent = CODE ? (S.reportName || 'My account').split(' ')[0] : CAN_EDIT ? 'Teacher' : 'Sign in'; a.href = !CODE && CAN_EDIT ? '#teacher' : '#signin'; } }
+const signinCard = () => CODE || CAN_EDIT ? '' : `<section class="card signin"><div><h2>Keep your scores safe</h2><p class="note">Sign in with the code your teacher gave you. Your scores then follow you to any phone or computer, and your teacher can see them.</p></div><a class="btn" href="#signin">Sign in with your code</a></section>`;
+function signin() {
+  if (CODE) {
+    app.innerHTML = `<div class="top"><div><h1>Your account</h1><p class="note">Signed in as <b>${esc(S.reportName || 'a student')}</b>. Your work saves by itself, and your teacher can see your scores.</p></div></div>
+      <div class="card"><div class="row" style="margin:0"><a class="btn" href="#plan">See this week</a><a class="btn alt" href="#progress">Send my report</a><button class="btn alt" id="s-out">Sign out of this device</button></div><p class="note" id="s-msg" role="status"></p></div>`;
+    $('#s-out').onclick = async e => { const b = e.target; b.disabled = true; $('#s-msg').textContent = 'Saving your work first…';
+      if (SY.dirty && !(await push()) && b.dataset.sure !== '1') { b.disabled = false; b.dataset.sure = '1'; b.textContent = 'Sign out anyway'; $('#s-msg').textContent = 'Your latest answers have not reached your account yet. Connect to the internet and try again, or sign out and lose them.'; return; }
+      CODE = null; SY = {}; SENT = []; S = {optv: 2}; setS(S); try { ['spr-code', 'spr-sync', 'spr-sent', 'spr-outbox'].forEach(k => localStorage.removeItem(k)); } catch (x) {} location.hash = '#home'; };
+    return;
+  }
+  app.innerHTML = `<div class="top"><div><h1>Sign in</h1><p class="note" style="max-width:60ch">Type the 12-character code your teacher gave you. You only do this once on each phone or computer. Scores already saved on this device are added to your account.</p></div></div>
+    <form class="card" id="s-form" style="max-width:30em">${syncMsg ? `<p class="fb w" style="color:var(--no);margin-top:0">${esc(syncMsg)}</p>` : ''}<label for="s-code" style="margin-top:0">Your code</label><input type="text" id="s-code" style="width:100%;text-transform:uppercase;letter-spacing:.06em" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <div class="row"><button class="btn">Sign in</button></div><p class="note" id="s-msg" role="status"></p></form><p class="note">No code yet? You can still <a href="#home">use every part of the site</a>. Teachers <a href="#teacher">sign in here</a>.</p>`;
+  $('#s-form').onsubmit = async e => { e.preventDefault(); const c = $('#s-code').value.trim(), b = $('#s-form button'); b.disabled = true; $('#s-msg').textContent = 'Signing in…';
+    try { await rpc('spr_me', {p_code: c}); CODE = c; syncMsg = ''; SY = {}; try { localStorage.setItem('spr-code', c); } catch (x) {} await pull(); location.hash = '#plan'; }
+    catch (x) { b.disabled = false; $('#s-msg').textContent = x.message === 'bad_code' ? 'That code is not right. Check each letter and number, or ask your teacher for a new one.' : 'Could not connect. Check your internet and try again.'; } };
+}
+
+// ---- class plan ----
+const dLong = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'}), dShort = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
+const PASS = 70, pcls = p => p >= PASS ? 'g' : p >= 50 ? 'y' : 'r', tcls = (p, got, all) => got >= all / 2 ? pcls(p) : ''; // no colour until half the marks have been tried
+const weekNow = () => { const d = today(); let i = 0; while (i < OCR_PLAN.length - 1 && OCR_PLAN[i + 1].d <= d) i++; return i; };
+const paperScore = p => { const x = p && S.papers.filter(x => x.subject === p[0] && x.paper === p[1] && x.series === p[2] && x.total != null).map(x => x.total); return x && x.length ? Math.max(...x) : null; };
+function weekTodo(w) {
+  return `<ul class="todo">${w.t.map(c => { const t = BANK.find(x => x.code === c), s = topicScore(t), p = s.max ? Math.round(100 * s.got / s.max) : null, n = (CARDS[c] || []).length, k = n ? deckState(c).known.filter(i => i < n).length : 0;
+    return `<li><span><b>${esc(t.name)}</b><br><span class="note">${p == null ? 'Questions not started' : `${s.max} of ${s.total} marks tried`}${n ? `, ${k} of ${n} flashcards learnt` : ''}</span></span><span class="row" style="margin:0;gap:6px">${p == null ? '' : `<span class="pill ${tcls(p, s.max, s.total)}">${p}%</span>`}${n ? `<a class="btn alt" href="#f-${c}" aria-label="Flashcards: ${esc(t.name)}">Flashcards</a>` : ''}<a class="btn" href="#t-${c}" aria-label="Questions: ${esc(t.name)}">Questions</a></span></li>`; }).join('')}
+    ${w.p ? `<li><span><b>${w.p[0]} Paper ${w.p[1]}, ${w.p[2]}</b><br><span class="note">Real past paper, 1 h 45 min, 90 marks</span></span><span class="row" style="margin:0;gap:6px">${paperScore(w.p) == null ? '' : `<span class="pill ${pcls(paperScore(w.p) / .9)}">${paperScore(w.p)}/90</span>`}<a class="btn" href="#papers" data-pp="${w.p[0]}">Open past papers</a></span></li>` : w.x ? `<li><span><b>${w.x}</b><br><span class="note">Real past paper, 1 h 45 min, 90 marks</span></span><a class="btn" href="#papers">Open past papers</a></li>` : ''}
+    ${!w.t.length && !w.p ? '<li><span><b>Mistakes notebook</b><br><span class="note">Clear every question you got wrong</span></span><a class="btn" href="#mistakes">Open it</a></li>' : ''}</ul>`;
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-pp]'); if (a) ppSubject = a.dataset.pp; });
+function weekCard() { const i = weekNow(), w = OCR_PLAN[i], nx = OCR_PLAN[i + 1]; return `<section class="dash" id="week"><div class="row" style="margin:0 0 12px;justify-content:space-between"><h2 class="band-h" style="margin:0">This week: class ${i + 1}</h2><a class="btn alt" href="#plan">Full class plan</a></div>${w.f ? `<p style="margin:0 0 10px">${w.f}.</p>` : ''}${weekTodo(w)}${nx ? `<p class="note" style="margin:12px 0 0">Next class: ${dLong(nx.d)}${nx.t.length ? `, ${nx.t.map(c => esc(BANK.find(x => x.code === c).name)).join(' and ')}` : ''}.</p>` : ''}</section>`; }
+function plan() {
+  const n = weekNow();
+  app.innerHTML = `<div class="top"><div><h1>Class plan</h1><p class="note" style="max-width:64ch">${OCR_PLAN.length} Tuesday classes, from ${dLong(OCR_PLAN[0].d)} to ${dLong(OCR_PLAN[OCR_PLAN.length - 1].d)}. After each class, answer the questions until you reach ${PASS}% and learn the flashcards. Your teacher will tell you if a date changes.</p></div></div>` +
+    OCR_PLAN.map((w, i) => { const done = w.t.filter(c => { const s = topicScore(BANK.find(x => x.code === c)); return s.max >= s.total / 2 && s.got / s.max >= PASS / 100; }).length;
+      return `<details class="card wk${i === n ? ' now' : ''}"${i === n ? ' open' : ''}><summary><span class="num" aria-hidden="true">${i + 1}</span><span><b>${dLong(w.d)}${i === n ? ' (this week)' : ''}</b><small>${w.t.length ? w.t.map(c => esc(BANK.find(x => x.code === c).name)).join(', ') : esc(w.f)}</small></span>${w.t.length ? `<span class="pill st ${done === w.t.length ? 'g' : ''}">${done} of ${w.t.length} topic${w.t.length === 1 ? '' : 's'} ready</span>` : ''}</summary><div class="body">${w.f && w.t.length ? `<p style="margin:0 0 10px">Also in class: ${w.f}.</p>` : ''}<h3>To do after class</h3>${weekTodo(w)}</div></details>`; }).join('') +
+    `<p class="note">A topic is ready when you have tried at least half of its marks and scored ${PASS}% or more.</p>`;
+}
+
 
 let BANK = [], MOCKS = [];
 let tick = null;
@@ -444,14 +626,15 @@ function home() {
   const demoPool = BANK.flatMap(t => t.mcq.slice(0, 3).map(q => ({t, q}))), demo = demoPool[Math.floor(Math.random() * demoPool.length)];
   let h = '';
   if (returning) {
-    h += `<section class="hero hero-back"><div><h1>Welcome back${S.reportName ? ', ' + esc(S.reportName.split(' ')[0]) : ''}.</h1><p>Pick up where you left off, or start something from the list below.</p></div></section>` + dashHTML();
+    h += `<section class="hero-band back"><section class="hero hero-back"><div><p class="kicker">OCR Gateway Science A, Higher tier</p><h1>Welcome back${S.reportName ? ', ' + esc(S.reportName.split(' ')[0]) : ''}.</h1><p>Pick up where you left off, or start something from the list below.</p></div></section><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 240 10 480 10 720 40 S 1200 80 1440 30 V80 H0Z"/></svg></section>` + signinCard() + weekCard() + dashHTML();
   } else {
-    h += `<section class="hero"><div class="hero-copy"><h1>Revise smarter for GCSE Biology, Chemistry and Physics.</h1>
+    h += `<section class="hero-band"><section class="hero"><div class="hero-copy"><p class="kicker">OCR Gateway Science A, Higher tier</p><h1>Revise smarter for GCSE science.</h1>
       <p>Topic questions that tell you why each answer is right or wrong, flashcards that come back before you forget, and full mock papers with marking. Built for OCR Gateway Science, Higher tier.</p>
-      <div class="row hero-cta"><a class="btn big" href="#practice">Try a quick quiz</a><a class="btn alt big" href="#guide">How it works</a></div>
-      <p class="hero-facts"><span><b>${qs}</b> topic questions</span><span><b>${MOCKS.length}</b> mock papers</span><span><b>${nCards}</b> flashcards</span></p></div>
+      <div class="row hero-cta">${CODE ? '<a class="btn big" href="#plan">See this week</a>' : '<a class="btn big" href="#signin">Sign in with your code</a>'}<a class="btn alt big" href="#practice">Try a quick quiz</a></div>
+      <p class="hero-facts"><span><b>${qs}</b> topic questions</span><span><b>${MOCKS.length}</b> mock papers</span><span><b>${nCards}</b> flashcards</span></p>
+      <div class="el-row">${['Biology','Chemistry','Physics'].map(n => `<a class="el-chip" href="#home" data-sub="${n}"><b>${SUBJ[n]}</b><span>${n}</span><small>${BANK.filter(t=>t.subject===n).length} topics</small></a>`).join('')}</div></div>
       <div class="demo" style="--c:var(--${SUBJ[demo.t.subject]})"><p class="demo-tag">Try one: ${esc(demo.t.name)}</p><div class="qt">${esc(demo.q.q)}</div>
-       <div class="opts">${demo.q.opts.map(([l,o],j) => `<button class="opt" data-dj="${j}"><b>${l}</b><span>${esc(o)}</span></button>`).join('')}</div><div class="fb" id="demo-fb" aria-live="polite"></div></div></section>`;
+       <div class="opts">${demo.q.opts.map(([l,o],j) => `<button class="opt" data-dj="${j}"><b>${l}</b><span>${esc(o)}</span></button>`).join('')}</div><div class="fb" id="demo-fb" aria-live="polite"></div></div></section><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 240 10 480 10 720 40 S 1200 80 1440 30 V80 H0Z"/></svg></section>` + weekCard();
     h += `<section class="band"><h2 class="band-h">How to use it each week</h2><ol class="steps">
       <li><a href="#cards">${icon('cards')}<b>Learn the facts</b><span>Flashcards for each topic you have just been taught.</span></a></li>
       <li><a href="#home" data-jump="topics">${icon('quiz')}<b>Practise the topic</b><span>Answer its questions and get instant feedback.</span></a></li>
@@ -469,7 +652,7 @@ function home() {
   h += `<div id="topics"></div>`;
   for (const name of ['Biology','Chemistry','Physics']) {
     const c = `var(--${SUBJ[name]})`;
-    h += `<section class="subj"><h2><i style="background:${c}"></i>${name}</h2><div class="grid">` +
+    h += `<section class="subj" id="s-${name}"><h2><i style="background:${c}"></i>${name}</h2><div class="grid">` +
       BANK.filter(t=>t.subject===name).map(t => { const s = topicScore(t); const pct = s.total ? Math.round(100*s.got/s.total) : 0;
         return elTile(t, '#t-'+t.code, `${t.mcq.length + t.sq.length} questions${s.max ? `, ${s.got} of ${s.max} marks so far` : ''}`, pct, c); }).join('') +
       `</div></section>`;
@@ -482,6 +665,7 @@ function home() {
     box.querySelectorAll('.opt').forEach((x, n) => { if (n === ai) x.classList.add('ok'); else if (n === j) x.classList.add('no'); });
     $('#demo-fb').innerHTML = (j === ai ? `<p class="r">Correct.</p><p>${esc(demo.q.why[ai].replace(/^Correct\.\s*/, ''))}</p>` : `<p class="w">Not quite.</p><p>${esc(demo.q.why[j])}</p><p><b>The answer is ${demo.q.ans}.</b> ${esc(demo.q.why[ai].replace(/^Correct\.\s*/, ''))}</p>`) + `<p><a href="#t-${demo.t.code}">More ${esc(demo.t.name)} questions</a></p>`;
   });
+  app.querySelectorAll('[data-sub]').forEach(x => x.onclick = e => { e.preventDefault(); $('#s-' + x.dataset.sub).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
   const jt = app.querySelector('[data-jump=topics]'); if (jt) jt.onclick = e => { e.preventDefault(); $('#topics').scrollIntoView({behavior: 'smooth'}); };
 }
 
@@ -535,7 +719,7 @@ function topic(code) {
   app.querySelectorAll('[data-draft]').forEach(ta => ta.addEventListener('input', () => { S.drafts[ta.dataset.draft] = ta.value; save(); }));
   app.querySelectorAll('[data-self]').forEach(inp => inp.addEventListener('change', () => {
     const k = inp.dataset.self; const v = inp.value === '' ? null : Math.max(0, Math.min(+inp.max, Math.round(+inp.value)));
-    S.sq[k] = Object.assign(S.sq[k]||{}, {score:v}); if (v!=null) inp.value = v; save();
+    if (v != null && S.sq[k]?.score == null) did('w'); S.sq[k] = Object.assign(S.sq[k]||{}, {score:v}); if (v!=null) inp.value = v; save();
   }));
   app.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => showScheme(t, b.dataset.show)));
   app.querySelectorAll('[data-mark]').forEach(b => b.addEventListener('click', () => aiMark(t, b.dataset.mark, b)));
@@ -556,7 +740,7 @@ function showMcq(t, i, j, record) {
   const ai = 'ABCD'.indexOf(q.ans); const ok = j === ai;
   if (t.mock && !S.checked[t.code]) {
     card.querySelectorAll('.opt').forEach((b,n) => b.classList.toggle('sel', n===j));
-    if (record) { S.mcq[k] = {pick:j, ok}; if (!ok && S.cleared) delete S.cleared[k]; if (!ok && S.cleared) delete S.cleared[k]; save(); }
+    if (record) { if (!S.mcq[k]) did('q', ok); S.mcq[k] = {pick:j, ok}; if (!ok && S.cleared) delete S.cleared[k]; save(); }
     return;
   }
   card.dataset.done = '1';
@@ -565,7 +749,7 @@ function showMcq(t, i, j, record) {
              : `<p class="w">Not quite: you chose ${q.opts[j][0]}.</p><p>${esc(q.why[j])}</p><p><b>The answer is ${q.ans}.</b> ${esc(q.why[ai].replace(/^Correct\.\s*/,''))}</p>`;
   f += `<details><summary>Why each option is right or wrong</summary>${q.opts.map(([l,o],n)=>`<p><b>${l}</b> ${esc(o)}: ${esc(q.why[n])}</p>`).join('')}</details>`;
   card.querySelector('.fb').innerHTML = f;
-  if (record) { S.mcq[k] = {pick:j, ok}; if (!ok && S.cleared) delete S.cleared[k]; save(); }
+  if (record) { did('q', ok); S.mcq[k] = {pick:j, ok}; if (!ok && S.cleared) delete S.cleared[k]; save(); }
 }
 
 function schemeHTML(q) {
@@ -609,7 +793,7 @@ Reply as JSON only: {"score": integer, "max": ${q.marks}, "earned": [short strin
       (r.missing?.length ? `<p><b>What was missing</b></p><ul>${r.missing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '') +
       (r.tip ? `<p><b>Next time:</b> ${esc(r.tip)}</p>` : '') + `<p class="note">AI marking is a guide. Check it against the mark scheme.</p>`;
     out.style.whiteSpace = 'normal';
-    S.sq[k] = Object.assign(S.sq[k]||{}, {score, ai:true}); save();
+    if (S.sq[k]?.score == null) did('w'); S.sq[k] = Object.assign(S.sq[k]||{}, {score, ai:true}); save();
     const inp = card.querySelector('[data-self]'); inp.value = score;
     if (t.mock) mockSum(t);
   } catch(e) {
@@ -629,8 +813,8 @@ function mocks() {
   const grid = ms => `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${ms.map(card).join('')}</div>`;
   h += `<h2 class="sec">Set A</h2>` + grid(MOCKS.filter(m => !m.code.endsWith('B')));
   if (MOCKS.some(m => m.code.endsWith('B'))) h += `<h2 class="sec">Set B</h2><p class="note">A second set with new questions. Try it after Set A, or use it as a final mock.</p>` + grid(MOCKS.filter(m => m.code.endsWith('B')));
-  h += `<div class="top" style="margin-top:28px"><div><h2 style="font-family:var(--fh);margin:0 0 6px">Print or use offline</h2><p class="note" style="max-width:64ch">Print a paper for a timed sit at a desk, then mark it with the mark schemes. The offline copy is the whole site in one file: it works without internet, except AI marking and the links to real papers.</p></div></div>
-  <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn" href="${fileUrl('Mock papers mark schemes.pdf')}" target="_blank" rel="noopener" download>Mark schemes for all twelve papers (PDF) ↓</a><a class="btn alt" href="${fileUrl('Science practice room (offline).html')}" download>Offline copy of this site ↓</a></div>`;
+  h += `<div class="top" style="margin-top:28px"><div><h2 style="font-family:var(--fh);margin:0 0 6px">Print a paper</h2><p class="note" style="max-width:64ch">Print a paper for a timed sit at a desk, then mark it with the mark schemes.</p></div></div>
+  <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn" href="${fileUrl('Mock papers mark schemes.pdf')}" target="_blank" rel="noopener" download>Mark schemes for all twelve papers (PDF) ↓</a></div>`;
   app.innerHTML = h;
 }
 function mockScore(t) {
@@ -907,9 +1091,9 @@ function buildClass() {
   try {
     DB = sb ? SPR.db : null;
     CAN_EDIT = await SPR.isTeacher();
-    UID = SPR.deviceId();
-    if (CAN_EDIT) { const nv = document.querySelector('nav'); if (nv && !$('#n-students')) { const a = document.createElement('a'); a.href = '#students'; a.id = 'n-students'; a.textContent = 'Students'; nv.appendChild(a); } }
+    if (CAN_EDIT) { const nv = document.querySelector('nav'); if (nv && !$('#n-students')) { const a = document.createElement('a'); a.href = '#students'; a.id = 'n-students'; a.textContent = 'Students'; nv.appendChild(a); drawMe(); } }
     if (CAN_EDIT) ASSETS = SPR.assets;
+    if (/^#(students|student-|teacher)/.test(location.hash)) route();
   } catch (e) { DB = null; }
   if (!DB) { classState = 'off'; if (location.hash === '#class') route(); return; }
   const timer = setTimeout(() => { if (classState === 'loading') { classState = 'slow'; refreshClass(); } }, 10000);
@@ -1078,7 +1262,7 @@ function deck(code) {
     const it = queue.shift(), st = deckState(it.c), cur = st.srs[it.i];
     if (ok) { const b = Math.min((cur ? cur.b : 0) + 1, GAPS.length); st.srs[it.i] = {b, d: addDays(GAPS[b - 1])}; if (!st.known.includes(it.i)) st.known.push(it.i); }
     else { st.srs[it.i] = {b: 0, d: today()}; st.known = st.known.filter(x => x !== it.i); queue.splice(Math.min(queue.length, 3), 0, it); }
-    save(); flipped = false; draw(); const f = $('#fc'); if (f) f.focus();
+    did('c'); save(); flipped = false; draw(); const f = $('#fc'); if (f) f.focus();
   };
   document.onkeydown = e => {
     if (!location.hash.startsWith('#f-') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
@@ -1177,7 +1361,7 @@ function runQuiz(qs) {
       app.querySelectorAll('.opt').forEach((x, m) => { if (m === ai) x.classList.add('ok'); else if (m === j) x.classList.add('no'); });
       $('#pr .fb').innerHTML = ok ? `<p class="r">Correct.</p><p>${esc(q.why[ai].replace(/^Correct\.\s*/, ''))}</p>` : `<p class="w">Not quite.</p><p>${esc(q.why[j])}</p><p><b>The answer is ${q.ans}.</b> ${esc(q.why[ai].replace(/^Correct\.\s*/, ''))}</p>`;
       if (ok) right++; else wrong.push(qs[n]);
-      S.mcq[k] = {pick: j, ok}; if (!ok && S.cleared) delete S.cleared[k]; save();
+      did('q', ok); S.mcq[k] = {pick: j, ok}; if (!ok && S.cleared) delete S.cleared[k]; save();
       const nx = $('#qz-next'); nx.hidden = false; nx.focus(); nx.onclick = () => { n++; show(); };
     });
   };
@@ -1198,7 +1382,7 @@ function eqRound() {
     if (n >= qs.length) { $('#pr').innerHTML = `<div class="card"><h2 style="font-size:24px;margin:0">${right} / 10</h2><p>${right >= 8 ? 'Excellent: you know your equations.' : 'Look at the equations you missed, then try another round.'}</p><div class="row"><button class="btn" id="eq-again">Another round</button><button class="btn alt" id="eq-back">Back</button></div></div>`; $('#eq-again').onclick = eqRound; $('#eq-back').onclick = eqSetup; markDay(); return; }
     const {e, kind} = qs[n];
     const head = `<div class="note" style="margin:6px 0">Question ${n + 1} of 10 · ${right} correct so far</div><div class="bar" style="margin:0 0 12px"><i style="width:${n*10}%"></i></div>`;
-    const done = ok => { n++; if (ok) right++; st.done++; if (ok) st.right++; save(); const b = $('#eq-next'); b.hidden = false; b.focus(); b.onclick = next; };
+    const done = ok => { n++; if (ok) right++; st.done++; if (ok) st.right++; did('q', ok); save(); const b = $('#eq-next'); b.hidden = false; b.focus(); b.onclick = next; };
     if (kind === 'recall') {
       const others = EQS.filter(x => x !== e).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.eq);
       const opts = [e.eq, ...others].sort(() => Math.random() - 0.5);
@@ -1391,7 +1575,7 @@ function calcRound(sub, types) {
       const raw = $('#cl-ans').value.replace(/,/g, '').replace(/[×x]\s*10\^?/i, 'e').replace(/^×/, '').trim(); if (!raw) return;
       const x = parseFloat(raw), tol = q.tol ?? 0.02, ok = isFinite(x) && Math.abs(x - q.ans) <= Math.abs(q.ans) * tol + 1e-9;
       $('#cl-check').disabled = true;
-      st[ty.id] = st[ty.id] || {n: 0, r: 0}; st[ty.id].n++; if (ok) { st[ty.id].r++; right++; } else { S.calcWrong = [{sub, id: ty.id, name: ty.name, text: q.text, work: q.work}, ...(S.calcWrong || [])].slice(0, 40); } save();
+      st[ty.id] = st[ty.id] || {n: 0, r: 0}; st[ty.id].n++; did('q', ok); if (ok) { st[ty.id].r++; right++; } else { S.calcWrong = [{sub, id: ty.id, name: ty.name, text: q.text, work: q.work}, ...(S.calcWrong || [])].slice(0, 40); } save();
       $('#pr .fb').innerHTML = `<p class="${ok ? 'r' : 'w'}">${ok ? 'Correct.' : 'Not quite.'}</p><p>${esc(q.work)}</p>`;
       n++; const b = $('#cl-next'); b.hidden = false; b.focus(); b.onclick = next;
     };
@@ -1437,7 +1621,7 @@ function mistakes() {
     const item = m.mcq.find(x => x.k === card.dataset.mk), q = item.q, j = +b.dataset.j, ai = 'ABCD'.indexOf(q.ans), ok = j === ai;
     card.querySelectorAll('.opt').forEach((x, n) => { if (n === ai) x.classList.add('ok'); else if (n === j) x.classList.add('no'); });
     card.querySelector('.fb').innerHTML = ok ? `<p class="r">Correct. This question leaves your notebook.</p><p>${esc(q.why[ai].replace(/^Correct\.\s*/, ''))}</p>` : `<p class="w">Not yet.</p><p>${esc(q.why[j])}</p><p><b>The answer is ${q.ans}.</b> ${esc(q.why[ai].replace(/^Correct\.\s*/, ''))} It stays in your notebook so you can try again later.</p>`;
-    if (ok) { S.cleared[item.k] = true; save(); }
+    did('q', ok); if (ok) S.cleared[item.k] = true; save();
   }));
   app.querySelectorAll('[data-again]').forEach(b => b.onclick = () => { const c = m.calc[+b.dataset.again]; const ty = (CALC[c.sub] || []).find(x => x.id === c.id); PRAC = 'calc'; S.calcSub = c.sub; location.hash = '#practice'; setTimeout(() => { if (ty) calcRound(c.sub, [ty]); }, 0); });
   app.querySelectorAll('[data-cdel]').forEach(b => b.onclick = () => { S.calcWrong.splice(+b.dataset.cdel, 1); save(); mistakes(); });
@@ -1474,6 +1658,7 @@ function guide() {
   <h2 class="sec">Each part of the site</h2>
   <dl class="glist">
    <dt><a href="#home">Topics</a></dt><dd>Questions for every topic. Multiple choice tells you at once if you are right and why. Written answers can be marked by AI or with the mark scheme. Each topic ends with two 6-mark questions.</dd>
+   <dt><a href="#plan">Class plan</a></dt><dd>What each Tuesday class covers, with the questions, flashcards and past paper to do that week.</dd>
    <dt><a href="#cards">Flashcards</a></dt><dd>Key facts and equations for each topic. Say the answer out loud, flip the card, and mark it honestly. Cards you know drop out until you have learnt the rest.</dd>
    <dt><a href="#practice">Practice</a></dt><dd>Quick quizzes from any topics, the Physics equations drill, calculation practice with new numbers every time, and a guide to command words.</dd>
    <dt><a href="#mistakes">Mistakes notebook</a></dt><dd>Every question you get wrong goes here. Answer them again until they are all gone.</dd>
@@ -1481,7 +1666,7 @@ function guide() {
    <dt><a href="#mocks">Mock papers</a></dt><dd>Twelve full 90-mark papers with a timer. Sit them in one go, like the real exam, then mark them.</dd>
    <dt><a href="#study">Side by side</a></dt><dd>Open a real past paper and its mark scheme. The paper shows on the left and your answers go on the right, with AI marking.</dd>
    <dt><a href="#class">Class questions</a></dt><dd>Extra questions your teacher adds for you.</dd>
-   <dt><a href="#progress">My progress</a></dt><dd>Your scores for every topic and paper. Copy your progress report and send it to your teacher each week.</dd>
+   <dt><a href="#progress">My progress</a></dt><dd>Your scores for every topic and paper. Send your report to your teacher from here each week.</dd>
   </dl>
   <h2 class="sec">A weekly routine</h2>
   <table class="routine"><tr><th>When</th><th>What to do</th><th>Time</th></tr>
@@ -1489,80 +1674,109 @@ function guide() {
    <tr><td>Two other days</td><td>A 20-question quick quiz from all the topics so far, then clear your mistakes notebook.</td><td>30 min</td></tr>
    <tr><td>One day</td><td>A round of calculations or the Physics equations drill, plus one practical activity page.</td><td>30 min</td></tr>
    <tr><td>Every two weeks</td><td>One full paper with the timer: a mock paper or a real past paper on the Side by side page.</td><td>1 h 45 min</td></tr>
-   <tr><td>End of the week</td><td>Copy your progress report from My progress and send it to your teacher.</td><td>2 min</td></tr>
+   <tr><td>End of the week</td><td>Open My progress, write what was hard this week, and press Send report.</td><td>2 min</td></tr>
   </table>
   <h2 class="sec">Tips that make the biggest difference</h2>
   <ul class="tips"><li>Write your answer before you look at the mark scheme. Reading answers is not the same as practising.</li><li>Little and often beats long sessions. A study streak of a few days in a row builds memory.</li><li>Your mistakes are the most useful questions. Go back to them until you get them right.</li><li>For 6-mark questions, plan first, answer every part, and use scientific words.</li><li>In calculations, write the equation, show your working, and give the unit.</li></ul>
   </article>`;
 }
 
-// ---- progress inbox: students send their progress; only the teacher can read it ----
-let UID = null;
+// ---- reports: the student sends one a week; the teacher also sees live scores for every student with a code ----
 function reportStats() {
-  const mAll = Object.values(S.mcq), topics = {}, mocks = {};
-  BANK.forEach(t => { const s = topicScore(t); if (s.max) topics[t.code] = Math.round(100 * s.got / s.max); });
+  const mAll = Object.values(S.mcq), topics = {}, mocks = {}, d0 = Date.now(), last = {};
+  BANK.forEach(t => { const s = topicScore(t); if (s.max) topics[t.code] = [Math.round(100 * s.got / s.max), s.max, s.total]; });
   MOCKS.forEach(m => { const s = mockScore(m); if (s.any) mocks[m.code] = s.total; });
-  return {streak: streak(), mcqOk: mAll.filter(x => x.ok).length, mcqAll: mAll.length,
-    cards: Object.values(S.cards || {}).reduce((a, v) => a + (v.known || []).length, 0),
-    mistakes: mistakeCount(), topics, mocks, weak: weakTopics().map(w => w.t.code)};
+  for (let i = 0; i < 28; i++) { const d = new Date(d0 - i * 864e5).toISOString().slice(0, 10); if (S.log?.[d] || (S.days || []).includes(d)) last[d] = S.log?.[d] || {q: 0, r: 0, w: 0, c: 0}; }
+  return {streak: streak(), mcqOk: mAll.filter(x => x.ok).length, mcqAll: mAll.length, written: Object.values(S.sq).filter(x => x.score != null).length,
+    cards: Object.values(S.cards || {}).reduce((a, v) => a + (v.known || []).length, 0), mistakes: mistakeCount(), topics, mocks, last,
+    papers: S.papers.filter(x => x.total != null).slice(-40).map(x => [x.subject, x.series, x.paper, x.total]), weak: weakTopics().map(w => w.t.code), exam: S.examDate || null};
 }
-async function sendReport(btn, msg) {
-  const name = (S.reportName || '').trim();
-  if (!name) { msg.textContent = 'Type your name first.'; $('#rp-name').focus(); return; }
-  if (!DB || !UID) { msg.textContent = 'Sending needs an internet connection. Use Copy report instead.'; return; }
-  btn.disabled = true; msg.textContent = 'Sending…';
-  try {
-    await DB.doc('reports/' + UID).set({name: name.slice(0, 60), sent: Date.now(), text: reportText().slice(0, 4000), stats: reportStats()});
-    S.lastSent = Date.now(); save(); msg.textContent = 'Sent. Your teacher can see it now.';
-  } catch (e) {
-    msg.textContent = e && e.code === 'invalid_argument' ? 'Your report could not be sent. Use Copy report for now.' : 'Could not send just now. Try again, or use Copy report.';
-  } finally { btn.disabled = false; }
+const outbox = v => { try { if (v === undefined) return JSON.parse(localStorage.getItem('spr-outbox')); if (v) localStorage.setItem('spr-outbox', JSON.stringify(v)); else localStorage.removeItem('spr-outbox'); } catch (e) {} return null; };
+let sendingNow = false;
+async function sendWaiting() {
+  const o = outbox(); if (!o || !CODE || sendingNow) return !o; sendingNow = true;
+  try { await rpc('spr_send_report', {p_code: CODE, p_note: o.note, p_text: o.text, p_stats: o.stats}); outbox(null);
+    const day = today(); SENT = [{day, sent: new Date().toISOString(), note: o.note, read: false}, ...SENT.filter(x => x.day !== day)]; keepSy(); S.repNote = ''; save(); return true;
+  } catch (e) { return false; } finally { sendingNow = false; if (location.hash === '#progress' && !document.querySelector('#rp-note:focus')) { const l = $('#rp-list'); if (l) l.innerHTML = sentList(); } }
 }
-let REPORTS = null, repUnsub = null;
-const ago = t => { const m = Math.round((Date.now() - t) / 60000); if (m < 60) return m <= 1 ? 'just now' : `${m} minutes ago`; const h = Math.round(m / 60); if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`; const d = Math.round(h / 24); return `${d} day${d === 1 ? '' : 's'} ago`; };
-function students() {
-  if (!CAN_EDIT || !DB) { app.innerHTML = `<div class="top"><div><h1>Students</h1></div></div><p class="card">Only your teacher can see this page.</p>`; return; }
-  if (!repUnsub) {
-    const timer = setTimeout(() => { if (REPORTS === null && location.hash === '#students') { REPORTS = 'slow'; students(); } }, 10000);
-    repUnsub = DB.collection('reports').onSnapshot(snap => { clearTimeout(timer); REPORTS = snap.docs.map(d => Object.assign({id: d.id}, d.data())).sort((a, b) => (b.sent || 0) - (a.sent || 0)); if (location.hash === '#students') students(); }, () => { clearTimeout(timer); REPORTS = 'error'; if (location.hash === '#students') students(); });
-  }
-  let h = `<div class="top"><div><h1>Students</h1><p class="note" style="max-width:66ch">Progress your students have sent from their My progress page. Only you can see this. To send, each student needs Contributor access: set it in the Share menu.</p></div></div>`;
-  if (REPORTS === null) h += '<p class="note">Loading…</p>';
-  else if (REPORTS === 'slow') h += '<p class="card">The reports could not be reached yet. Check your connection.</p>';
-  else if (REPORTS === 'error') h += '<p class="card">The reports could not be loaded. Try again later.</p>';
-  else if (!REPORTS.length) h += '<div class="card"><b>No reports yet.</b><p class="note">When a student presses Send to my teacher on their My progress page, their latest progress appears here.</p></div>';
-  else {
-    h += `<div class="scroll" tabindex="0" role="region" aria-label="Student reports table"><table class="sttab"><tr><th>Student</th><th>Sent</th><th>Streak</th><th>Multiple choice</th><th>Flashcards</th><th>Mistakes to fix</th><th>Working on</th></tr>` + REPORTS.map(r => { const s = r.stats || {};
-      return `<tr><td><b>${esc(String(r.name || 'Unnamed'))}</b></td><td>${r.sent ? ago(+r.sent) : '—'}</td><td>${+s.streak || 0} day${+s.streak === 1 ? '' : 's'}</td><td>${s.mcqAll ? `${Math.round(100 * (+s.mcqOk || 0) / +s.mcqAll)}% of ${+s.mcqAll}` : '—'}</td><td>${+s.cards || 0}</td><td>${+s.mistakes || 0}</td><td>${(Array.isArray(s.weak) ? s.weak : []).map(c => esc(String(c))).join(', ') || '—'}</td></tr>`; }).join('') + `</table></div>`;
-    h += REPORTS.map(r => `<details class="card rep"><summary>${esc(String(r.name || 'Unnamed'))}: full report</summary><pre>${esc(String(r.text || ''))}</pre><div class="row"><button class="btn alt" data-rdel="${esc(r.id)}">Delete this report</button></div></details>`).join('');
-  }
-  app.innerHTML = h;
-  app.querySelectorAll('[data-rdel]').forEach(b => b.onclick = async () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; return; } b.disabled = true; try { await DB.doc('reports/' + b.dataset.rdel).delete(); } catch (e) { b.textContent = 'Could not delete'; } });
+const sentAt = t => new Date(t).toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+const sentList = () => (outbox() ? '<p class="card">One report is waiting for internet. It sends by itself when you are back online.</p>' : '') + (SENT.length ? `<h3 style="font-size:17px;margin:20px 0 8px">Reports you sent</h3><ul class="todo">${SENT.map(x => `<li style="background:var(--surface)"><span>${sentAt(x.sent)}${x.note ? `<br><span class="note">${esc(x.note)}</span>` : ''}</span><span class="pill ${x.read ? 'g' : ''}">${x.read ? 'Read by your teacher' : 'Sent'}</span></li>`).join('')}</ul>` : '');
+const preview = () => `<details><summary>See the scores in your report</summary><textarea id="rp-text" readonly style="min-height:170px" aria-label="Scores in your report">${esc(reportText())}</textarea></details>`;
+function reportForm() {
+  let h = `<h2 class="sec" id="report">Send your report to your teacher</h2>`;
+  if (!CODE) return h + `<div class="card"><p style="margin-top:0">Sign in with your code first, so your teacher knows the report is yours. Your scores on this device are kept.</p>${preview()}<div class="row"><a class="btn" href="#signin">Sign in with your code</a><button class="btn alt" id="rp-copy">Copy report instead</button><span class="note" id="rp-msg" role="status"></span></div></div>`;
+  return h + `<div class="card"><p style="margin-top:0">Send this once a week, before your class. Your scores are added for you.</p><label for="rp-note">What went well, and what is still hard?</label><textarea id="rp-note" maxlength="1500" style="min-height:110px" placeholder="For example: I finished B2. I still mix up osmosis and active transport.">${esc(S.repNote || '')}</textarea>${preview()}
+    <div class="row"><button class="btn" id="rp-send">Send report</button><button class="btn alt" id="rp-copy">Copy report</button><span class="note" id="rp-msg" role="status"></span></div></div><div id="rp-list">${sentList()}</div>`;
+}
+function wireReport() {
+  const msg = t => { const m = $('#rp-msg'); if (m) m.textContent = t; }, note = $('#rp-note');
+  if (note) note.oninput = () => { S.repNote = note.value; keep(); };
+  if ($('#rp-send')) $('#rp-send').onclick = async e => { const b = e.target; b.disabled = true; msg('Sending…');
+    outbox({note: note.value.trim(), text: reportText().slice(0, 4000), stats: reportStats()});
+    const ok = await sendWaiting(); b.disabled = false; if (ok) { if (note.isConnected) note.value = ''; } const l = $('#rp-list'); if (l) l.innerHTML = sentList();
+    msg(ok ? 'Sent. Your teacher can read it now.' : 'No connection. Your report is saved and will send by itself.'); };
+  $('#rp-copy').onclick = async () => { const t = reportText() + (note && note.value.trim() ? '\n\n' + note.value.trim() : ''); try { await navigator.clipboard.writeText(t); msg('Copied. Paste it into a message to your teacher.'); } catch (e) { const ta = $('#rp-text'); ta.closest('details').open = true; ta.focus(); ta.select(); msg('Press and hold, then tap Copy.'); } };
 }
 
-// ---- teacher sign-in (stand-alone version) ----
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); if (m < 60) return m <= 1 ? 'just now' : `${m} minutes ago`; const h = Math.round(m / 60); if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`; const d = Math.round(h / 24); return `${d} day${d === 1 ? '' : 's'} ago`; };
+const guard = () => { if (CAN_EDIT) return true; app.innerHTML = `<div class="top"><div><h1>Students</h1></div></div><div class="card"><p style="margin-top:0">Only the teacher can see this page.</p><a class="btn" href="#teacher">Teacher sign-in</a></div>`; return false; };
+const T_COLS = 'id,name,active,rev,stats,seen_at,saved_at';
+const sum7 = (st, from = 0) => { let q = 0, r = 0, w = 0, c = 0, days = 0; for (let i = from; i < from + 7; i++) { const x = (st.last || {})[new Date(Date.now() - i * 864e5).toISOString().slice(0, 10)]; if (x) { days++; q += +x.q || 0; r += +x.r || 0; w += +x.w || 0; c += +x.c || 0; } } return {q, r, w, c, days}; };
+async function fromDb(q) { const {data, error} = await q; if (error) throw error; return data; }
+const loadFail = (e, again) => { app.innerHTML = `<div class="top"><div><h1>Students</h1></div></div><div class="card"><p style="margin-top:0">This page could not load. Check your internet, or <a href="#teacher">sign in again</a>.</p><button class="btn" id="again">Try again</button></div>`; $('#again').onclick = again; };
+async function students() {
+  if (!guard()) return; app.innerHTML = '<p style="padding:40px 0">Loading…</p>';
+  let L, R; try { [L, R] = await Promise.all([fromDb(sb.from('spr_students').select(T_COLS).order('name')), fromDb(sb.from('spr_reports').select('student_id,day,sent_at,read_at').order('sent_at', {ascending: false}).limit(500))]); } catch (e) { return loadFail(e, students); }
+  if (location.hash !== '#students') return;
+  app.innerHTML = `<div class="top"><div><h1>Students</h1><p class="note" style="max-width:64ch">Open a student to see their scores, class work and reports. Scores arrive by themselves while they practise.</p></div></div>` +
+    (L.length ? L.map(s => { const a = sum7(s.stats), rs = R.filter(r => r.student_id === s.id), nw = rs.some(r => !r.read_at); return `<button class="strow" data-st="${s.id}"><span><b>${esc(s.name)}</b><span class="note">${s.seen_at ? `Last here ${ago(Date.parse(s.seen_at))}. ` : 'Has not signed in yet. '}${a.q} questions this week${a.q ? `, ${Math.round(100 * a.r / a.q)}% right` : ''}.</span></span><span class="row" style="margin:0;gap:6px">${s.active ? '' : '<span class="pill r">Paused</span>'}<span class="pill ${nw ? 'y' : rs.length ? 'g' : ''}">${nw ? 'New report' : rs.length ? 'Last report ' + dShort(rs[0].day) : 'No reports yet'}</span></span></button>`; }).join('') : '<div class="card"><b>No students yet.</b><p class="note">Add your student below. You get a code to send them.</p></div>') +
+    `<form class="card" id="st-add" style="max-width:34em"><h2 style="font-size:20px">Add a student</h2><label for="st-name">Student's name</label><input type="text" id="st-name" maxlength="60" style="width:100%" autocomplete="off" required><div class="row"><button class="btn">Add and get a code</button></div><div id="st-out" role="status"></div></form>`;
+  app.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { location.hash = '#student-' + b.dataset.st; });
+  $('#st-add').onsubmit = async e => { e.preventDefault(); const n = $('#st-name').value.trim(), b = $('#st-add button'); if (!n) return; b.disabled = true;
+    try { showCode($('#st-out'), n, await rpc('spr_new_code', {p_name: n})); $('#st-name').value = ''; } catch (x) { $('#st-out').textContent = 'The student could not be added. Check your internet and try again.'; } b.disabled = false; };
+}
+function showCode(el, name, c) {
+  const m = `Hi ${name}, this is your GCSE science practice site: ${location.origin + location.pathname}\nYour code: ${c}\nOpen the site, tap Sign in and type the code. Do the questions for each class, then send me your report from My progress every week.`;
+  el.innerHTML = `<p style="margin-bottom:0">Code for ${esc(name)}:</p><p class="code">${esc(c)}</p><p class="note">Copy it now. It is not shown again, but you can always make a new one.</p><button type="button" class="btn" id="st-cp">Copy message for WhatsApp</button>`;
+  $('#st-cp').onclick = async () => { try { await navigator.clipboard.writeText(m); $('#st-cp').textContent = 'Copied'; } catch (e) { $('#st-cp').insertAdjacentHTML('afterend', `<textarea readonly aria-label="Message">${esc(m)}</textarea>`); } };
+}
+async function student(id) {
+  if (!guard()) return; app.innerHTML = '<p style="padding:40px 0">Loading…</p>';
+  let s, R; try { [[s], R] = await Promise.all([fromDb(sb.from('spr_students').select(T_COLS).eq('id', id)), fromDb(sb.from('spr_reports').select('*').eq('student_id', id).order('day', {ascending: false}).limit(40))]); } catch (e) { return loadFail(e, () => student(id)); }
+  if (location.hash !== '#student-' + id) return; if (!s) { location.hash = '#students'; return; }
+  const st = s.stats || {}, tp = st.topics || {}, a = sum7(st), b = sum7(st, 7), wk = weekNow(), name = c => BANK.find(x => x.code === c)?.name || c;
+  const start = Date.parse(today()) - 27 * 864e5, off = (new Date(start).getUTCDay() + 6) % 7;
+  const need = OCR_PLAN.slice(0, wk + 1).flatMap(w => w.t).filter(c => !tp[c] || tp[c][0] < PASS || tp[c][1] < tp[c][2] / 2);
+  const msg = () => [`${s.name}: GCSE science update, ${dLong(today())}`, `This week: ${a.q} questions${a.q ? ` (${Math.round(100 * a.r / a.q)}% right)` : ''}, ${a.w} written answers, ${a.c} flashcards, on ${a.days} day${a.days === 1 ? '' : 's'}.`, `Class ${wk + 1} topics: ${OCR_PLAN[wk].t.map(c => `${name(c)} ${tp[c] ? tp[c][0] + '%' : 'not started'}`).join(', ') || OCR_PLAN[wk].f}.`, need.length ? `To work on: ${need.map(name).join(', ')}.` : 'All class topics so far are at 70% or more.', ...((st.papers || []).length ? [`Past papers: ${st.papers.slice(-4).map(p => `${p[0]} Paper ${p[2]} ${p[1]} ${p[3]}/90`).join(', ')}.`] : [])].join('\n');
+  app.innerHTML = `<div class="top"><div><a class="crumb" href="#students">← All students</a><h1 data-ico="1">${esc(s.name)}</h1><p class="note">${s.seen_at ? `Last here ${ago(Date.parse(s.seen_at))}.` : 'Has not signed in yet.'}${s.saved_at ? ` Scores last saved ${ago(Date.parse(s.saved_at))}.` : ''}</p></div><button class="btn alt" id="sm-cp">Copy a summary for the parent</button></div>
+   <div class="stat"><div><b>${a.q}</b>questions this week${b.q ? ` (${b.q} the week before)` : ''}</div><div><b>${a.q ? Math.round(100 * a.r / a.q) + '%' : '—'}</b>right this week</div><div><b>${a.days} of 7</b>days studied</div><div><b>${+st.mistakes || 0}</b>mistakes to fix</div></div>
+   <h2 class="sec">Reports</h2>${R.length ? R.map((r, i) => { const p = R[i + 1]?.stats?.topics || {}, now = r.stats?.topics || {}, up = Object.keys(now).filter(c => !p[c] || p[c][0] !== now[c][0]); return `<details class="card rep"${i === 0 ? ' open' : ''}><summary>${sentAt(r.sent_at)}${r.read_at ? '' : ' <span class="pill y">New</span>'}</summary><p class="rep-note">${r.note ? esc(r.note) : 'No message with this report.'}</p>${up.length ? `<p class="note" style="margin:0">${R[i + 1] ? 'Changed since the report before' : 'Topics practised'}: ${up.map(c => `${esc(c)} ${p[c] ? `${+p[c][0]}% to ` : ''}${+now[c][0]}%`).join(', ')}</p>` : ''}<details><summary>Full scores</summary><pre>${esc(r.text)}</pre></details></details>`; }).join('') : '<p class="card">No reports yet. Your student sends one from My progress. The scores below still arrive by themselves.</p>'}
+   <h2 class="sec">Class work so far</h2><div class="scroll" tabindex="0" role="region" aria-label="Class work"><table class="sttab"><tr><th>Class</th><th>Topics</th><th>Past paper</th></tr>${OCR_PLAN.slice(0, wk + 1).map((w, i) => { const pp = w.p && (st.papers || []).filter(x => x[0] === w.p[0] && x[1] === w.p[2] && x[2] === w.p[1]).map(x => x[3]); return `<tr><td>${i + 1}. ${dShort(w.d)}</td><td>${w.t.map(c => `${esc(name(c))} <span class="pill ${tp[c] ? tcls(...tp[c]) : ''}">${tp[c] ? `${+tp[c][0]}%, ${+tp[c][1]} of ${+tp[c][2]} marks tried` : 'not started'}</span>`).join('<br>') || esc(w.f)}</td><td>${w.p ? `${w.p[0]} P${w.p[1]}, ${w.p[2]}: ${pp.length ? Math.max(...pp) + '/90' : 'not done'}` : '—'}</td></tr>`; }).reverse().join('')}</table></div>
+   <h2 class="sec">Last 4 weeks</h2><p class="note">The number is how many questions were answered that day. Green days had some study.</p><div class="cal">${'<span></span>'.repeat(off)}${[...Array(28)].map((_, i) => { const d = new Date(start + i * 864e5).toISOString().slice(0, 10), x = (st.last || {})[d]; return `<div class="${x ? 'on' : ''}">${+d.slice(8)}/${+d.slice(5, 7)}<b>${x ? +x.q : '–'}</b></div>`; }).join('')}</div>
+   ${['Biology', 'Chemistry', 'Physics'].map(n => `<h2 class="sec">${n}</h2><div class="prog">${BANK.filter(t => t.subject === n).map(t => { const x = tp[t.code]; return `<div class="l" style="--c:var(--${SUBJ[n]})"><span>${esc(t.name)}</span><div class="bar" style="margin:0"><i style="width:${x ? +x[0] : 0}%"></i></div><span>${x ? +x[0] + '%' : '—'}</span></div>`; }).join('')}</div>`).join('')}
+   ${(st.papers || []).length || Object.keys(st.mocks || {}).length ? `<h2 class="sec">Papers</h2><ul class="todo">${(st.papers || []).slice().reverse().map(p => `<li style="background:var(--surface)"><span>${esc(p[0])} Paper ${+p[2]}, ${esc(p[1])} (real paper)</span><b>${+p[3]}/90</b></li>`).join('')}${Object.entries(st.mocks || {}).map(([c, v]) => `<li style="background:var(--surface)"><span>${esc(MOCKS.find(m => m.code === c)?.name || c)} (site mock)</span><b>${+v}/90</b></li>`).join('')}</ul>` : ''}
+   <h2 class="sec">Settings</h2><div class="card"><div class="row" style="margin:0"><button class="btn alt" id="st-new">Make a new code</button><button class="btn alt" id="st-pause">${s.active ? 'Pause access' : 'Give access again'}</button></div><p class="note">A new code stops the old one from working. Scores are kept.</p><div id="st-out" role="status"></div></div>`;
+  $('#sm-cp').onclick = async e => { const t = msg(); try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch (x) { e.target.insertAdjacentHTML('afterend', `<textarea readonly aria-label="Summary">${esc(t)}</textarea>`); } };
+  $('#st-new').onclick = async () => { try { showCode($('#st-out'), s.name, await rpc('spr_new_code', {p_name: s.name, p_student: id})); } catch (e) { $('#st-out').textContent = 'Could not make a new code. Try again.'; } };
+  $('#st-pause').onclick = async () => { try { await fromDb(sb.from('spr_students').update({active: !s.active}).eq('id', id)); student(id); } catch (e) { $('#st-out').textContent = 'Could not change that. Try again.'; } };
+  if (R.some(r => !r.read_at)) sb.from('spr_reports').update({read_at: new Date().toISOString()}).eq('student_id', id).is('read_at', null).then(() => {});
+}
+
+// ---- teacher sign-in: the same email and password as the AQA and UTME rooms ----
 async function teacherPage() {
-  const ses = await SPR.session(), isT = ses ? await SPR.isTeacher() : false;
-  let h = `<div class="top"><div><h1>Teacher sign-in</h1><p class="note" style="max-width:62ch">Sign in to add class questions and see the progress your students send. Students do not need to sign in.</p></div></div>`;
+  const ses = await SPR.session(), isT = ses ? await SPR.isTeacher() : false; if (location.hash !== '#teacher') return;
+  let h = `<div class="top"><div><h1>Teacher sign-in</h1><p class="note" style="max-width:62ch">Use the same email and password as your AQA and UTME teacher pages. Students use their code instead.</p></div></div>`;
   if (!sb) h += '<p class="card">Sign-in could not load. Check your internet connection.</p>';
-  else if (ses) h += `<div class="card"><p>Signed in as <b>${esc(ses.user.email || '')}</b>.</p><p class="note">${isT ? 'You are set up as the teacher: Class questions and Students are open to you.' : 'This account is not set up as the teacher yet. Ask whoever runs the site to add your email to the teacher list.'}</p><div class="row">${isT ? '<a class="btn" href="#class">Class questions</a><a class="btn alt" href="#students">Students</a>' : ''}<button class="btn alt" id="t-out">Sign out</button></div></div>`;
-  else h += `<form class="card" id="t-form" style="max-width:30em"><label for="t-email">Email</label><input type="text" id="t-email" autocomplete="email" inputmode="email" style="width:100%">
-    <label for="t-pass">Password</label><input type="password" id="t-pass" autocomplete="current-password" style="width:100%;border:2px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;background:var(--surface)">
-    <div class="row"><button class="btn" type="submit">Sign in</button><button class="btn alt" type="button" id="t-new">Create teacher account</button></div><p class="note" id="t-msg" role="status"></p></form>`;
+  else if (ses) h += `<div class="card"><p style="margin-top:0">Signed in as <b>${esc(ses.user.email || '')}</b>.</p>${isT ? '' : '<p class="note">This account is not on the teacher list.</p>'}<div class="row">${isT ? '<a class="btn" href="#students">Students and reports</a><a class="btn alt" href="#class">Class questions</a>' : ''}<button class="btn alt" id="t-out">Sign out</button></div></div>`;
+  else h += `<form class="card" id="t-form" style="max-width:30em"><label for="t-email" style="margin-top:0">Email</label><input type="text" id="t-email" autocomplete="email" inputmode="email" style="width:100%" required>
+    <label for="t-pass">Password</label><input type="password" id="t-pass" autocomplete="current-password" required><div class="row"><button class="btn" type="submit">Sign in</button></div><p class="note" id="t-msg" role="status"></p></form>`;
   app.innerHTML = h;
   const out = $('#t-out'); if (out) out.onclick = async () => { await sb.auth.signOut(); location.hash = '#home'; location.reload(); };
   const f = $('#t-form'); if (!f) return;
-  const msg = t => { $('#t-msg').textContent = t; };
-  f.onsubmit = async e => { e.preventDefault(); msg('Signing in…');
+  f.onsubmit = async e => { e.preventDefault(); const msg = t => { $('#t-msg').textContent = t; }; msg('Signing in…');
     const {error} = await sb.auth.signInWithPassword({email: $('#t-email').value.trim(), password: $('#t-pass').value});
-    if (error) return msg(/confirm/i.test(error.message) ? 'Confirm your email first: open the link Supabase sent you, then sign in.' : 'Email or password not recognised.');
-    location.hash = '#teacher'; location.reload(); };
-  $('#t-new').onclick = async () => { const email = $('#t-email').value.trim(), password = $('#t-pass').value;
-    if (!email || password.length < 8) return msg('Type your email and a password of at least 8 characters, then press Create teacher account.');
-    msg('Creating your account…');
-    const {data, error} = await sb.auth.signUp({email, password, options: {emailRedirectTo: location.origin + location.pathname + '#teacher'}});
-    if (error) return msg(error.message);
-    if (data.session) { location.hash = '#teacher'; location.reload(); } else msg('Account created. Open the confirmation email, click the link, then come back and sign in.'); };
+    if (error) return msg(/fetch|network/i.test(error.message) ? 'Could not connect. Check your internet and try again.' : 'Email or password not recognised.');
+    location.hash = '#students'; location.reload(); };
 }
 
 // ---- past papers ----
@@ -1658,7 +1872,7 @@ function progress() {
   const nSq = Object.values(S.sq).filter(x=>x.score!=null).length;
   // a full paper counts once it has a total out of 90: a real past paper score, or a site mock with Section A checked and every written answer marked
   const full = S.papers.filter(x=>x.total!=null).concat(MOCKS.map(mockScore).filter((x,i)=>x.checked && x.done===MOCKS[i].sq.length));
-  let h = `<div class="top"><div><h1>My progress</h1><p class="note">Saved in this browser only. Use the same device and browser each time.</p></div></div>
+  let h = `<div class="top"><div><h1>My progress</h1><p class="note">${CODE ? `Signed in as ${esc(S.reportName || 'a student')}. Your work saves to your account by itself.` : 'Saved in this browser only. <a href="#signin">Sign in with your code</a> to keep it on every device.'}</p></div></div>
   <div class="stat"><div><b>${mAll.length ? Math.round(100*mOk/mAll.length)+'%' : '—'}</b>multiple choice correct (${mOk} of ${mAll.length})</div>
   <div><b>${nSq}</b>written answer${nSq===1?'':'s'} marked</div>
   <div><b>${full.length}</b>full paper${full.length===1?'':'s'} scored</div>
@@ -1672,23 +1886,17 @@ function progress() {
   if (MOCKS.length) h += `<h2 class="sec">Mock papers</h2><div class="prog">` + MOCKS.map(m => { const s = mockScore(m); const pct = s.any ? Math.round(100*s.total/90) : null;
     return `<div class="l" style="--c:var(--${SUBJ[m.subject]})"><a href="#m-${m.code}">${esc(m.name)}</a><div class="bar" style="margin:0"><i style="width:${pct??0}%"></i></div><span>${s.any ? s.total+'/90' : '—'}</span></div>`; }).join('') + `</div>`;
   h += `<p class="note" style="margin-top:20px">Percentages are of the marks you have attempted so far. Aim to get every topic above 80%, then move on to full papers.</p>`;
-  h += `<h2 class="sec">Send your progress to your teacher</h2><p class="note">Your scores are saved on this device. Press Send to my teacher so your teacher can see how you are doing${S.lastSent ? ` (last sent ${ago(S.lastSent)})` : ''}. Only your teacher can read it.</p>
-   <label for="rp-name">Your name</label><input type="text" id="rp-name" value="${esc(S.reportName || '')}" style="max-width:20em" autocomplete="name">
-   <textarea id="rp-text" readonly style="min-height:170px;margin-top:8px" aria-label="Progress report"></textarea>
-   <div class="row"><button class="btn" id="rp-send">Send to my teacher</button><button class="btn alt" id="rp-copy">Copy report</button><span class="note" id="rp-msg" role="status"></span></div>`;
-  app.innerHTML = h; wireDash();
-  const fill = () => { $('#rp-text').value = reportText(); };
-  fill();
-  $('#rp-name').oninput = e => { S.reportName = e.target.value.trim(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) {} fill(); };
-  $('#rp-send').onclick = () => sendReport($('#rp-send'), $('#rp-msg'));
-  $('#rp-copy').onclick = async () => { const ta = $('#rp-text'); try { await navigator.clipboard.writeText(ta.value); $('#rp-msg').textContent = 'Copied. Paste it into a message to your teacher.'; } catch (e) { ta.focus(); ta.select(); $('#rp-msg').textContent = 'Press Ctrl+C (or long-press and Copy) to copy the selected report.'; } };
+  h += reportForm();
+  app.innerHTML = h; wireDash(); wireReport();
 }
 
 // ---- routing ----
 function route() {
   const hsh = location.hash.slice(1) || 'home';
   clearInterval(tick);
-  for (const n of ['home','cards','practice','mocks','papers','study','class','progress','students']) { const a = $('#n-'+n); if (a) a.toggleAttribute('aria-current', hsh===n || (n==='home' && hsh.startsWith('t-') && !hsh.endsWith('c')) || (n==='class' && hsh.startsWith('t-') && hsh.endsWith('c')) || (n==='mocks' && hsh.startsWith('m-')) || (n==='cards' && hsh.startsWith('f-')) || (n==='practice' && (hsh==='mistakes' || hsh==='practicals' || hsh.startsWith('pr-')))); if (a && a.hasAttribute('aria-current')) a.setAttribute('aria-current','page'); }
+  drawMe();
+  for (const n of ['home','plan','cards','practice','mocks','papers','study','class','progress','students','me']) { const a = $('#n-'+n); if (a) a.toggleAttribute('aria-current', hsh===n || (n==='home' && hsh.startsWith('t-') && !hsh.endsWith('c')) || (n==='class' && hsh.startsWith('t-') && hsh.endsWith('c')) || (n==='papers' && hsh==='study') || (n==='students' && hsh.startsWith('student-')) || (n==='me' && hsh==='signin') || (n==='mocks' && hsh.startsWith('m-')) || (n==='cards' && hsh.startsWith('f-')) || (n==='practice' && (hsh==='mistakes' || hsh==='practicals' || hsh.startsWith('pr-')))); if (a && a.hasAttribute('aria-current')) a.setAttribute('aria-current','page'); }
+  { const nv = $('nav'), a = nv.querySelector('[aria-current]'); if (a) nv.scrollLeft = a.offsetLeft - nv.offsetLeft - 60; }
   if (!BANK.length) return;
   if (hsh.startsWith('t-')) topic(hsh.slice(2));
   else if (hsh.startsWith('m-')) topic(hsh.slice(2));
@@ -1699,7 +1907,10 @@ function route() {
   else if (hsh === 'practicals') practicals();
   else if (hsh.startsWith('pr-')) practical(+hsh.slice(3));
   else if (hsh === 'guide') guide();
+  else if (hsh === 'plan') plan();
+  else if (hsh === 'signin') signin();
   else if (hsh === 'students') students();
+  else if (hsh.startsWith('student-')) student(hsh.slice(8));
   else if (hsh === 'teacher') teacherPage();
   else if (hsh.startsWith('f-')) deck(hsh.slice(2));
   else if (hsh === 'papers') papers();
@@ -1712,13 +1923,14 @@ function route() {
 
 // ---- page headers: an icon tile beside each page title ----
 Object.assign(ICON, {
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   book: '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
   people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M18 14.5a6 6 0 0 1 3 5.5"/>',
 });
 const PAGE_ICON = {'Practice':['spark','var(--P)'],'Flashcards':['cards','var(--B)'],'Mock papers':['paper','var(--C)'],'My progress':['chart','var(--B)'],
   'Mistakes notebook':['fix','var(--no)'],'Practical activities':['flask','var(--B)'],'Past papers':['paper','var(--P)'],'Past paper side by side':['split','var(--P)'],
-  'Class questions':['people','var(--C)'],'How to use this site':['book','var(--P)'],'Students':['people','var(--C)']};
+  'Class questions':['people','var(--C)'],'How to use this site':['book','var(--P)'],'Students':['people','var(--C)'],'Class plan':['cal','var(--B)'],'Sign in':['people','var(--P)'],'Your account':['people','var(--P)'],'Teacher sign-in':['people','var(--C)']};
 function decorateTops() {
   app.querySelectorAll('.top h1:not([data-ico])').forEach(h => {
     h.dataset.ico = 1; const txt = h.textContent.trim(); const m = PAGE_ICON[txt];
@@ -1752,7 +1964,7 @@ new MutationObserver(decorateTops).observe(app, {childList: true, subtree: true}
 })();
 addEventListener('hashchange', route);
 
-Promise.all([fetch('bank.json').then(r => r.json()), fetch('mocks.json').then(r => r.json()).catch(() => []), fetch('cards.json').then(r => r.json()).catch(() => ({})), fetch('practicals.json').then(r => r.json()).catch(() => [])]).then(([b, m, c, p]) => { BANK = b; MOCKS = m; CARDS = c; PRACS = p; route(); })
+Promise.all([fetch('bank.json').then(r => r.json()), fetch('mocks.json').then(r => r.json()).catch(() => []), fetch('cards.json').then(r => r.json()).catch(() => ({})), fetch('practicals.json').then(r => r.json()).catch(() => [])]).then(([b, m, c, p]) => { BANK = b; MOCKS = m; CARDS = c; PRACS = p; route(); if (CODE) pull(); })
   .catch(() => { app.innerHTML = '<p style="padding:40px 0">The questions did not load. Refresh the page to try again.</p>'; });
 }
 
