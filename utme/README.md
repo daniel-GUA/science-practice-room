@@ -10,3 +10,4 @@ Students sign in with a code, log their reading, leave a short reflection and pr
 - Speech is turned into text by the browser. The site does not store audio.
 - The past papers page only links to myschool.ng by subject and year. Do not copy its questions: its terms forbid that. The student types in their own score (kind `paper`, added in `supabase/002_past_papers.sql`).
 - `notes.js` holds the notes, worked examples, videos and diagrams for each topic. It loads only when a notes page (`#notes/M14`) opens. `plan.js` holds the class dates and topics.
+- The TestDriller page links to the TestDriller app. The app has no public link for a topic or a score, so the student types the score in. It is saved as kind `paper` with `detail.app` set to `testdriller`; `detail.td` holds the topic id when the test covered one topic, and that score counts towards the topic.
