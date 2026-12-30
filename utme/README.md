@@ -9,3 +9,4 @@ Students sign in with a code, log their reading, leave a short reflection and pr
 - Only a hash of each student code is stored. Students reach their own data only through functions that check the code.
 - Speech is turned into text by the browser. The site does not store audio.
 - The past papers page only links to myschool.ng by subject and year. Do not copy its questions: its terms forbid that. The student types in their own score (kind `paper`, added in `supabase/002_past_papers.sql`).
+- `notes.js` holds the notes, worked examples, videos and diagrams for each topic. It loads only when a notes page (`#notes/M14`) opens. `plan.js` holds the class dates and topics.

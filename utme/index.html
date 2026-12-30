@@ -41,6 +41,7 @@ textarea{min-height:120px}
 .list{list-style:none;margin:0;padding:0}.list li{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}.list li:first-child{border-top:0}
 .topic{width:100%;text-align:left;font-weight:400;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:11px 2px;display:flex;justify-content:space-between;gap:12px;align-items:center}
 .topic b{display:block;font-weight:600}
+.tr{display:flex;align-items:center;border-top:1px solid var(--line);gap:6px}.tr:first-of-type{border-top:0}.tr .topic{border-top:0;flex:1;min-width:0}.nl{padding:11px 8px}
 .pill{font-size:.82rem;padding:3px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.pill.g{background:var(--okb);color:var(--ok)}.pill.r{background:var(--badb);color:var(--bad)}.pill.y{background:var(--goldb);color:var(--gold)}
 .q{font-size:1.1rem;margin-bottom:14px;overflow-wrap:anywhere}
 .opt{display:flex;width:100%;gap:12px;text-align:left;font-weight:400;margin:0 0 10px;align-items:center}.opt b{min-width:1.2em}.opt:disabled{opacity:.8}
@@ -53,6 +54,9 @@ textarea{min-height:120px}
 table{border-collapse:collapse;width:100%;font-size:.93rem}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
 .code{font:700 1.5rem/1.3 ui-monospace,monospace;letter-spacing:.04em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}.grid button{padding:4px;min-height:44px}.grid .a{background:var(--soft)}.grid .c{outline:3px solid var(--acc)}
+.check{border-radius:10px;background:var(--soft);padding:12px 14px;margin:12px 0 0}details summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px;padding:4px 0}
+.pic{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;color:#1f2933;max-width:520px}.pic svg{display:block;width:100%;height:auto}.pic figcaption{font-size:.88rem;margin-top:6px}
+.pts li{margin:6px 0}.now{border:2px solid var(--acc)}
 .rec{background:var(--bad);border-color:var(--bad);color:var(--card)}
 @media print{.bar,button{display:none}}
 </style>
@@ -61,7 +65,7 @@ table{border-collapse:collapse;width:100%;font-size:.93rem}td,th{text-align:left
 <header class="bar" id="bar"></header>
 <main id="app" tabindex="-1"><p>Loading…</p></main>
 <div id="live" aria-live="polite" style="position:absolute;left:-9999px"></div>
-<script src="engine.js"></script><script src="bank-maths.js"></script><script src="bank-physics.js"></script><script src="bank-chemistry.js"></script><script src="bank-theory.js"></script><script src="topics.js"></script>
+<script src="engine.js"></script><script src="bank-maths.js"></script><script src="bank-physics.js"></script><script src="bank-chemistry.js"></script><script src="bank-theory.js"></script><script src="topics.js"></script><script src="plan.js"></script>
 <script>
 'use strict';
 const URL_ = 'https://fhhzhrrnaaeesilxxrum.supabase.co', KEY = 'sb_publishable_vOVjHhFkmt3_9pshYV7wFA_Dp_xbFYp';
@@ -107,7 +111,7 @@ async function load() {
 function mergeQueue() { store.get('queue', []).filter(x => x.code === code).forEach(({ a }) => { if (!me.attempts.some(z => z.id === a.p_id)) me.attempts.push({ id: a.p_id, day: a.p_day, kind: a.p_kind, topic: a.p_topic, score: a.p_score, total: a.p_total, seconds: a.p_seconds, detail: a.p_detail }); }); }
 
 /* ---------- pages ---------- */
-const PAGES = [['today', 'Today'], ['practice', 'Practice'], ['mistakes', 'My mistakes'], ['progress', 'Progress']];
+const PAGES = [['today', 'Today'], ['plan', 'Class plan'], ['practice', 'Practice'], ['mistakes', 'My mistakes'], ['progress', 'Progress']];
 function bar(on) {
   $('#bar').innerHTML = '<div><span class="brand">UTME and WAEC study room</span>' + (me && on !== 'teacher' ? '<nav aria-label="Main">' + PAGES.map(p => `<a href="#${p[0]}"${p[0] === on ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('') + '</nav>' : '') + '</div>';
 }
@@ -118,7 +122,7 @@ function login(err) {
   show(`<div class="card"><h1>Sign in to study</h1><p>Type the 12-character code your teacher gave you. You only need to do this once on each phone.</p>${err ? `<div class="msg bad" role="alert">${esc(err)}</div>` : ''}
   <form id="f"><label>Your code<input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required></label><button class="pri">Sign in</button></form></div>
   <p class="small"><a href="#teacher">Teacher sign-in</a></p>`, '');
-  $('#f').onsubmit = async e => { e.preventDefault(); const b = e.submitter || $('#f button'); b.disabled = true; code = $('#c').value.trim(); try { await load(); store.set('code', code); if (!location.hash.startsWith('#topic/')) location.hash = '#today'; route(); } catch (x) { code = ''; login(why(x)); } };
+  $('#f').onsubmit = async e => { e.preventDefault(); const b = e.submitter || $('#f button'); b.disabled = true; code = $('#c').value.trim(); try { await load(); store.set('code', code); if (!/^#(topic|notes)\//.test(location.hash)) location.hash = '#today'; route(); } catch (x) { code = ''; login(why(x)); } };
 }
 function streak(days, today) { const s = new Set(days); let n = dnum(today), k = 0; if (!s.has(today)) n--; while (s.has(dstr(n))) { k++; n--; } return k; }
 const mins = (logs, d) => logs.filter(l => l.day === d).reduce((a, l) => a + l.minutes, 0);
@@ -128,6 +132,7 @@ function today() {
   const d = me.today, m = mins(me.logs, d), left = dnum(EXAM) - dnum(d), logs = me.logs.filter(l => l.day === d), rf = me.reflections.filter(r => r.day === d), at = me.attempts.filter(a => a.day === d), qs = at.reduce((a, x) => a + x.total, 0);
   show(`<h1>Hello, ${esc(me.name)}</h1><p class="mute">${nice(d)}. You are signed in for today.</p>
   <div class="stats"><div class="stat"><b>${left > 0 ? left : 0}</b>days to UTME (15 March)</div><div class="stat"><b>${streak(me.days, d)}</b>days in a row</div><div class="stat"><b>${qs}</b>questions today</div></div>
+  ${weekCard()}
   <section class="card"><h2>Reading today: ${hm(m)} of ${hm(me.goal)}</h2><div class="meter" role="progressbar" aria-label="Reading today" aria-valuemin="0" aria-valuemax="${me.goal}" aria-valuenow="${Math.min(m, me.goal)}"><i style="width:${Math.min(100, m / me.goal * 100)}%"></i></div>
   ${logs.length ? '<ul class="list">' + logs.map(l => `<li><span><b>${esc(l.subject)}</b>${l.topic ? ': ' + esc(l.topic) : ''}<br><span class="mute small">${hm(l.minutes)}${l.activity ? ', ' + esc(l.activity.toLowerCase()) : ''}</span></span><button class="link del" data-id="${l.id}" aria-label="Remove ${esc(l.subject)} ${esc(l.topic)}">Remove</button></li>`).join('') + '</ul>' : '<p class="mute">Nothing logged yet. Add each session when you finish it.</p>'}</section>
   <section class="card"><h2>Add what you read</h2><form id="lf"><div class="two"><label>Subject<select id="ls">${SUBJ.map(s => `<option>${s}</option>`).join('')}</select></label><label id="ltw">Topic<select id="lt">${topicOpts(SUBJ[0])}</select></label>
@@ -168,14 +173,42 @@ function voice(used) {
 function topicStats(att) { const o = {}; att.forEach(a => { const d = a.detail || {}; [['r', 1], ['w', 0]].forEach(([k, v]) => (d[k] || []).forEach(id => { const t = id.split(':')[0]; o[t] = o[t] || { n: 0, r: 0 }; o[t].n++; o[t].r += v; })); }); return o; }
 function mistakes(att) { const m = new Map(); att.forEach(a => { const d = a.detail || {}; (d.r || []).forEach(i => m.delete(i)); (d.w || []).forEach(i => { m.delete(i); m.set(i, 1); }); }); return [...m.keys()].filter(i => { try { return !!UTME.byId(i).q; } catch { return false; } }).reverse(); }
 
+/* ---------- class plan and notes ---------- */
+const week = () => { const d = me.today, P = UTME_PLAN; let i = 0; while (i < P.length - 1 && P[i + 1].d <= d) i++; return i; };
+const tlist = ids => { const st = topicStats(me.attempts); return '<ul class="list">' + ids.map(id => { const x = st[id], p = x && pct(x.r, x.n); return `<li><span><b>${esc(T[id].name)}</b><br><span class="small mute">${esc(T[id].subject)}</span>${x ? ` <span class="pill ${cls(p)}">${p}% of ${x.n}</span>` : ''}</span><span class="row" style="flex-wrap:nowrap;gap:4px"><a class="nl" href="#notes/${id}" aria-label="Notes: ${esc(T[id].name)}">Notes</a><a class="nl" href="#topic/${id}" aria-label="Practise: ${esc(T[id].name)}">Practise</a></span></li>`; }).join('') + '</ul>'; };
+const paperLink = p => { const [s, y] = p.split(' '); return `<a href="https://myschool.ng/classroom/${s.toLowerCase()}?exam_type=jamb&exam_year=${y}" target="_blank" rel="noopener noreferrer">${p}<span class="small"> (opens myschool.ng)</span></a>`; };
+function weekCard() {
+  const i = week(), w = UTME_PLAN[i], soon = w.d > me.today;
+  return `<section class="card"><h2>${soon ? 'First class' : 'This week'}: Class ${i + 1}, ${nice(w.d)}</h2>${w.c.length ? `<p><b>In class:</b> ${w.c.map(t => `<a href="#notes/${t}">${esc(T[t].name)}</a>`).join(', ')}.</p><p><b>Read at home:</b> ${w.h.map(t => `<a href="#notes/${t}">${esc(T[t].name)}</a>`).join(', ')}.</p>` : '<p>Final mock and revision. Say and write every formula.</p>'}<a class="btn" href="#plan">See the class plan</a></section>`;
+}
+function plan() {
+  const n = week();
+  show(`<h1>Class plan</h1><p class="mute">11 classes before UTME. Read the notes, then practise each topic until you reach 70%.</p>${UTME_PLAN.map((w, i) => `<details class="card${i === n ? ' now' : ''}"${i === n ? ' open' : ''}><summary>Class ${i + 1}: ${nice(w.d)}${i === n ? (w.d > me.today ? ' (next)' : ' (this week)') : ''}</summary>${w.c.length ? `<h3>In class</h3>${tlist(w.c)}<h3>Read at home</h3>${tlist(w.h)}<h3>Real paper for the week</h3><p>${paperLink(w.p)}. Then <a href="#papers">enter your score</a>.</p>` : '<p>Final mock and revision. No new topics. Go through your <a href="#mistakes">mistakes</a> and every formula.</p>'}</details>`).join('')}
+  <p class="small mute">Dates can change. Your teacher will tell you.</p>`, 'plan');
+}
+let notesReady = null;
+const getNotes = () => notesReady = notesReady || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'notes.js'; s.onload = ok; s.onerror = () => { notesReady = null; s.remove(); no(); }; document.head.append(s); });
+async function notes(id) {
+  const t = T[id], here = () => location.hash === '#notes/' + id;
+  if (!window.UTME_NOTES) { show('<p>Loading the notes…</p>', 'plan'); try { await getNotes(); } catch { if (here()) { show('<div class="msg bad">The notes did not load. Check your data and try again.</div><button id="ry">Try again</button>', 'plan'); $('#ry').onclick = () => notes(id); } return; } if (!here()) return; }
+  const n = UTME_NOTES[id], go = `<a class="btn pri" href="#topic/${id}">Practise this topic</a>`;
+  show(`<p><a href="#plan">Class plan</a> · <a href="#practice">All topics</a></p><h1>${esc(t.name)}</h1><p class="mute">${esc(t.subject)}. ${esc(t.exam)}. Covers ${esc(t.covers)}.</p><div class="row" style="margin-bottom:16px">${go}</div>
+  ${n.E.map(([h, pts, q, a], i) => `<section class="card"><h2>${h}</h2><ul class="pts">${pts.map(p => `<li>${p}</li>`).join('')}</ul>${n.D.filter(d => d[0] === i).map(d => `<figure class="pic" role="group">${UTME_PICS[d[1]][1].replace('<svg', '<svg role="img" aria-label="Diagram"')}<figcaption>${UTME_PICS[d[1]][0]}</figcaption></figure>`).join('')}<div class="check"><b>Check:</b> ${q}<details><summary>Show the answer</summary>${a}</details></div></section>`).join('')}
+  <section class="card"><h2>Copy into your notebook</h2><ul class="pts">${n.K.map(k => `<li>${k}</li>`).join('')}</ul></section>
+  ${n.F.length ? `<section class="card"><h2>Formulas to know by heart</h2><div class="scroll"><table><thead><tr><th>Formula for</th><th>Learn this</th><th>Notes</th></tr></thead><tbody>${n.F.map(f => `<tr><td>${f[0]}</td><td><b>${f[1]}</b></td><td>${f[2] || ''}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+  <section class="card"><h2>Worked examples</h2><p class="mute">Try each one on paper first.</p>${n.W.map(([q, st, a], i) => `<p style="margin-top:14px"><b>${i + 1}. ${q}</b></p><details><summary>Show the steps</summary><ol class="steps">${st.map(x => `<li>${x}</li>`).join('')}</ol><p><b>Answer: ${a}</b></p></details>`).join('')}</section>
+  <section class="card"><h2>Common mistakes</h2><ul class="pts">${n.X.map(k => `<li>${k}</li>`).join('')}</ul></section>
+  <section class="card"><h2>Videos</h2><ul class="pts">${n.V.map(([a, b]) => `<li><a href="${b}" target="_blank" rel="noopener noreferrer">${a}<span class="small"> (opens YouTube)</span></a></li>`).join('')}</ul></section><div class="row">${go}</div>`, 'plan');
+}
+
 function practice() {
   const st = topicStats(me.attempts), cur = store.get('subj', 'Mathematics'), S = TOPICS.find(s => s.subject === cur) || TOPICS[0];
-  show(`<h1>Practice</h1><p class="mute">Pick a topic. Every answer comes with the working, so read it even when you are right.</p>
+  show(`<h1>Practice</h1><p class="mute">Pick a topic. Every answer comes with the working, so read it even when you are right. Tap Notes to read about the topic first.</p>
   <div class="row" style="margin-bottom:16px" role="group" aria-label="Subject">${TOPICS.map(s => `<button class="sj ${s === S ? 'pri' : ''}" aria-pressed="${s === S}" data-s="${s.subject}">${s.subject}</button>`).join('')}</div>
   <div class="row" style="margin-bottom:16px"><label style="margin:0">Questions in each set<select id="n">${[10, 20, 40].map(n => `<option${n === store.get('n', 10) ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
   <section class="card"><h2>${S.subject} mock test</h2><p>40 questions from all UTME topics in 30 minutes. You see the answers at the end.</p><button id="mock" class="pri">Start ${S.subject} mock</button></section>
   <section class="card"><h2>Real UTME past papers</h2><p>Answer a real paper from any year, then enter your score here.</p><a class="btn" href="#papers">Choose a past paper</a></section>
-  ${S.sections.map(c => `<section class="card"><h2>${esc(c.name)}</h2>${c.topics.map(t => { const x = st[t.id], p = x && pct(x.r, x.n); return `<button class="topic" data-t="${t.id}"><span><b>${esc(t.name)}</b><span class="small mute">${esc(t.exam)}</span></span>${x ? `<span class="pill ${cls(p)}">${p}% of ${x.n}</span>` : '<span class="pill">New</span>'}</button>`; }).join('')}</section>`).join('')}`, 'practice');
+  ${S.sections.map(c => `<section class="card"><h2>${esc(c.name)}</h2>${c.topics.map(t => { const x = st[t.id], p = x && pct(x.r, x.n); return `<div class="tr"><button class="topic" data-t="${t.id}"><span><b>${esc(t.name)}</b><span class="small mute">${esc(t.exam)}</span></span>${x ? `<span class="pill ${cls(p)}">${p}% of ${x.n}</span>` : '<span class="pill">New</span>'}</button><a class="nl" href="#notes/${t.id}" aria-label="Notes: ${esc(t.name)}">Notes</a></div>`; }).join('')}</section>`).join('')}`, 'practice');
   on('.sj', 'click', e => { store.set('subj', e.target.dataset.s); practice(); });
   $('#n').onchange = () => store.set('n', +$('#n').value);
   on('.topic', 'click', e => { const t = e.currentTarget.dataset.t; begin('topic', t, UTME.set(t, store.get('n', 10), Date.now() % 1e9)); });
@@ -213,7 +246,7 @@ async function finish() {
   store.set('queue', [...store.get('queue', []), { code, a }]); mergeQueue();
   history.replaceState(null, '', '#result');
   show(`<h1>${ok.length} out of ${used.length} (${p}%)</h1><p>${p >= 70 ? 'Strong work. Try a longer set or the next topic.' : p >= 50 ? 'Getting there. Study the working below, then try another set.' : 'Go back to your notes on this topic, then try again. The working below shows each step.'}</p><p id="sv" class="mute" role="status">Saving your score…</p>
-  <div class="row" style="margin-bottom:16px">${r.kind === 'topic' ? '<button class="pri" id="again">Another set on this topic</button>' : ''}<a class="btn" href="#practice">All topics</a>${no.length ? '<a class="btn" href="#mistakes">My mistakes</a>' : ''}</div>
+  <div class="row" style="margin-bottom:16px">${r.kind === 'topic' ? `<button class="pri" id="again">Another set on this topic</button><a class="btn" href="#notes/${r.topic}">Read the notes</a>` : ''}<a class="btn" href="#practice">All topics</a>${no.length ? '<a class="btn" href="#mistakes">My mistakes</a>' : ''}</div>
   ${no.length ? '<h2>Questions to look at again</h2>' + no.map(x => `<div class="card"><p class="small mute">${esc(T[x.q.topic].name)}</p><p><b>${x.q.q}</b></p><p>Your answer: ${x.a < 0 ? 'none' : x.q.opts[x.a]}<br>Right answer: <b>${x.q.opts[x.q.correct]}</b></p><ol class="steps">${x.q.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`).join('') : ''}`, 'practice');
   scrollTo(0, 0); app.focus({ preventScroll: true });
   if ($('#again')) $('#again').onclick = () => begin('topic', r.topic, UTME.set(r.topic, store.get('n', 10), Date.now() % 1e9));
@@ -312,7 +345,8 @@ function route() {
   if (!code || !me) return code ? boot() : login();
   if (p === 'topic' && T[x]) { store.set('subj', T[x].subject); history.replaceState(null, '', '#practice'); return begin('topic', x, UTME.set(x, store.get('n', 10), Date.now() % 1e9)); }
   if (p !== 'quiz' && run && run.kind !== 'mock') run = null;
-  ({ practice, papers, quiz, mistakes: mistakesPage, progress })[p] ? ({ practice, papers, quiz, mistakes: mistakesPage, progress })[p]() : today();
+  if (p === 'notes' && T[x]) { scrollTo(0, 0); return notes(x); }
+  ({ plan, practice, papers, quiz, mistakes: mistakesPage, progress })[p] ? ({ plan, practice, papers, quiz, mistakes: mistakesPage, progress })[p]() : today();
   if (p !== 'quiz') scrollTo(0, 0);
 }
 async function boot() {
