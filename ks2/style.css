@@ -173,3 +173,4 @@ body.test .bar,body.test footer{display:none}
 @media(max-width:560px){.dt{font-size:15px}}
 @media(min-width:620px){.hint{display:none}}
 .pg{display:inline-block;font:600 13px var(--fh);color:var(--c);background:var(--t);border-radius:6px;padding:1px 8px;margin:4px 0}.story{max-width:65ch}
+.shade svg{max-width:100%;height:auto;display:block}.tap.z{fill:#fff;stroke:#16212b;stroke-width:2;cursor:pointer;padding:0}.tap.z[aria-pressed=true]{fill:#8fb4f5}.tap.z:focus{outline:0}.tap.z:focus-visible{outline:0;box-shadow:none;stroke:#1450c8;stroke-width:4}

@@ -1,6 +1,6 @@
 # KS2 SATs practice room
 
-Full KS2 SATs papers (2024, 2025 and 2026) typed out so they can be answered on screen: maths papers 1 to 3, reading, grammar and punctuation, and spelling.
+Full KS2 SATs papers (2016 to 2019 and 2022 to 2026; there were no tests in 2020 and 2021) typed out so they can be answered on screen: maths papers 1 to 3, reading, grammar and punctuation, and spelling.
 
 - **Full test:** timer on, marks at the end. **Practice:** each question is marked straight away, with worked steps.
 - **Maths steps** use the formal written methods in Mathematics Appendix 1 of the national curriculum (column addition and subtraction, short and long multiplication, short and long division).

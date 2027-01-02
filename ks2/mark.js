@@ -27,6 +27,8 @@
     if (f.t === 'w') return f.x ? f.a.some(a => same(a) === same(v)) : f.a.some(a => words(a) === words(v));
     if (f.t === 'i') return f.a.some(a => { const d = a.includes('–'); return punct(a, d) === punct(v, d); });
     if (f.t === 'c' || f.t === 'k') return set(v) === set(f.a) || (f.alt || []).some(a => set(a) === set(v));
+    /* shading: any sections will do, as long as the number is right */
+    if (f.t === 'z') return v.length === f.a.length;
     if (f.t === 't') return f.a.every((a, i) => v[i] === a || (f.pre || []).includes(i));
     if (f.t === 'g') return f.a && f.a.some(a => set(a) === set(v));
     if (f.t === 'p') return f.ok.some(o => v[0] >= o[0] && v[0] <= o[2] && v[1] >= o[1] && v[1] <= o[3]);
