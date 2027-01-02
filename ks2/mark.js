@@ -44,6 +44,11 @@
     ab35: (A, q, all) => { const s = String([N(A, 0), N(A, 1)]); if (!AB.includes(s)) return 0; if (q.not && all) { const o = all[q.not] || []; if (String([N(o, 0), N(o, 1)]) === s) return 0; } return 1; },
     /* three pairs of cards, each card once */
     cards: A => pairs(A, 3).every((p, i) => p[0] * p[1] === [24, 28, 30][i]) && uniq([0, 1, 2, 3, 4, 5].map(i => N(A, i))) === 6 && [0, 1, 2, 3, 4, 5].every(i => N(A, i) >= 3 && N(A, i) <= 8) ? 1 : 0,
+    /* numbers sorted on to cards: each number must be on every card it belongs to and on no other */
+    sorted: (A, q) => { const n = q.f[0].o.filter((_, k) => q.f.every((f, i) => (A[i] || []).includes(k) === f.a.includes(k))).length, t = q.f[0].o.length; return n === t ? 2 : n === t - 1 ? 1 : 0; },
+    x2y20: A => { const x = N(A, 0), y = N(A, 1); return Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < 10 && y < 10 && x + 2 * y === 20 ? 1 : 0; },
+    /* third corner of a triangle drawn on an 8 cm line: 35 degrees at the left and a right angle at the right, each within 2 degrees */
+    tri35: A => { const v = A[0]; if (!v || !v.length) return 0; const x = v[0] * .68, y = 330 - v[1] * .37, d = (a, b) => Math.atan2(a, b) * 180 / Math.PI, n = (Math.abs(d(y, x - 150) - 35) <= 2.2) + (Math.abs(d(y, 510 - x) - 90) <= 2.2); return y > 20 ? n : 0; },
     /* different right answers in any order */
     diff: (A, q) => { const s = new Set(); q.f.forEach((f, i) => { if (right(f, A[i])) s.add(f.t === 'n' ? num(A[i]) : words(A[i])); }); return s.size === q.f.filter(f => !hand(f)).length ? q.m : Math.max(0, ...(q.p || []).filter(x => s.size >= x[0]).map(x => x[1])); },
     rect15: A => { const P = A[0] || [], xs = [...new Set(P.map(p => p[0]))], ys = [...new Set(P.map(p => p[1]))]; return P.length === 4 && uniq(P) === 4 && xs.length === 2 && ys.length === 2 && Math.abs(xs[0] - xs[1]) * Math.abs(ys[0] - ys[1]) === 15 ? 1 : 0; }
