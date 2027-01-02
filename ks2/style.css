@@ -172,3 +172,4 @@ body.test .bar,body.test footer{display:none}
 .dt td,.dt th{overflow-wrap:normal;word-break:normal;padding:8px 9px}.dt .in.il{width:4.6em}
 @media(max-width:560px){.dt{font-size:15px}}
 @media(min-width:620px){.hint{display:none}}
+.pg{display:inline-block;font:600 13px var(--fh);color:var(--c);background:var(--t);border-radius:6px;padding:1px 8px;margin:4px 0}.story{max-width:65ch}

@@ -5,7 +5,7 @@ Full KS2 SATs papers (2024, 2025 and 2026) typed out so they can be answered on 
 - **Full test:** timer on, marks at the end. **Practice:** each question is marked straight away, with worked steps.
 - **Maths steps** use the formal written methods in Mathematics Appendix 1 of the national curriculum (column addition and subtraction, short and long multiplication, short and long division).
 - **Marking** (`mark.js`) follows the official mark schemes. Written answers and working go to the teacher at `#teacher`.
-- **Reading texts:** only the Crown copyright text is typed here. The other stories belong to their authors, so the site links to the official booklet on GOV.UK.
+- **Reading texts:** the stories belong to their authors, so they are never stored here in readable form. `papers/*-r.lock.json` is encrypted, and the key is only given to a signed-in student or teacher (`ks2_story_key`, in `supabase/002_ks2_story_key.sql`). Only the Crown copyright text (Amelia Earhart) is readable. Never commit the key or the plain text.
 - **Data:** Supabase tables `ks2_students` and `ks2_attempts` (`supabase/001_ks2_sats_room.sql`). Students sign in with a code made by the teacher.
 - `papers/*.json`, `papers.js` and `img/` are made by a builder that is kept outside this repository.
 
