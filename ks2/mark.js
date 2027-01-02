@@ -26,7 +26,7 @@
     }
     if (f.t === 'w') return f.x ? f.a.some(a => same(a) === same(v)) : f.a.some(a => words(a) === words(v));
     if (f.t === 'i') return f.a.some(a => { const d = a.includes('–'); return punct(a, d) === punct(v, d); });
-    if (f.t === 'c' || f.t === 'k') return set(v) === set(f.a);
+    if (f.t === 'c' || f.t === 'k') return set(v) === set(f.a) || (f.alt || []).some(a => set(a) === set(v));
     if (f.t === 't') return f.a.every((a, i) => v[i] === a || (f.pre || []).includes(i));
     if (f.t === 'g') return f.a && f.a.some(a => set(a) === set(v));
     if (f.t === 'p') return f.ok.some(o => v[0] >= o[0] && v[0] <= o[2] && v[1] >= o[1] && v[1] <= o[3]);
@@ -60,7 +60,7 @@
       if (n === tot) m = q.m; else (q.p || []).forEach(([k, v]) => { if (n >= k) m = Math.max(m, v); });
       const f = q.f[0], v = ans[0] || [];
       if (m < q.m && f.t === 'lm' && slip(f, v)) m = 1;
-      if (m < q.m && f.tol) { const ok = v.filter(x => f.a.includes(x)).length, bad = v.length - ok; if ((ok === f.a.length && bad === 1) || (ok === f.a.length - 1 && !bad)) m = Math.max(m, 1); }
+      if (m < q.m && f.tol) { const ok = v.filter(x => f.a.includes(x)).length, bad = v.length - ok; if ((ok === f.a.length && bad === 1 && f.tol !== 2) || (ok === f.a.length - 1 && !bad)) m = Math.max(m, 1); }
     }
     return { m, c: m < q.m && work };
   }
