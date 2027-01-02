@@ -16,10 +16,10 @@ const KIND = {
   r: { s: 'Reading', t: 'P', n: 'Reading', i: 'R', min: 60, total: 50 }, g: { s: 'Grammar and spelling', t: 'C', n: 'Grammar and punctuation', i: 'G', min: 45, total: 50 }, s: { s: 'Grammar and spelling', t: 'C', n: 'Spelling', i: 'S', min: 15, total: 20 }
 };
 const GROUP = { Maths: ['m1', 'm2', 'm3'], Reading: ['r'], 'Grammar and spelling': ['g', 's'] };
-const split = id => { const [y, k] = id.split('-'); return { y, k, ...KIND[k] }; }, title = id => { const p = split(id); return p.y + ' ' + p.n; };
+const split = id => { if (QUIZ.test(id)) return splitQuiz(id); const [y, k] = id.split('-'); return { y, k, ...KIND[k] }; }, title = id => { const p = split(id); return p.quiz ? p.n : p.y + ' ' + p.n; };
 const tone = t => `--c:var(--${t});--t:var(--${t}t)`;
 const cache = {};
-async function paper(id) { if (cache[id]) return cache[id]; let r; try { r = await fetch('papers/' + id + '.json?v=' + KS2_V); } catch { throw new Error('offline'); } if (!r.ok) throw new Error('error ' + r.status); const P = await r.json(); if (P.lock) { const ok = await unlock(P); if (!ok) return P; } return cache[id] = P; }
+async function paper(id, x) { if (QUIZ.test(id)) return quizPaper(id, x); if (cache[id]) return cache[id]; let r; try { r = await fetch('papers/' + id + '.json?v=' + KS2_V); } catch { throw new Error('offline'); } if (!r.ok) throw new Error('error ' + r.status); const P = await r.json(); if (P.lock) { const ok = await unlock(P); if (!ok) return P; } return cache[id] = P; }
 /* the stories are locked. Only a signed-in student or teacher gets the key */
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function unlock(P) {
@@ -56,12 +56,12 @@ function mergeQueue() { store.get('queue', []).filter(x => x.code === code).forE
 async function load() { await flush(); me = await api('/rest/v1/rpc/ks2_me', { p_code: code }); store.set('me', me); mergeQueue(); }
 
 /* ---------- layout ---------- */
-const ICON = { doc: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5', clock: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 3', chart: 'M4 20h16M7 16v-5M12 16V6M17 16v-8', user: 'M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-5 4-6 8-6s7 1 8 6', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', play: 'M7 4l13 8l-13 8z' };
+const ICON = { doc: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5', clock: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 3', chart: 'M4 20h16M7 16v-5M12 16V6M17 16v-8', user: 'M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-5 4-6 8-6s7 1 8 6', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', play: 'M7 4l13 8l-13 8z', book: 'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1c3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14', card: 'M4 7h12v13H4zM8 7V4h12v13h-4', redo: 'M5 12a7 7 0 1 0 2-5M5 4v4h4' };
 const ico = n => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${n === 'play' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 const ring = (f, t, c = 'var(--G)') => `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--card)" stroke-width="13"/>${f > 0 ? `<circle cx="60" cy="60" r="50" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(Math.min(1, f) * 314.2).toFixed(1)} 400" transform="rotate(-90 60 60)"/>` : ''}<text x="60" y="69" text-anchor="middle">${t}</text></svg>`;
 const band = (l, r) => `<div class="band"><div class="wrap in"><div>${l}</div>${r}</div><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C240 10 480 10 720 40S1200 80 1440 30V80H0Z"/></svg></div>`;
 const head = (i, h, p, o = {}) => `<div class="head" style="${o.tone || ''}"><div class="hi" aria-hidden="true">${ICON[i] ? ico(i) : i}</div><div>${o.crumb ? `<a class="crumb" href="${o.crumb[0]}">${o.crumb[1]}</a>` : ''}<h1>${h}</h1>${p ? `<p>${p}</p>` : ''}${o.more || ''}</div></div>`;
-const PAGES = [['home', 'Home'], ['tests', 'Full tests'], ...(window.KS2_PLAN ? [['plan', 'Class plan']] : []), ['scores', 'My scores']];
+const PAGES = [['home', 'Home'], ['learn', 'Learn'], ['tests', 'Full tests'], ...(window.KS2_PLAN ? [['plan', 'Class plan']] : []), ['scores', 'My scores']];
 function bar(on) {
   $('#bar').innerHTML = `<div class="wrap"><a class="brand" href="#${on === 'teacher' ? 'teacher' : 'home'}"><span class="dots" aria-hidden="true"><i style="background:var(--M)"></i><i style="background:var(--P)"></i><i style="background:var(--C)"></i></span>Practice room<span class="tag">${on === 'teacher' ? 'Teacher' : 'KS2 SATs'}</span></a>` + (me && on !== 'teacher' ? '<nav aria-label="Main">' + PAGES.map(p => `<a href="#${p[0]}"${p[0] === on ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('') + '</nav>' : '') + '</div>';
 }
@@ -78,10 +78,11 @@ function login(err) {
 const isPr = a => !!(a.pr || (a.detail && a.detail.pr));
 const best = id => me.attempts.filter(a => a.paper === id && !isPr(a)).sort((a, b) => b.score - a.score)[0];
 const rowOf = id => { const p = split(id), b = best(id), d = store.get('draft-' + id, null); return `<li style="${tone(p.t)}"><span class="elc" aria-hidden="true">${p.i}</span><span class="nm"><b>${p.n}</b><span class="small mute">${p.min} minutes, ${p.total} marks</span></span>${b ? `<a class="pill ${cls(pct(b.score, b.total))}" href="#result/${b.id}">${b.score}/${b.total}${b.to_check ? ', being marked' : ''}</a>` : ''}<a class="btn${b || d ? '' : ' pri'}" href="#test/${id}" aria-label="${d ? 'Carry on' : b ? 'Try again' : 'Start'}: ${title(id)}">${d ? 'Carry on' : b ? 'Try again' : 'Start'}</a></li>`; };
+const noteLinks = L => `<div class="nts">${L.map(id => `<a href="#note/${id}" style="${tone(TOP[id].t)}"><b>${id}</b>${esc(TOP[id].n)}</a>`).join('')}</div>`;
 const nextUp = () => KS2_PAPERS.find(id => store.get('draft-' + id, null)) || KS2_PAPERS.find(id => !best(id)) || KS2_PAPERS[0];
 function home() {
-  const left = Math.max(0, dnum(EXAM) - dnum(me.today)), done = new Set(me.attempts.filter(a => !isPr(a)).map(a => a.paper)).size, n = nextUp(), marks = me.attempts.reduce((s, a) => s + a.score, 0), last = me.attempts.slice(-4).reverse();
-  show(`<h2 class="sec">Do this next</h2><div class="card"><ul class="pl">${rowOf(n)}</ul></div>${last.length ? `<h2 class="sec">Your last tests<a class="btn" style="margin-left:auto" href="#scores">All my scores</a></h2><div class="card">${attList(last, '#result/')}</div>` : ''}
+  const left = Math.max(0, dnum(EXAM) - dnum(me.today)), done = new Set(me.attempts.filter(a => !isPr(a)).map(a => a.paper)).size, n = nextUp(), marks = me.attempts.reduce((s, a) => s + a.score, 0), last = me.attempts.slice(-4).reverse(), wk = (window.KS2_PLAN || []).find(w => w.d >= me.today);
+  show(`<h2 class="sec">Learn and practise<a class="btn" style="margin-left:auto" href="#learn">All topics</a></h2>${wk && wk.n.length ? `<div class="card"><h3>Get ready for class on ${nice(wk.d)}: ${esc(wk.t)}</h3><p class="mute" style="margin:4px 0 12px">Read these notes and watch the moving pictures first.</p>${noteLinks(wk.n)}</div>` : ''}${tools()}<h2 class="sec">Do this test next</h2><div class="card"><ul class="pl">${rowOf(n)}</ul></div>${last.length ? `<h2 class="sec">Your last tests<a class="btn" style="margin-left:auto" href="#scores">All my scores</a></h2><div class="card">${attList(last, '#result/')}</div>` : ''}
   <h2 class="sec">SATs week, May 2027</h2><div class="card"><div class="scroll"><table><thead><tr><th scope="col">Day</th><th scope="col">Tests</th></tr></thead><tbody><tr><td>Monday 10 May</td><td>Grammar and punctuation, then spelling</td></tr><tr><td>Tuesday 11 May</td><td>Reading</td></tr><tr><td>Wednesday 12 May</td><td>Maths 1 (arithmetic) and Maths 2 (reasoning)</td></tr><tr><td>Thursday 13 May</td><td>Maths 3 (reasoning)</td></tr></tbody></table></div></div>`, 'home',
     { band: band(`<p class="k">${nice(me.today)}</p><h1>Hello, ${esc(me.name.split(' ')[0])}.</h1><p class="lead">Pick a test, find a quiet place, and do your best. You can see your marks as soon as you finish.</p><div class="row" style="margin-top:26px"><a class="btn" href="#test/${n}">${store.get('draft-' + n, null) ? 'Carry on' : 'Start'}: ${title(n)}</a><a class="btn alt" href="#tests">See all tests</a></div>`,
       `<section class="panel" aria-label="So far"><div class="ringrow">${ring(done / KS2_PAPERS.length, done + '/' + KS2_PAPERS.length)}<div><h2>Tests done</h2><p class="mute" style="margin:6px 0 0">${done ? 'Keep going, one at a time.' : 'Your first one is waiting.'}</p></div></div><div class="trio" style="grid-template-columns:1fr 1fr"><div><b>${left}</b>days to SATs week</div><div><b>${marks}</b>marks scored</div></div></section>`) });
@@ -104,16 +105,18 @@ function report(att, h) {
 const scores = () => show(head('chart', 'My scores', 'Tap a test to see every question and the right answers.') + report(me.attempts, '#result/'), 'scores');
 
 /* ---------- taking a test ---------- */
-const saveDraft = () => run && store.set('draft-' + run.id, { a: run.a, flag: run.flag, i: run.i, used: used(), timed: run.timed, pr: run.pr, f: run.f });
+const saveDraft = () => run && store.set('draft-' + run.id, { x: run.x, a: run.a, flag: run.flag, i: run.i, used: used(), timed: run.timed, pr: run.pr, f: run.f });
 const used = () => run.used + (run.t0 ? Math.floor((Date.now() - run.t0) / 1000) : 0);
 const answered = (q, v) => (v || []).some((x, j) => q.f[j] && !KS2.empty(q.f[j], x));
 async function start(id) {
   if (run && run.id === id) return question();
-  const p = split(id), d = store.get('draft-' + id, null); let P;
+  const p = split(id), d = store.get('draft-' + id, null), x = (d && d.x) || store.get('quiz-' + id, null); let P;
   show('<p style="padding:40px 0">Loading the test…</p>', 'tests');
-  try { P = await paper(id); } catch (e) { return fail(e, () => start(id)); }
+  if (/^(fix|words|tables)-/.test(id) && !x) { location.hash = p.back; return; }
+  try { P = await paper(id, x); } catch (e) { return fail(e, () => start(id)); }
   if (location.hash !== '#test/' + id) return;
-  const begin = (o, D) => { run = { id, P, a: D ? D.a : {}, flag: D ? D.flag : {}, i: D ? D.i : 0, used: D ? D.used : 0, timed: o.timed, pr: o.pr, f: (D && D.f) || {}, open: {}, t0: Date.now() }; saveDraft(); question(); };
+  const begin = (o, D) => { run = { id, P, x, a: D ? D.a : {}, flag: D ? D.flag : {}, i: D ? D.i : 0, used: D ? D.used : 0, timed: o.timed, pr: o.pr, f: (D && D.f) || {}, open: {}, t0: Date.now() }; saveDraft(); question(); };
+  if (p.quiz) return begin({ timed: false, pr: 1 }, d);
   const tips = { Maths: ['Have paper and a pencil ready for working out. No calculator.', 'For questions worth 2 or 3 marks, type your working too. It can win you a mark even if the answer is wrong.'], Reading: [P.tx && P.tx.every(Boolean) ? 'Read each story first. It stays on the screen with its questions, and you can scroll it.' : 'The stories did not load. Check the internet, or use the official booklet below.', 'The marks next to each question tell you how much to write.', 'Your teacher marks the answers you write in your own words.'], 'Grammar and spelling': p.k === 's' ? ['Turn your sound on. You will hear each word, then a sentence, then the word again.', 'You can play each one as many times as you need.', 'If there is no sound, ask a grown-up to read the words. Your teacher has the list.'] : ['Read each question carefully. Some ask for more than one answer.', 'Capital letters and punctuation count.'] }[p.s];
   show(head(p.i, title(id), `${p.min} minutes, ${p.total} marks, ${P.q.length} questions.`, { tone: tone(p.t), crumb: ['#tests', 'All tests'] }) + `<div class="card"><h2>Before you start</h2><ul class="pts">${tips.map(x => `<li>${x}</li>`).join('')}<li>You can skip a question and come back to it.</li></ul>${P.book && !(P.tx && P.tx.every(Boolean)) ? `<p style="margin:16px 0 0"><a class="btn" href="${esc(P.book)}" target="ks2booklet" rel="noopener">Open the official reading booklet</a></p>` : ''}</div>
   ${d ? `<div class="card"><h2>You have already started this ${d.pr ? 'practice' : 'test'}</h2><p>${P.q.filter(q => answered(q, d.a[q.n])).length} of ${P.q.length} questions answered, ${Math.round(d.used / 60)} minutes used.</p><div class="row"><button class="pri" id="go">Carry on</button><button id="re">Start again from the beginning</button></div></div>` : `<div class="modes"><button class="mode" id="go"><b>Full test</b><span>${p.min} minutes on the clock, like the real thing. You see your marks at the end.</span></button><button class="mode" id="pt"><b>Practice</b><span>No clock. Each question is marked straight away${p.s === 'Maths' ? ', and you see the working step by step' : ', and you see why'}.</span></button></div><p><button class="link" id="nt">Do the full test without the timer</button></p>`}`, 'tests', { narrow: 1 });
@@ -175,7 +178,7 @@ function body(q, v, ro) {
   const low = q.f.map((f, k) => used.has(k) || (ro && KS2.hand(f) && KS2.empty(f, (v || [])[k])) ? '' : f.t === 'lm' ? inline(q, f, (v || [])[k], k, ro) : field(q, f, (v || [])[k], k, ro)).join('');
   return `<div class="qh">${h}</div>${pics(q, v, ro)}${q.f.some(f => f.t === 'd') && !ro ? '<div class="row" style="margin-bottom:16px"><span class="mute">Draw on the picture with your finger or mouse. Write the letters too.</span><button id="un">Undo</button><button id="cl">Clear</button></div>' : ''}<div class="fl">${low}</div>`;
 }
-const blanked = q => esc(q.sent).replace(new RegExp('\\b' + q.say + '\\b', 'i'), '________');
+const blanked = q => esc(q.sent || '').replace(new RegExp('\\b' + q.say + '\\b', 'i'), '________');
 const steps = q => q.w && q.w.length ? q.w.length > 1 ? `<ol class="steps">${q.w.map(x => `<li>${x}</li>`).join('')}</ol>` : `<div class="scheme">${q.w[0]}</div>` : '';
 const answer = q => q.say ? `<p style="margin:0 0 6px"><b>Right spelling</b></p><div class="scheme" style="font-size:20px">${esc(q.say)}</div>` : `<p style="margin:0 0 6px"><b>Right answer</b></p><div class="scheme">${q.ms}</div>`;
 /* drawings are lists of strokes, each a flat list of x, y from 0 to 1000 */
@@ -193,14 +196,14 @@ let voiceOn = 0;
 function speak(q, st) {
   const sy = window.speechSynthesis; if (!sy) { st.textContent = 'This browser cannot read aloud. Ask a grown-up to read the word.'; return; }
   sy.cancel(); const my = ++voiceOn, vs = sy.getVoices(), v = vs.find(x => x.lang === 'en-GB') || vs.find(x => /^en[-_]GB/.test(x.lang)) || vs.find(x => /^en/.test(x.lang));
-  const say = [`Spelling ${q.n}.`, `The word is ${q.say}.`, q.sent, `The word is ${q.say}.`]; st.textContent = 'Playing…';
-  say.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if (v) u.voice = v; u.rate = .82; if (i === 3) u.onend = () => { if (my === voiceOn) st.textContent = ''; }; u.onerror = e => { if (my === voiceOn && e.error !== 'canceled' && e.error !== 'interrupted') st.textContent = 'The sound did not play. Tap again, or ask a grown-up to read the word.'; }; sy.speak(u); });
+  const say = [`Spelling ${q.n}.`, `The word is ${q.say}.`, ...(q.sent ? [q.sent] : []), `The word is ${q.say}.`]; st.textContent = 'Playing…';
+  say.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if (v) u.voice = v; u.rate = .82; if (i === say.length - 1) u.onend = () => { if (my === voiceOn) st.textContent = ''; }; u.onerror = e => { if (my === voiceOn && e.error !== 'canceled' && e.error !== 'interrupted') st.textContent = 'The sound did not play. Tap again, or ask a grown-up to read the word.'; }; sy.speak(u); });
 }
 function question() {
   const { P, i } = run, q = P.q[i], p = split(run.id), a = run.a[q.n] || [], last = i === P.q.length - 1, D = q.f.findIndex(f => f.t === 'd'), sp = !!q.say, done = run.pr && run.open[q.n], tx = q.tx != null && P.tx[q.tx];
   clearInterval(tick);
   const fb = () => { const r = done, hand = r.c; return `<div class="card fb" id="fb" tabindex="-1"><div class="msg ${hand ? '' : r.m === q.m ? 'good' : r.m ? '' : 'bad'}">${hand ? (r.m ? `${r.m} of ${plural(q.m, 'mark')} so far. ` : '') + 'Compare your words with the mark scheme below. Your teacher will mark it.' : r.m === q.m ? `Correct. ${plural(q.m, 'mark')}.` : r.m ? `Nearly. ${r.m} of ${q.m} marks.` : 'Not right yet. Look at the steps below.'}</div>${r.m === q.m ? '' : answer(q)}${q.w ? `<p style="margin:0 0 6px"><b>${p.s === 'Maths' ? 'How to work it out' : 'Why'}</b></p>${steps(q)}` : ''}${r.m === q.m ? '' : '<button id="ag">Try it again</button>'}</div>`; };
-  const main = `<h1 class="q" id="qh" tabindex="-1" style="font-size:19px;margin-bottom:12px">Question ${esc(q.n)} <span class="pill">${plural(q.m, 'mark')}</span></h1>${q.sec ? `<p class="mute">${q.sec}${tx ? '' : '. Use the reading booklet.'}</p>` : ''}
+  const main = `<h1 class="q" id="qh" tabindex="-1" style="font-size:19px;margin-bottom:12px">Question ${esc(q.n)} <span class="pill">${plural(q.m, 'mark')}</span></h1>${q.src ? `<p class="mute">From ${esc(q.src)}</p>` : q.sec ? `<p class="mute">${q.sec}${tx ? '' : '. Use the reading booklet.'}</p>` : ''}
   ${sp ? `<div class="card"><p><button class="pri" id="say">${ico('play')} Play the word</button> <span id="sst" role="status" class="mute"></span></p><p class="q" style="margin:0">${blanked(q)}</p></div><div class="fl">${field(q, q.f[0], a[0], 0, done ? 1 : 0)}</div>` : body(q, a, done ? 1 : 0)}
   ${done ? fb() : ''}
   <div class="row"><button id="prev"${i ? '' : ' disabled'}>Back</button>${run.pr && !done ? '<button class="pri" id="chk">Check my answer</button>' : ''}<button class="${run.pr && !done ? '' : 'pri'}" id="next">${last ? 'Finish' : run.pr && !done ? 'Skip' : 'Next'}</button><button id="fg" aria-pressed="${!!run.flag[q.n]}">${run.flag[q.n] ? 'Remove the marker' : 'Mark to check later'}</button></div><div id="ask"></div>
@@ -236,7 +239,7 @@ function question() {
   if ($('#ag')) $('#ag').onclick = () => { delete run.open[q.n]; delete run.a[q.n]; saveDraft(); question(); scrollTo(0, 0); };
   $('#prev').onclick = () => go(i - 1); $('#next').onclick = () => last ? ask() : go(i + 1); $('#fin').onclick = ask;
   $('#fg').onclick = () => { run.flag[q.n] = !run.flag[q.n]; saveDraft(); question(); };
-  $('#stop').onclick = () => { leave(); notice = 'Saved on this device. You can carry on later.'; location.hash = '#tests'; };
+  $('#stop').onclick = () => { leave(); notice = 'Saved on this device. You can carry on later.'; location.hash = p.back || '#tests'; };
   const clock = () => { const el = $('#clock'); if (!el || !run) return; const left = p.min * 60 - used(); if (!run.timed) { el.textContent = ''; return; } el.textContent = left > 0 ? mmss(left) : 'Time is up'; el.classList.toggle('low', left < 300); if (left <= 0 && !run.up) { run.up = 1; $('#ask').innerHTML = '<div class="msg" role="alert" style="margin-top:14px">Time is up. In the real test you would stop here. <span class="row" style="margin-top:10px"><button class="pri" id="sure">Finish and mark it</button><button id="nope">Carry on anyway</button></span></div>'; $('#sure').onclick = finish; $('#nope').onclick = () => { $('#ask').innerHTML = ''; }; $('#ask').scrollIntoView({ block: 'center' }); } };
   clock(); tick = setInterval(() => { clock(); if (run && used() % 15 === 0) saveDraft(); }, 1000);
 }
@@ -244,7 +247,7 @@ function leave() { clearInterval(tick); if (window.speechSynthesis) speechSynthe
 async function finish() {
   clearInterval(tick); const r = run, sec = used(); run = null; store.del('draft-' + r.id); if (window.speechSynthesis) speechSynthesis.cancel();
   const A = {}, m = {}, c = []; r.P.q.forEach(q => { const f = r.pr && r.f[q.n]; if (f || r.a[q.n]) A[q.n] = f ? f.a : r.a[q.n]; }); r.P.q.forEach(q => { const x = KS2.mark(q, A[q.n], A); m[q.n] = x.m; if (x.c) c.push(q.n); });
-  const a = { p_id: uuid(), p_day: today_(), p_paper: r.id, p_score: Object.values(m).reduce((s, x) => s + x, 0), p_total: r.P.q.reduce((s, q) => s + q.m, 0), p_seconds: Math.min(86400, sec), p_to_check: c.length, p_detail: { a: A, m, c, timed: !!r.timed, pr: !!r.pr } };
+  const a = { p_id: uuid(), p_day: today_(), p_paper: r.id, p_score: Object.values(m).reduce((s, x) => s + x, 0), p_total: r.P.q.reduce((s, q) => s + q.m, 0), p_seconds: Math.min(86400, sec), p_to_check: c.length, p_detail: { a: A, m, c, timed: !!r.timed, pr: !!r.pr, ...(r.x || {}) } }; store.del('quiz-' + r.id);
   store.set('queue', [...store.get('queue', []), { code, a }]); mergeQueue();
   location.hash = '#result/' + a.p_id; const left = await flush(); const s = $('#sv'); if (s) s.textContent = left ? 'Not sent yet. Your test is safe on this device and will be sent when the internet is back.' : 'Saved. Your teacher can see it.';
 }
@@ -252,17 +255,17 @@ async function finish() {
 function marked(P, q, a, o) {
   const d = a.detail, v = d.a[q.n] || [], m = d.m[q.n] || 0, wait = d.c.includes(q.n), blank = !answered(q, v), sp = split(a.paper).s === 'Maths';
   return `<div class="card" id="q-${esc(q.n)}"><h3 style="display:flex;justify-content:space-between;gap:10px;margin-bottom:12px">Question ${esc(q.n)}<span class="pill ${wait ? 'y' : m === q.m ? 'g' : m ? 'y' : 'r'}">${wait ? (o.edit ? 'Check this' : 'Teacher will check') : m + ' of ' + plural(q.m, 'mark')}</span></h3>
-  ${q.say ? `<p>${esc(q.sent)}</p>${blank ? '' : field(q, q.f[0], v[0], 0, 1)}` : body(q, v, 1)}${blank ? '<p class="mute">No answer.</p>' : ''}
+  ${q.say ? `${q.sent ? `<p>${esc(q.sent)}</p>` : ''}${q.src ? `<p class="small mute">From ${esc(q.src)}</p>` : ''}${blank ? '' : field(q, q.f[0], v[0], 0, 1)}` : body(q, v, 1)}${blank ? '<p class="mute">No answer.</p>' : ''}
   ${m === q.m && !o.edit ? '' : answer(q)}${q.w ? `<details${m === q.m || o.edit ? '' : ' open'}><summary>${sp ? 'How to work it out' : 'Why'}</summary>${steps(q)}</details>` : ''}
   ${o.edit ? `<div class="mk" role="group" aria-label="Marks for question ${esc(q.n)}"><span style="align-self:center">Marks:</span>${[...Array(q.m + 1)].map((_, k) => `<button data-q="${esc(q.n)}" data-m="${k}" aria-pressed="${!wait && m === k}">${k}</button>`).join('')}</div>` : ''}</div>`;
 }
 const sketches = (P, a) => P.q.forEach(q => { const k = q.f.findIndex(f => f.t === 'd'); if (k >= 0) sketch(q, (a.detail.a[q.n] || [])[k]); });
 async function result(id) {
   const a = me.attempts.find(x => x.id === id); if (!a) { location.hash = '#scores'; return; }
-  let P; try { P = await paper(a.paper); } catch (e) { return fail(e, () => result(id)); } if (location.hash !== '#result/' + id) return;
+  let P; try { P = await paper(a.paper, a.detail); } catch (e) { return fail(e, () => result(id)); } if (location.hash !== '#result/' + id) return;
   const p = pct(a.score, a.total), d = a.detail, queued = store.get('queue', []).some(x => x.a.p_id === id), T = split(a.paper);
   show(`<div class="card score">${ring(a.score / a.total, p + '%', `var(--${p >= 70 ? 'ok' : p >= 50 ? 'gold' : 'no'})`)}<div><h1>${a.score} out of ${a.total}</h1><p>${title(a.paper)}, ${Math.max(1, Math.round(a.seconds / 60))} minutes${d.pr ? ', practice' : d.timed ? '' : ', no timer'}.</p>${a.to_check ? `<p>Your teacher will check ${plural(a.to_check, 'answer')}, so your score may go up.</p>` : a.checked_at ? '<p>Checked by your teacher.</p>' : ''}<p id="sv" class="mute" role="status">${queued ? 'Saving…' : 'Saved. Your teacher can see it.'}</p></div></div>
-  ${a.note ? `<div class="card"><h2>Note from your teacher</h2><p style="white-space:pre-wrap;margin:0">${esc(a.note)}</p></div>` : ''}<div class="row" style="margin-bottom:16px"><a class="btn pri" href="#tests">All tests</a><a class="btn" href="#scores">My scores</a></div>
+  ${a.note ? `<div class="card"><h2>Note from your teacher</h2><p style="white-space:pre-wrap;margin:0">${esc(a.note)}</p></div>` : ''}<div class="row" style="margin-bottom:16px">${T.quiz ? `<a class="btn pri" href="${T.back}">${T.topic ? 'Back to the notes' : 'Go again'}</a><a class="btn" href="#learn">All topics</a>` : '<a class="btn pri" href="#tests">All tests</a><a class="btn" href="#mistakes">My mistakes</a>'}<a class="btn" href="#scores">My scores</a></div>
   <div class="card"><h2>Every question</h2><div class="grid">${P.q.map(q => `<button data-j="${esc(q.n)}" class="${d.c.includes(q.n) ? 'y' : d.m[q.n] === q.m ? 'g' : d.m[q.n] ? 'y' : 'r'}" aria-label="Question ${esc(q.n)}">${esc(q.n)}</button>`).join('')}</div><p class="small mute" style="margin:12px 0 0">Green is full marks, yellow is part marks or still being checked, red is to practise again.</p></div>
   <h2 class="sec">Look at these again</h2>${P.q.filter(q => d.m[q.n] !== q.m).map(q => marked(P, q, a, {})).join('') || '<div class="card">Full marks. Nothing to fix.</div>'}<details class="card"><summary>Questions you got right</summary>${P.q.filter(q => d.m[q.n] === q.m).map(q => marked(P, q, a, {})).join('')}</details>`, 'scores', { narrow: 1, tone: T.t });
   sketches(P, a); on('details', 'toggle', () => sketches(P, a));
@@ -270,7 +273,7 @@ async function result(id) {
 }
 function plan() {
   const t = me.today; let n = KS2_PLAN.findIndex(w => w.d >= t); if (n < 0) n = KS2_PLAN.length - 1;
-  show(head('cal', 'Class plan', 'What we do in each Monday class, and the test to do at home before the next one. Dates can change, and your teacher will tell you.') + `<section class="card"><h2>How each class runs</h2><p class="mute">Mondays, 6:00 pm to 7:30 pm UK time (1 hour 30 minutes)</p><div class="scroll"><table><tbody>${[['6:00', '10 min', 'Warm-up: spellings or quick arithmetic'], ['6:10', '20 min', 'Go over the test done at home'], ['6:30', '25 min', 'Learn the new topic, step by step'], ['6:55', '5 min', 'Short break'], ['7:00', '25 min', 'Practise real questions on this website'], ['7:25', '5 min', 'What went well, and the test for home']].map(r => `<tr><td><b>${r[0]}</b></td><td style="white-space:nowrap">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="small mute" style="margin:10px 0 0">In the first class, the starting level check takes the place of the topic and practice.</p></section>` + KS2_PLAN.map((w, i) => `<details class="card wk${i === n ? ' now' : ''}"${i === n ? ' open' : ''}><summary><span class="hi" aria-hidden="true">${i + 1}</span><span>${nice(w.d)}${i === n ? ' (next)' : ''}<small>${esc(w.t)}</small></span></summary><div class="body"><h3>In class</h3><ul class="pts">${w.c.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${w.h.length ? `<h3>At home</h3><ul class="pl">${w.h.map(rowOf).join('')}</ul>` : ''}</div></details>`).join(''), 'plan');
+  show(head('cal', 'Class plan', 'What we do in each Monday class, and the test to do at home before the next one. Dates can change, and your teacher will tell you.') + `<section class="card"><h2>How each class runs</h2><p class="mute">Mondays, 6:00 pm to 7:30 pm UK time (1 hour 30 minutes)</p><div class="scroll"><table><tbody>${[['6:00', '10 min', 'Warm-up: spellings or quick arithmetic'], ['6:10', '20 min', 'Go over the test done at home'], ['6:30', '25 min', 'Learn the new topic, step by step'], ['6:55', '5 min', 'Short break'], ['7:00', '25 min', 'Practise real questions on this website'], ['7:25', '5 min', 'What went well, and the test for home']].map(r => `<tr><td><b>${r[0]}</b></td><td style="white-space:nowrap">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="small mute" style="margin:10px 0 0">In the first class, the starting level check takes the place of the topic and practice.</p></section>` + KS2_PLAN.map((w, i) => `<details class="card wk${i === n ? ' now' : ''}"${i === n ? ' open' : ''}><summary><span class="hi" aria-hidden="true">${i + 1}</span><span>${nice(w.d)}${i === n ? ' (next)' : ''}<small>${esc(w.t)}</small></span></summary><div class="body"><h3>In class</h3><ul class="pts">${w.c.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${w.n && w.n.length ? `<h3>Notes for this class</h3>${noteLinks(w.n)}` : ''}${w.h.length ? `<h3>At home</h3><ul class="pl">${w.h.map(rowOf).join('')}</ul>` : ''}</div></details>`).join(''), 'plan');
 }
 
 /* ---------- teacher ---------- */
@@ -299,15 +302,15 @@ function codeBox(el, n, c) {
   $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(m); $('#cp').textContent = 'Copied'; } catch { $('#cp').insertAdjacentHTML('afterend', `<textarea readonly>${esc(m)}</textarea>`); } };
 }
 const student = teach(async id => {
-  const [[s], A] = await Promise.all([tapi(`/rest/v1/ks2_students?id=eq.${encodeURIComponent(id)}&select=id,name,active,seen_at`), tapi(`/rest/v1/ks2_attempts?student_id=eq.${encodeURIComponent(id)}&select=${A_}&order=created_at&limit=500`)]);
-  if (!s) { location.hash = '#teacher'; return; }
+  const [[s], A] = await Promise.all([tapi(`/rest/v1/ks2_students?id=eq.${encodeURIComponent(id)}&select=id,name,active,seen_at`), tapi(`/rest/v1/ks2_attempts?student_id=eq.${encodeURIComponent(id)}&select=${A_}&order=created_at.desc&limit=1000`)]);
+  A.reverse(); if (!s) { location.hash = '#teacher'; return; }
   show(head('user', esc(s.name), s.seen_at ? `Last seen ${nice(s.seen_at.slice(0, 10))}. Tap a test to see and mark the answers.` : 'Has not signed in yet.', { crumb: ['#teacher', 'All students'] }) + report(A, '#mark/') + `<section class="card"><h2>Settings</h2><div class="row"><button id="nc">Make a new code</button><button id="pa">${s.active ? 'Pause access' : 'Give access again'}</button></div><p class="small mute" style="margin-top:8px">A new code stops the old one from working.</p><div id="st" role="status"></div></section>`, 'teacher');
   $('#nc').onclick = async () => { try { codeBox($('#st'), s.name, await tapi('/rest/v1/rpc/ks2_new_code', { p_name: s.name, p_student: id })); } catch (x) { $('#st').textContent = why(x); } };
   $('#pa').onclick = async () => { try { await tapi('/rest/v1/ks2_students?id=eq.' + id, { active: !s.active }, 'PATCH'); student(id); } catch (x) { $('#st').textContent = why(x); } };
 });
 const markPage = teach(async id => {
   const [a] = await tapi(`/rest/v1/ks2_attempts?id=eq.${encodeURIComponent(id)}&select=${A_},detail`); if (!a) { location.hash = '#teacher'; return; }
-  const P = await paper(a.paper), d = a.detail, first = P.q.filter(q => d.c.includes(q.n)), rest = P.q.filter(q => !d.c.includes(q.n));
+  const P = await paper(a.paper, a.detail), d = a.detail, first = P.q.filter(q => d.c.includes(q.n)), rest = P.q.filter(q => !d.c.includes(q.n));
   show(head(split(a.paper).i, title(a.paper), `<span id="sum"></span>${nice(a.day)}, ${Math.max(1, Math.round(a.seconds / 60))} minutes${d.pr ? ', practice' : d.timed ? '' : ', no timer'}.`, { tone: tone(split(a.paper).t), crumb: ['#teacher/' + a.student_id, 'Back to the student'] }) +
     (P.tx && P.tx.some(Boolean) ? `<h2 class="sec">The stories</h2>${P.tx.filter(Boolean).map(t => `<details class="card"><summary>${(t.match(/<h2>(.*?)<\/h2>/) || [])[1]}</summary><div class="story">${t}</div></details>`).join('')}` : '') + (first.length ? `<h2 class="sec">Answers to check</h2><p class="mute">Compare each answer with the official mark scheme, then tap the marks.</p>${first.map(q => marked(P, q, a, { edit: 1 })).join('')}` : '') + `<section class="card"><h2>Note to the student</h2><textarea id="nt" maxlength="1500" aria-label="Note to the student">${esc(a.note)}</textarea></section><p><button class="pri" id="sm">Save marks and note</button> <span id="ss" role="status"></span></p>
     <h2 class="sec">Marked by the website</h2><p class="mute">You can change any of these too.</p>${rest.map(q => marked(P, q, a, { edit: 1 })).join('')}<p><button class="pri" id="sm2">Save marks and note</button></p>`, 'teacher', { narrow: 1 });
@@ -319,10 +322,11 @@ const markPage = teach(async id => {
 
 /* ---------- routing ---------- */
 function route() {
-  const [p, x] = location.hash.slice(1).split('/'); if (p !== 'test') leave(); scrollTo(0, 0);
+  const [p, x] = location.hash.slice(1).split('/'); stopAnim(); if (p !== 'test') leave(); scrollTo(0, 0);
   if (p === 'teacher') return x ? student(x) : teacher(); if (p === 'mark') return markPage(x);
   if (!code || !me) return code ? boot() : login();
-  if (p === 'test' && KS2_PAPERS.includes(x)) { if (run && run.id !== x) leave(); return start(x); }
+  const PG = { learn, note, tables, spell, cards, mistakes }; if (Object.hasOwn(PG, p)) return PG[p](x);
+  if (p === 'test' && (KS2_PAPERS.includes(x) || (QUIZ.test(x) && /^(words|fix|tables)-\w+$/.test(x)) || (/^(learn|real)-/.test(x) && TOP[splitQuiz(x).topic]))) { if (run && run.id !== x) leave(); return start(x); }
   if (p === 'result') return result(x); if (p === 'tests') return tests(x); if (p === 'scores') return scores(); if (p === 'plan' && window.KS2_PLAN) return plan(); home();
 }
 async function boot() {
