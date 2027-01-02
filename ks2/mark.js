@@ -49,6 +49,9 @@
     x2y20: A => { const x = N(A, 0), y = N(A, 1); return Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < 10 && y < 10 && x + 2 * y === 20 ? 1 : 0; },
     /* third corner of a triangle drawn on an 8 cm line: 35 degrees at the left and a right angle at the right, each within 2 degrees */
     tri35: A => { const v = A[0]; if (!v || !v.length) return 0; const x = v[0] * .68, y = 330 - v[1] * .37, d = (a, b) => Math.atan2(a, b) * 180 / Math.PI, n = (Math.abs(d(y, x - 150) - 35) <= 2.2) + (Math.abs(d(y, 510 - x) - 90) <= 2.2); return y > 20 ? n : 0; },
+    /* a 2-digit by 1-digit multiplication from the cards 5, 6 and 9 that makes a multiple of 10 */
+    mult10: A => ['95x6', '96x5'].includes(N(A, 0) + 'x' + N(A, 1)) ? 1 : 0,
+    ratio14: A => N(A, 0) > 0 && Math.abs(N(A, 1) - 4 * N(A, 0)) < 1e-9 ? 1 : 0,
     check95: A => { const a = [0, 1, 2].map(i => N(A, i)); return a[2] === 95 && [28, 67].includes(a[0]) && a[0] + a[1] === 95 ? 1 : 0; },
     /* two pairs of colours, in any order */
     combos: A => String([0, 2].map(i => [words(A[i] || ''), words(A[i + 1] || '')].sort().join('+')).sort()) === 'blue+red,red+white' ? 1 : 0,
