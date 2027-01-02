@@ -49,6 +49,9 @@
     x2y20: A => { const x = N(A, 0), y = N(A, 1); return Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < 10 && y < 10 && x + 2 * y === 20 ? 1 : 0; },
     /* third corner of a triangle drawn on an 8 cm line: 35 degrees at the left and a right angle at the right, each within 2 degrees */
     tri35: A => { const v = A[0]; if (!v || !v.length) return 0; const x = v[0] * .68, y = 330 - v[1] * .37, d = (a, b) => Math.atan2(a, b) * 180 / Math.PI, n = (Math.abs(d(y, x - 150) - 35) <= 2.2) + (Math.abs(d(y, 510 - x) - 90) <= 2.2); return y > 20 ? n : 0; },
+    check95: A => { const a = [0, 1, 2].map(i => N(A, i)); return a[2] === 95 && [28, 67].includes(a[0]) && a[0] + a[1] === 95 ? 1 : 0; },
+    /* two pairs of colours, in any order */
+    combos: A => String([0, 2].map(i => [words(A[i] || ''), words(A[i + 1] || '')].sort().join('+')).sort()) === 'blue+red,red+white' ? 1 : 0,
     /* different right answers in any order */
     diff: (A, q) => { const s = new Set(); q.f.forEach((f, i) => { if (right(f, A[i])) s.add(f.t === 'n' ? num(A[i]) : words(A[i])); }); return s.size === q.f.filter(f => !hand(f)).length ? q.m : Math.max(0, ...(q.p || []).filter(x => s.size >= x[0]).map(x => x[1])); },
     rect15: A => { const P = A[0] || [], xs = [...new Set(P.map(p => p[0]))], ys = [...new Set(P.map(p => p[1]))]; return P.length === 4 && uniq(P) === 4 && xs.length === 2 && ys.length === 2 && Math.abs(xs[0] - xs[1]) * Math.abs(ys[0] - ys[1]) === 15 ? 1 : 0; }
