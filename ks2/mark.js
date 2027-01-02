@@ -42,6 +42,10 @@
     coins41: A => { const n = uniq(pairs(A, 3).filter(p => ['3,13', '5,8', '7,3'].includes(String(p)))); return n === 3 ? 2 : n === 2 ? 1 : 0; },
     div126: A => { const a = N(A, 0), b = N(A, 1); return Number.isInteger(a) && Number.isInteger(b) && a > 0 && a * b === 18 ? 1 : 0; },
     ab35: (A, q, all) => { const s = String([N(A, 0), N(A, 1)]); if (!AB.includes(s)) return 0; if (q.not && all) { const o = all[q.not] || []; if (String([N(o, 0), N(o, 1)]) === s) return 0; } return 1; },
+    /* three pairs of cards, each card once */
+    cards: A => pairs(A, 3).every((p, i) => p[0] * p[1] === [24, 28, 30][i]) && uniq([0, 1, 2, 3, 4, 5].map(i => N(A, i))) === 6 && [0, 1, 2, 3, 4, 5].every(i => N(A, i) >= 3 && N(A, i) <= 8) ? 1 : 0,
+    /* different right answers in any order */
+    diff: (A, q) => { const s = new Set(); q.f.forEach((f, i) => { if (right(f, A[i])) s.add(f.t === 'n' ? num(A[i]) : words(A[i])); }); return s.size === q.f.filter(f => !hand(f)).length ? q.m : Math.max(0, ...(q.p || []).filter(x => s.size >= x[0]).map(x => x[1])); },
     rect15: A => { const P = A[0] || [], xs = [...new Set(P.map(p => p[0]))], ys = [...new Set(P.map(p => p[1]))]; return P.length === 4 && uniq(P) === 4 && xs.length === 2 && ys.length === 2 && Math.abs(xs[0] - xs[1]) * Math.abs(ys[0] - ys[1]) === 15 ? 1 : 0; }
   };
   /* one mark for long multiplication with a single slip, if the tens row still ends in 0 */
